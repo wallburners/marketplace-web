@@ -1,14 +1,13 @@
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import style from "./WorksScreen.module.scss";
-import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text } from "app/components";
 import Avatar from "app/assets/img/avatar.png";
 import Background from "app/assets/img/img_background.png";
 import Edition1 from "app/assets/img/img_edition_unique.png";
 import Edition2 from "app/assets/img/img_edition_2.png";
 import Edition3 from "app/assets/img/img_edition_3.png";
-import { WorkInformation } from "./components";
-import EditionBloc from "./components/EditionBloc/EditionBloc";
-import { useEffect, useRef, useState } from "react";
+import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text } from "app/components";
+import { WorkInformation, EditionBloc } from "./components";
 
 export default function WorksScreen() {
   const [stickyTop, setStickyTop] = useState(20);
