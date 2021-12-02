@@ -1,0 +1,26 @@
+.button {
+  font-family: 'Bebas Neue', cursive;
+
+  color : #FFFFFF;
+  border: solid 1px #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+
+  border-radius: 4px;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  &.stretch {
+    display: block;
+    text-align: center;
+  }
+  &.small-outlined {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+  &.large-outlined {
+    font-size: 18px;
+    padding: 12px 26px;
+  }
+}

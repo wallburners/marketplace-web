@@ -1,0 +1,7 @@
+@import "app/assets/style/variables";
+
+.container {
+  margin : auto;
+  max-width: $maxWidthContainer;
+  padding : 0 $layoutHorizontalPadding;
+}

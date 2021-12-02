@@ -1,0 +1,44 @@
+@import "app/assets/style/variables";
+
+.artistAndOptionsContainer {
+  display: flex;
+  justify-content: space-between;
+
+  .artistContainer {
+    display: flex;
+    flex-direction: row;
+
+    .info {
+      margin-left: 15px;
+    }
+  }
+
+  .optionsContainer > div{
+    margin-left: 20px;
+  }
+}
+.informationsContainer {
+  margin-top: 40px;
+  > div {
+    padding: 17px 0;
+    border-top: solid 1px $carbon-70;
+    &:last-child {
+      border-bottom: solid 1px $carbon-80;
+    }
+  }
+}
+
+.editionsContainer {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 20px;
+  margin-top: 50px;
+  .editionsWrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    .editionsStickyColumn {
+      position: sticky;
+      top: 20px;
+    }
+  }
+}

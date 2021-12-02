@@ -1,0 +1,13 @@
+@import "app/assets/style/variables";
+
+.headerContainer {
+  color : $white;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 41px auto 60px;
+  max-width: $maxWidthHeader;
+  padding : 0 $layoutHorizontalPadding;
+
+}
