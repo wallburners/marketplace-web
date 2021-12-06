@@ -1,1 +1,2 @@
-export {default as WorksScreen} from "./WorksScreen/WorksScreen";
+export { default as WorkScreen } from "./WorkScreen/WorkScreen";
+export { default as WorkEditionScreen } from "./WorkEditionScreen/WorkEditionScreen";

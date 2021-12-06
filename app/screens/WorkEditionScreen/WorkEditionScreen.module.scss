@@ -1,0 +1,45 @@
+@import "app/assets/style/variables";
+
+.container {
+  background-color: $black-background;
+  height: 100%;
+  min-height: 700px;
+
+}
+
+.headerContainer {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+}
+
+.containerImage {
+  position: relative;
+  width: 40vw;
+  height : 70vh;
+}
+.containerBack {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+.containerLeft {
+  position: relative;
+  top : 150px
+}
+.containerRight {
+  background-color: $right-fixed-background;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  padding : 150px 56px 0;
+
+  .containerTextDescription {
+    margin: 20px 0 50px;
+  }
+}

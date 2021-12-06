@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap');
+@import "_variables.scss";
 
 html, body {
   height : 100%;
@@ -6,8 +7,17 @@ html, body {
   padding : 0;
 }
 
+body.modalOpened {
+  overflow: hidden;
+}
+
 #__next {
   height: 100%;
   position: relative;
 }
 
+hr {
+  border: none;
+  border-bottom : solid 1px $carbon-70;
+  margin: 20px 0;
+}

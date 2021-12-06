@@ -1,25 +1,7 @@
 import Head from "next/head";
-import axios from "axios";
-import { Routes, Utils } from "app/utils";
+import { WorkEditionScreen } from "app/screens";
 
-export async function getServerSideProps(context) {
-  let burnId = context.params.id[0];
-
-  if (!burnId || !Utils.isNumber(burnId)) {
-    return {
-      redirect: {
-        destination: "/",
-        permanent: false,
-      },
-    };
-  }
-
-  let request = await axios.get(Routes.URL_BURN(1, burnId));
-
-  return {
-    props: { data: request.data },
-  };
-}
+/*export async function getServerSideProps(context) {}*/
 
 export default function Burn({ data }) {
   return (
@@ -27,7 +9,7 @@ export default function Burn({ data }) {
       <Head>
         <title>Burn page </title>
       </Head>
-      {JSON.stringify(data)}
+      <WorkEditionScreen />
     </>
   );
 }

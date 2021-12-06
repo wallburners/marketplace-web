@@ -1,10 +1,22 @@
 import style from "./Button.module.scss";
 import PropTypes from "prop-types";
+import Link from "next/link";
 
-export default function Button({ type = "small-outlined", stretch = false, children }) {
-  return <div className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>{children}</div>;
+export default function Button({ type = "small-outlined", stretch = false, onClick, linkTo, children }) {
+  if (linkTo) {
+    return (
+      <Link href={linkTo}>
+        <a className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>{children}</a>
+      </Link>
+    );
+  }
+  return (
+    <button onClick={onClick} className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>
+      {children}
+    </button>
+  );
 }
 
 Button.propTypes = {
-  type: PropTypes.oneOf(["small-outlined", "large-outlined"]),
+  type: PropTypes.oneOf(["small-outlined", "large-outlined", "large"]),
 };

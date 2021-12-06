@@ -15,7 +15,7 @@ export default function EditionBloc({ right = false, image, price, label, availa
           <Text>01/01 burn dispo</Text>
         </div>
         <div className={style.button}>
-          <Button type="large-outlined" stretch>
+          <Button linkTo="/burn/1" type="large-outlined" stretch>
             ACHETER
           </Button>
         </div>

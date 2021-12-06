@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import style from "./WorksScreen.module.scss";
+import style from "./WorkScreen.module.scss";
 import Avatar from "app/assets/img/avatar.png";
 import Background from "app/assets/img/img_background.png";
 import Edition1 from "app/assets/img/img_edition_unique.png";
 import Edition2 from "app/assets/img/img_edition_2.png";
 import Edition3 from "app/assets/img/img_edition_3.png";
 import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text } from "app/components";
-import { WorkInformation, EditionBloc } from "./components";
+import { EditionBloc, WorkInformation } from "./components";
 
-export default function WorksScreen() {
+export default function WorkScreen({ work = {} }) {
   const [stickyTop, setStickyTop] = useState(20);
   const stickyColumnRef = useRef();
+
+  console.debug(work);
 
   function onWindowResize() {
     const stickyColumnHeight = stickyColumnRef.current?.clientHeight;
@@ -35,15 +37,19 @@ export default function WorksScreen() {
     <BackgroundWithOverlay image={Background}>
       <Header />
       <Container>
-        <Text type="h1">Lorem ipsum dolor sit</Text>
+        <Text type="h1">{work.name}</Text>
 
         <div className={style.artistAndOptionsContainer}>
           <div>
             <div className={style.artistContainer}>
               <Image src={Avatar} objectFit="contain" />
               <div className={style.info}>
-                <Text type="bold">Lady K</Text>
-                <Text type="small">28 oeuvres</Text>
+                <div>
+                  <Text type="bold">Lady K</Text>
+                </div>
+                <div>
+                  <Text type="small">28 oeuvres</Text>
+                </div>
               </div>
             </div>
           </div>

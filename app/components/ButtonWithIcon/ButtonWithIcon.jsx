@@ -1,12 +1,11 @@
 import style from "./ButtonWithIcon.module.scss";
 import PropTypes from "prop-types";
-import Image from "next/image";
-import { Button } from "app/components";
+import { Button, Icon } from "app/components";
 
 export default function ButtonWithIcon({ icon, children }) {
   return (
     <Button>
-      <Image src={require("app/assets/img/icon/" + icon + ".svg")} />
+      <Icon name={icon} />
       <span className={style.text}>{children}</span>
     </Button>
   );

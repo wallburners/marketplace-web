@@ -3,5 +3,11 @@ const API_URL = "http://34.65.132.136/api/v2";
 export default {
   API_URL,
   URL_BURN: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}`,
+  URL_BURN_PURCHASE_TOKEN: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}/purchasetoken`,
   URL_LOGIN: API_URL + `/login`,
+  URL_CREATE_COLLECTOR: API_URL + `/collector`,
+  URL_GET_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,
+  URL_GET_COLLECTOR_WORKS: collectorId => API_URL + `/collector/${collectorId}/works`,
+  URL_GET_WORK: workId => API_URL + `/work/${workId}`,
+  URL_TRANSFER_BURN: id => API_URL + `/burntransfer/${id}`,
 };

@@ -1,0 +1,36 @@
+@import "app/assets/style/variables";
+
+.overlay {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 10px;
+  width: 70vw;
+  min-width: 300px;
+  max-width: 800px;
+  z-index: 2;
+  padding: 30px 40px;
+  background-color: $modal-background;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .closeIcon {
+    cursor: pointer;
+  }
+}

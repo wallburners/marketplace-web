@@ -1,0 +1,29 @@
+@import "../../assets/style/variables";
+
+.container {
+
+  label {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color : $white;
+  }
+  input {
+    width: 100%;
+    background-color: $input-background;
+    border: solid 1px $input-background;
+    box-sizing: border-box;
+    outline: $white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color : $white;
+    padding : 6px 12px;
+    border-radius : 4px;
+    &:focus {
+      border: solid 1px $white;
+    }
+
+  }
+}
+

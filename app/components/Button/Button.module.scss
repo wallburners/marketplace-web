@@ -1,26 +1,66 @@
+@import "app/assets/style/variables";
+
 .button {
   font-family: 'Bebas Neue', cursive;
-
-  color : #FFFFFF;
-  border: solid 1px #FFFFFF;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-
   border-radius: 4px;
   cursor: pointer;
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+  outline: none;
+
+  &:active {
+    transform: scale(0.96);
   }
+
   &.stretch {
     display: block;
+    width: 100%;
     text-align: center;
   }
   &.small-outlined {
     font-size: 16px;
     padding: 8px 12px;
+    color : #FFFFFF;
+    border: solid 1px #FFFFFF;
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
   }
   &.large-outlined {
     font-size: 18px;
     padding: 12px 26px;
+    color : #FFFFFF;
+    border: solid 1px #FFFFFF;
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+  &.small {
+    color : $black;
+    background-color: $burn-50;
+    font-size: 16px;
+    padding: 8px 12px;
+
+    &:hover {
+      background-color: $burn-40;
+    }
+  }
+  &.large {
+    color : $black;
+    background-color: $burn-50;
+    font-size: 18px;
+    padding: 12px 26px;
+
+    &:hover {
+      background-color: $burn-40;
+    }
+  }
+  img, span {
+    vertical-align: middle;
   }
 }
