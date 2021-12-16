@@ -71,8 +71,8 @@ export default function BurnListBloc({ burn, onClickBuy, onClickPutOnSale }) {
           {qrCodeData && (
             <>
               <img
-                style={{ marginTop: 30, width: "220px", display: "block" }}
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${qrCodeData}`}
+                style={{ marginTop: 30, width: "400px", display: "block" }}
+                src={`https://qrickit.com/api/qr.php?d=${qrCodeData}&qrsize=1000`}
               />
               <textarea style={{ marginTop: 30, width: "220px" }}>{qrCodeData}</textarea>
             </>
