@@ -1,4 +1,4 @@
-import { Api, Constants, Routes } from "app/utils";
+import { Api, Constants, Routes, Web3 } from "app/utils";
 
 class UserService {
   constructor() {
@@ -9,6 +9,17 @@ class UserService {
   isMetaMaskInstalled() {
     if (typeof window.ethereum === "undefined" || window.ethereum.isMetaMask !== true) {
       throw Error(this.NO_METAMASK);
+    }
+  }
+
+  async getCurrentWalletAddress() {
+    try {
+      await Web3.eth.requestAccounts();
+      let accounts = await Web3.eth.getAccounts();
+      return accounts[0];
+    } catch (error) {
+      console.error("Can't get current connected wallet address", error);
+      return undefined;
     }
   }
 
@@ -35,7 +46,7 @@ class UserService {
     }
   }
 
-  async logout() {
+  logout() {
     localStorage.clear();
   }
 }

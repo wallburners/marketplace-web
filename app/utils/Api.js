@@ -1,5 +1,6 @@
 import axios from "axios";
 import { Constants, Web3 } from "app/utils";
+import { userService } from "../services";
 
 const instance = axios.create();
 
@@ -11,10 +12,8 @@ instance.interceptors.response.use(
     if (401 === error.response.status) {
       let authenticateHdr = error.response.headers[Constants.HEADER_AUTHENTICATE];
       let bearerStart = 'Bearer realm="wbr", challenge="';
-      await Web3.eth.requestAccounts();
-      let accounts = await Web3.eth.getAccounts();
-      if (accounts.length) {
-        let account = accounts[0];
+      let account = await userService.getCurrentWalletAddress();
+      if (account) {
         let challenge = authenticateHdr.slice(bearerStart.length, -1);
         let signed = await Web3.eth.personal.sign(challenge, account, "");
         let token = `Bearer wbr.${challenge}.${signed}`;

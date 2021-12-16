@@ -18,5 +18,5 @@ export default function Button({ type = "small-outlined", stretch = false, onCli
 }
 
 Button.propTypes = {
-  type: PropTypes.oneOf(["small-outlined", "large-outlined", "large"]),
+  type: PropTypes.oneOf(["small-outlined", "large-outlined", "large", "small"]),
 };

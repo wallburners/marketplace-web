@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { Constants } from "app/utils";
-import { userService } from "app/services";
+import { userService } from "../services";
 
 const authContext = createContext();
 
@@ -17,6 +17,12 @@ function useProvideAuth() {
       setUser(JSON.parse(localStorage.getItem(Constants.WB_USER)));
     } catch (error) {
       console.error("Can't retrieve user from local storage", error);
+    }
+    if (window.ethereum) {
+      window.ethereum.on("accountsChanged", function (accounts) {
+        userService.logout();
+        setUser({});
+      });
     }
   }, []);
 

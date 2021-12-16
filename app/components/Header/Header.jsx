@@ -1,7 +1,7 @@
 import style from "./Header.module.scss";
 import Image from "next/image";
 import Logo from "app/assets/img/logo_wallburner.png";
-import { Button, Icon, Text } from "app/components";
+import { Icon, Text, UserWithIcon } from "app/components";
 import { useState } from "react";
 import { ModalCreateCollector } from "./components";
 import { userService } from "app/services";
@@ -31,33 +31,17 @@ export default function Header() {
   }
 
   function renderConnexion() {
-    const options = [
-      { value: "chocolate", label: "Chocolate" },
-      { value: "strawberry", label: "Strawberry" },
-      { value: "vanilla", label: "Vanilla" },
-    ];
-
     if (user?.id) {
       return (
-        <div className={style.logout}>
-          <Text type="small">{user.ethAddr}</Text>
-          <Button onClick={handleLogout}>Déconnexion</Button>
-          {/* <button
-            onClick={async () => {
-              await Api().get("http://34.65.132.136/cheat/sendburn/" + user.ethAddr);
-            }}
-          >
-            GET CHEAT BURN
-          </button>
-          <button
-            onClick={async () => {
-              await Api().put(
-                Routes.URL_TRANSFER_BURN("0x0000000000000000000000000000000000000000000000000000000200000004")
-              );
-            }}
-          >
-            transfer
-          </button>*/}
+        <div
+          className={style.containerUser}
+          onClick={() => {
+            if (confirm("Déconnexion")) {
+              handleLogout();
+            }
+          }}
+        >
+          <UserWithIcon name={user.ethAddr} />
         </div>
       );
     }

@@ -1,0 +1,38 @@
+
+.containerStatus {
+  text-align: center;
+
+  .containerImage {
+    width: 200px;
+    text-align: center;
+    margin: auto;
+    padding: 40px
+  }
+}
+
+.containerBurn {
+  display: flex;
+  margin-top: 40px;
+  .containerImage {
+    width: 200px;
+  }
+  .containerText {
+    margin-left: 20px;
+    span {
+      display: block;
+    }
+  }
+}
+.containerPrice {
+  display: flex;
+  justify-content: space-between;
+}
+.containerCreateCollectorForm {
+  margin-bottom: 30px;
+}
+.containerButton {
+  text-align: center;
+}
+.containerButtonSuccess {
+  margin-top: 20px;
+}

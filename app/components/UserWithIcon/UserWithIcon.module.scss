@@ -1,0 +1,17 @@
+@import "../../assets/style/variables";
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .containerImage {
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
+}

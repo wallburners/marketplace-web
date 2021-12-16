@@ -36,9 +36,9 @@
   position: fixed;
   top: 0;
   right: 0;
-  width: 400px;
+  width: 500px;
   padding : 150px 56px 0;
-
+  overflow-y: scroll;
   .containerTextDescription {
     margin: 20px 0 50px;
   }
