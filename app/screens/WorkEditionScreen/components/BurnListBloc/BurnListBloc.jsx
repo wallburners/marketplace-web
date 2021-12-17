@@ -62,7 +62,7 @@ export default function BurnListBloc({ burn, onClickBuy, onClickPutOnSale }) {
                 await Web3.eth.requestAccounts();
                 let accounts = await Web3.eth.getAccounts();
                 let signed = await Web3.eth.personal.sign(response.data.hostnonce, accounts[0], "");
-                setQrCodeData(response.data.hostnonce + "-" + signed);
+                setQrCodeData(response.data.hostnonce + "-" + signed + "-" + burn.id);
               }}
             >
               Transférer
