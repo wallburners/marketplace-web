@@ -1,4 +1,4 @@
-import style from "./WorkEditionScreen.module.scss";
+import style from "./EditionScreen.module.scss";
 import { Container, Header, Icon, Text } from "app/components";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import { useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "../../context";
 
-export default function WorkEditionScreen({ work, edition }) {
+export default function EditionScreen({ work, edition }) {
   const [modalBuyBurnData, setModalBuyBurnData] = useState();
   const { user, setUser } = useAuth();
   const [burnsList, setBurnsList] = useState(edition.burns);

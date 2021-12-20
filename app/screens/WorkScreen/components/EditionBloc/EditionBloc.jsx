@@ -1,15 +1,28 @@
 import style from "./EditionBloc.module.scss";
 import Image from "next/image";
-import { Button, Text } from "app/components";
+import { Button, EditionFlag, Text } from "app/components";
 import { editionService } from "app/services";
+import useTranslation from "i18n";
+import { Utils } from "app/utils";
 
 export default function EditionBloc({ right = false, work, edition }) {
+  const translation = useTranslation();
+
   function computePrice() {
     return editionService.getPriceRange(edition);
   }
-  function computeAvailability() {
-    return editionService.getAvailability(edition);
+
+  function renderAvailability() {
+    let available = Utils.pad2(edition.left);
+    let total = Utils.pad2(edition.total);
+    return (
+      <>
+        <Text type="bold">{available}</Text>
+        <Text>/{total}</Text> {translation.burnAvailable}
+      </>
+    );
   }
+
   return (
     <div className={`${right && style.containerRight}`}>
       <div className={style.imageContainer}>
@@ -18,12 +31,12 @@ export default function EditionBloc({ right = false, work, edition }) {
       <div className={style.infoContainer}>
         <Text type="h3">{computePrice()}</Text>
         <div className={style.info}>
-          <Text>Unique</Text>
-          <Text>{computeAvailability()}</Text>
+          <EditionFlag />
+          <Text>{renderAvailability()}</Text>
         </div>
         <div className={style.button}>
-          <Button linkTo={`/work/${work.id}/edition/${edition.id}`} type="large-outlined" stretch>
-            ACHETER
+          <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
+            {translation.buy}
           </Button>
         </div>
       </div>

@@ -19,6 +19,13 @@ $burn-50 : #FF8A00;
 
 
 /* LAYOUT */
+$headerHeight : 100;
+
 $maxWidthContainer : 1300px;
 $maxWidthHeader : 1500px;
+$headerHeightPx : $headerHeight * 1px;
 $layoutHorizontalPadding : 24px;
+
+:export {
+  headerHeight : $headerHeight
+}

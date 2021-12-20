@@ -10,5 +10,6 @@ export default {
   URL_GET_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,
   URL_GET_COLLECTOR_WORKS: collectorId => API_URL + `/collector/${collectorId}/works`,
   URL_GET_WORK: workId => API_URL + `/work/${workId}`,
+  URL_GET_EDITION: editionId => API_URL + `/edition/${editionId}`,
   URL_TRANSFER_BURN: id => API_URL + `/burntransfer/${id}`,
 };

@@ -1,24 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import style from "./WorkScreen.module.scss";
+
 import Avatar from "app/assets/img/avatar.png";
 import Background from "app/assets/img/img_background.png";
-import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text } from "app/components";
-import { EditionBloc, WorkInformation } from "./components";
+import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text, Tag } from "app/components";
+import { EditionBloc } from "./components";
 import { Utils } from "app/utils";
+import useTranslation from "i18n";
+
+const STICKY_TOP = 110;
 
 export default function WorkScreen({ work = {} }) {
-  const [stickyTop, setStickyTop] = useState(20);
+  const [stickyTop, setStickyTop] = useState(STICKY_TOP);
   const stickyColumnRef = useRef();
+  const translation = useTranslation();
 
   function onWindowResize() {
     const stickyColumnHeight = stickyColumnRef.current?.clientHeight;
     if (stickyColumnHeight) {
       let top = window.innerHeight - stickyColumnHeight;
-      if (top < 20) {
-        setStickyTop(top - 20);
+      if (top < STICKY_TOP) {
+        setStickyTop(top - STICKY_TOP);
       } else {
-        setStickyTop(20);
+        setStickyTop(STICKY_TOP);
       }
     }
   }
@@ -31,8 +36,8 @@ export default function WorkScreen({ work = {} }) {
 
   return (
     <BackgroundWithOverlay image={Background}>
-      <Header />
-      <Container>
+      <Header fade />
+      <Container className={style.mainContainer}>
         <Text type="h1">{work.name}</Text>
 
         <div className={style.artistAndOptionsContainer}>
@@ -44,36 +49,57 @@ export default function WorkScreen({ work = {} }) {
                   <Text type="bold">{work.artists[0].name}</Text>
                 </div>
                 <div>
-                  <Text type="small">{work.artists[0].worksCount} oeuvre(s)</Text>
+                  <Text type="small">
+                    {work.artists[0].worksCount} {translation.artworks}
+                  </Text>
                 </div>
               </div>
             </div>
           </div>
+          <div>
+            <div>
+              <Text type="bold">{translation.gallery}</Text>
+            </div>
+            <div>
+              <Text type="small">-</Text>
+            </div>
+          </div>
           <div className={style.optionsContainer}>
             <ButtonWithIcon icon="heart_inactive">{work.likeCount}</ButtonWithIcon>
-            <ButtonWithIcon icon="share">Partager</ButtonWithIcon>
+            <ButtonWithIcon icon="share">{translation.share}</ButtonWithIcon>
           </div>
         </div>
+        <hr />
         <div className={style.informationsContainer}>
-          <WorkInformation contentLeft="Lieu" contentRight={`44° 1' 19.651" N 1° 21' 10.656" E `} />
-          <WorkInformation contentLeft="Date" contentRight={Utils.toFancyDate(work.timestamp)} />
-          <WorkInformation contentLeft="Gallerie" contentRight="Stern Pissarro Gallery" />
           <div>
-            <Text>{work.description}</Text>
+            <Text>{Utils.toFancyDate(work.timestamp)}</Text>
+          </div>
+          <div>
+            <Text>{work.lat + ", " + work.long}</Text>
+          </div>
+          <div className={style.tagsContainer}>
+            {work.tags?.map(tag => (
+              <Tag>{tag}</Tag>
+            ))}
           </div>
         </div>
+        <hr />
+        <div className={style.descriptionContainer}>
+          <Text>{work.description}</Text>
+        </div>
+        <hr />
         <div className={style.editionsContainer}>
           {work.editions?.length && (
             <div className={style.editionsWrapper}>
               <div>
                 <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
-                  <Text type="h3">LES EDITIONS</Text>
+                  <Text type="h3">{translation.editions}</Text>
                   <EditionBloc work={work} edition={work.editions[0]} />
                 </div>
               </div>
               <div>
                 <Text type="h3">&nbsp;</Text>
-                {work.editions.map((edition, index) => {
+                {work.editions?.map((edition, index) => {
                   if (index !== 0) {
                     return <EditionBloc work={work} right edition={edition} />;
                   }

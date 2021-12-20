@@ -7,4 +7,6 @@ export { default as Button } from "./Button/Button";
 export { default as Modal } from "./Modal/Modal";
 export { default as Icon } from "./Icon/Icon";
 export { default as InputText } from "./InputText/InputText";
+export { default as Tag } from "./Tag/Tag";
+export { default as EditionFlag } from "./EditionFlag/EditionFlag";
 export { default as UserWithIcon } from "./UserWithIcon/UserWithIcon";

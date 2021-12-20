@@ -14,8 +14,13 @@ function random(size) {
     .substr(0, size);
 }
 
+function pad2(number) {
+  return ("0" + number).slice(-2);
+}
+
 export default {
   isNumber,
   toFancyDate,
   random,
+  pad2,
 };

@@ -2,14 +2,19 @@ import style from "./Header.module.scss";
 import Image from "next/image";
 import Logo from "app/assets/img/logo_wallburner.png";
 import { Icon, Text, UserWithIcon } from "app/components";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ModalCreateCollector } from "./components";
 import { userService } from "app/services";
 import { useAuth } from "app/context";
+import useTranslation from "../../../i18n";
 
-export default function Header() {
+const BG_COLOR = "rgba(63, 63, 63, 1)";
+
+export default function Header({ fade = false }) {
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
+  const [backgroundColor, setBackgroundColor] = useState(fade ? "" : BG_COLOR);
   const { user, setUser } = useAuth();
+  const translation = useTranslation();
 
   async function handleLogin() {
     try {
@@ -20,7 +25,7 @@ export default function Header() {
       if (error.message === userService.NO_COLLECTOR) {
         setShowModalCreateCollector(true);
       } else if (error.message === userService.NO_METAMASK) {
-        alert("Vous devez installer Metamask pour utiliser Wallburners");
+        alert(translation.message.noMetaMask);
       }
     }
   }
@@ -48,19 +53,35 @@ export default function Header() {
     return (
       <div className={style.login} onClick={handleLogin}>
         <Icon name="user" />
-        <Text>Se connecter</Text>
+        <Text type="bold">{translation.login}</Text>
       </div>
     );
   }
 
+  useEffect(() => {
+    if (fade) {
+      function onScroll() {
+        let opacity = Math.min(window.scrollY / 100, 1);
+        setBackgroundColor(`rgba(63, 63, 63, ${opacity})`);
+      }
+      window.addEventListener("scroll", onScroll);
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+  }, []);
+
   return (
     <>
       {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
-      <div className={style.headerContainer}>
-        <div>
-          <Image src={Logo} />
+      <div className={`${style.container} ${fade && style.noFade}`} style={{ backgroundColor }}>
+        <div className={style.inner}>
+          <div>
+            <Image src={Logo} />
+          </div>
+          <div className={style.containerRight}>
+            <Text type="bold">{translation.gettingStarted}</Text>
+            {renderConnexion()}
+          </div>
         </div>
-        {renderConnexion()}
       </div>
     </>
   );

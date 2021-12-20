@@ -1,4 +1,12 @@
+import axios from "axios";
+import { Routes } from "../utils";
+
 class EditionService {
+  async getEdition(id) {
+    let request = await axios.get(Routes.URL_GET_EDITION(id));
+    return request?.data;
+  }
+
   getPriceRange(edition) {
     if (edition.burns?.length) {
       if (edition.burns.length == 1) {
@@ -18,13 +26,6 @@ class EditionService {
       }
       return `${firstBurn.pricetag} - ${lastBurn.pricetag} `;
     }
-  }
-
-  getAvailability(edition) {
-    if (edition.left === 0) {
-      return "0";
-    }
-    return edition.left.toLocaleString({ minimumIntegerDigits: 2 });
   }
 }
 

@@ -1,0 +1,20 @@
+@import "app/assets/style/variables";
+
+.container {
+  display: flex;
+  align-items: center;
+  .containerImage {
+    position: relative;
+    width: 20px;
+    height: 20px;
+
+  }
+  span {
+    color : $burn-50;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    margin-left: 10px;
+  }
+
+}

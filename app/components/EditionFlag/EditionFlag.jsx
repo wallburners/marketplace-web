@@ -1,0 +1,68 @@
+import Image from "next/image";
+import PropTypes from "prop-types";
+import Burn from "app/assets/img/icon/burn.svg";
+import style from "./EditionFlag.module.scss";
+import useTranslation from "i18n";
+
+export default function EditionFlag({ type = "rare" }) {
+  const translation = useTranslation();
+
+  function renderRare() {
+    if (type === "rare") {
+      return (
+        <>
+          <div className={style.containerImage}>
+            <Image src={Burn} layout="fill" />
+          </div>
+          <span>{translation.rare}</span>
+        </>
+      );
+    }
+  }
+
+  function renderHyperRare() {
+    if (type === "hyper-rare") {
+      return (
+        <>
+          <div className={style.containerImage}>
+            <Image src={Burn} layout="fill" />
+          </div>
+          <div className={style.containerImage}>
+            <Image src={Burn} layout="fill" />
+          </div>
+          <span>{translation.hyperRare}</span>
+        </>
+      );
+    }
+  }
+  function renderUnique() {
+    if (type === "unique") {
+      return (
+        <>
+          <div className={style.containerImage}>
+            <Image src={Burn} layout="fill" />
+          </div>
+          <div className={style.containerImage}>
+            <Image src={Burn} layout="fill" />
+          </div>
+          <div className={style.containerImage}>
+            <Image src={Burn} layout="fill" />
+          </div>
+          <span>{translation.unique}</span>
+        </>
+      );
+    }
+  }
+
+  return (
+    <div className={style.container}>
+      {renderRare()}
+      {renderHyperRare()}
+      {renderUnique()}
+    </div>
+  );
+}
+
+EditionFlag.propTypes = {
+  type: PropTypes.oneOf(["unique", "rare", "hyper-rare"]),
+};

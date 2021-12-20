@@ -1,14 +1,32 @@
 @import "app/assets/style/variables";
 
-.headerContainer {
-  color: $white;
+.container {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height : $headerHeightPx;
+  &.no-fade {
+    box-shadow: 0px 7px 14px rgba(0, 0, 0, 0.1);
+  }
+  .inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: $maxWidthHeader;
+    width: 100%;
+    color: $white;
+    margin:  auto;
+    padding : 0 $layoutHorizontalPadding;
+  }
+}
+
+.containerRight {
+  display: flex;
   align-items: center;
-  margin: 41px auto 60px;
-  max-width: $maxWidthHeader;
-  padding: 0 $layoutHorizontalPadding;
+  > *:not(:first-child) {
+    margin-left: 40px;
+  }
 }
 
 .containerUser {
@@ -20,7 +38,10 @@
 }
 
 .login {
+
   display: flex;
-  gap: 10px;
+  > *:not(:first-child) {
+    margin-left: 15px;
+  }
   cursor: pointer;
 }
