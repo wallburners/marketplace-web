@@ -31,6 +31,15 @@
       background-color: rgba(255, 255, 255, 0.2);
     }
   }
+  &.small-outlined-orange {
+    font-size: 16px;
+    padding: 8px 12px;
+    color : $burn-50;
+    border: solid 1px $burn-50;
+    &:hover {
+      background-color: #{$burn-50}30;
+    }
+  }
   &.large-outlined {
     font-size: 18px;
     padding: 12px 26px;
@@ -38,6 +47,15 @@
     border: solid 1px #FFFFFF;
     &:hover {
       background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+  &.large-outlined-orange {
+    font-size: 18px;
+    padding: 12px 26px;
+    color : $burn-50;
+    border: solid 1px $burn-50;
+    &:hover {
+      background-color: #{$burn-50}30;
     }
   }
   &.small {

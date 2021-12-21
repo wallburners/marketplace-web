@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ModalCreateCollector } from "./components";
 import { userService } from "app/services";
 import { useAuth } from "app/context";
-import useTranslation from "../../../i18n";
+import useTranslation from "i18n";
 
 const BG_COLOR = "rgba(63, 63, 63, 1)";
 
@@ -72,17 +72,17 @@ export default function Header({ fade = false }) {
   return (
     <>
       {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
-      <div className={`${style.container} ${fade && style.noFade}`} style={{ backgroundColor }}>
+      <header className={`${style.container} ${fade && style.noFade}`} style={{ backgroundColor }}>
         <div className={style.inner}>
-          <div>
-            <Image src={Logo} />
+          <div className={style.containerLogo}>
+            <Image src={Logo} layout="fill" objectFit="contain" />
           </div>
           <div className={style.containerRight}>
             <Text type="bold">{translation.gettingStarted}</Text>
             {renderConnexion()}
           </div>
         </div>
-      </div>
+      </header>
     </>
   );
 }

@@ -1,4 +1,4 @@
-@import "../../assets/style/variables";
+@import "app/assets/style/variables";
 
 .h1 {
   font-family: 'Bebas Neue', cursive;
@@ -45,6 +45,6 @@
   color : $white;
 }
 
-.orange {
-  color : $burn-50;
-}
+.orange { color : $burn-50; }
+.grey { color : $carbon-30; }
+.black { color : $carbon-90; }

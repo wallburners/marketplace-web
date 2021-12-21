@@ -1,14 +1,20 @@
 import style from "./EditionScreen.module.scss";
-import { Container, Header, Icon, Text } from "app/components";
-import Image from "next/image";
-import Link from "next/link";
-import { BurnListBloc, ModalBuyBurn } from "./components";
-import { useState } from "react";
+import { Header, Icon, ImageWithVisualizer, Text } from "app/components";
+import { BurnBloc, ModalBuyBurn, Slider } from "./components";
+import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
-import { useAuth } from "../../context";
+import { useAuth } from "app/context";
+import useTranslation from "i18n";
 
 export default function EditionScreen({ work, edition }) {
+  const translation = useTranslation();
+  const containerLeftRef = useRef();
+  const imageRef = useRef();
+  const bottomRef = useRef();
+
   const [modalBuyBurnData, setModalBuyBurnData] = useState();
+  const [wrapperCenterWidth, setWrapperCenterWidth] = useState("50vh");
+
   const { user, setUser } = useAuth();
   const [burnsList, setBurnsList] = useState(edition.burns);
 
@@ -25,7 +31,7 @@ export default function EditionScreen({ work, edition }) {
         if (error.message === userService.NO_COLLECTOR) {
           setModalBuyBurnData({ burn, displayCollectorForm: true });
         } else if (error.message === userService.NO_METAMASK) {
-          alert("Vous devez installer Metamask pour utiliser Wallburners");
+          alert(translation.message.noMetaMask);
         }
       }
     }
@@ -67,6 +73,25 @@ export default function EditionScreen({ work, edition }) {
     }
   }
 
+  function onWindowResize() {
+    let containerLeftHeight = containerLeftRef.current.clientHeight;
+
+    let bottomHeight = bottomRef.current.clientHeight;
+    let padding = 60;
+
+    if (imageRef.current && imageRef.current.complete) {
+      let imageWidth = imageRef.current.clientWidth;
+      let imageHeight = imageRef.current.clientHeight;
+      let residualHeight = containerLeftHeight - (imageHeight + bottomHeight) - padding * 2;
+      setWrapperCenterWidth(((imageHeight + residualHeight) * imageWidth) / imageHeight + "px");
+    }
+  }
+  useEffect(() => {
+    window.addEventListener("resize", onWindowResize);
+    onWindowResize();
+    return () => window.removeEventListener("resize", onWindowResize);
+  }, []);
+
   return (
     <>
       {modalBuyBurnData && (
@@ -79,38 +104,52 @@ export default function EditionScreen({ work, edition }) {
           onSuccess={onBurnBought}
         />
       )}
-      <div className={style.headerContainer}>
-        <Header />
-      </div>
+
+      <Header />
+
       <div className={style.container}>
-        <Container>
-          <div className={style.containerLeft}>
-            <Link href={`/work/${work.id}`}>
-              <a className={style.containerBack}>
-                <Icon name="back" />
-                <Text type={"h4"}>L'édition</Text>
-              </a>
-            </Link>
-            <div className={style.containerImage}>
-              <Image src={edition.img} layout="fill" objectFit={"contain"} />
+        <div ref={containerLeftRef} className={style.containerLeft}>
+          <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
+            <ImageWithVisualizer src={edition.img}>
+              <img ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
+            </ImageWithVisualizer>
+            <div ref={bottomRef}>
+              <div className={style.containerExclusiveContentTitle}>
+                <Icon size={20} name="lock" />
+                <Text type="h4">
+                  {translation.exclusiveContent}{" "}
+                  <Text type="h4" color="grey">
+                    ({edition.exclusivepreviews.length})
+                  </Text>
+                </Text>
+              </div>
+              <Slider exclusivePreviews={edition.exclusivepreviews} />
             </div>
           </div>
-        </Container>
+        </div>
         <div className={style.containerRight}>
-          <Text type="h2">{work.name}</Text>
-          <div className={style.containerTextDescription}>
-            <Text>{edition.techdetails}</Text>
+          <div className={style.wrapperRight}>
+            <div className={style.containerInformations}>
+              <Text type="h2">{work.name}</Text>
+              <div className={style.containerTextDescription}>
+                <Text>{edition.techdetails}</Text>
+              </div>
+            </div>
+            <div className={style.containerTitleBurnList}>
+              <Text type="h3">
+                {translation.burnsList}{" "}
+                <Text type="h3" color="grey">
+                  ({burnsList.length})
+                </Text>
+              </Text>
+            </div>
+
+            <div className={style.containerBurnsList}>
+              {burnsList.map(burn => {
+                return <BurnBloc burn={burn} onClickBuy={handleOnClickBuy} onClickPutOnSale={handleOnClickPutOnSale} />;
+              })}
+            </div>
           </div>
-          <Text type="h3">LISTE DES BURNS</Text>
-          <hr />
-          {burnsList.map(burn => {
-            return (
-              <>
-                <BurnListBloc burn={burn} onClickBuy={handleOnClickBuy} onClickPutOnSale={handleOnClickPutOnSale} />
-                <hr />
-              </>
-            );
-          })}
         </div>
       </div>
     </>

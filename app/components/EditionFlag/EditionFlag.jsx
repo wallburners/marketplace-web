@@ -12,7 +12,7 @@ export default function EditionFlag({ type = "rare" }) {
       return (
         <>
           <div className={style.containerImage}>
-            <Image src={Burn} layout="fill" />
+            <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <span>{translation.rare}</span>
         </>

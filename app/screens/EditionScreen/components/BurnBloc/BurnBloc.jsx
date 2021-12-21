@@ -1,35 +1,38 @@
-import style from "./BurnListBloc.module.scss";
-import { Button, Modal, Text, UserWithIcon } from "app/components";
+import style from "./BurnBloc.module.scss";
+import { Button, MineLabel, Modal, Text, UserWithIcon } from "app/components";
 import { useAuth } from "app/context";
 import { useState } from "react";
 import { Api, Routes, Web3 } from "app/utils";
+import useTranslation from "i18n";
 
 const BURN_STATUS = {
   notForSale: "not-for-sale",
   forSale: "for-sale",
 };
 
-export default function BurnListBloc({ burn, onClickBuy, onClickPutOnSale }) {
+export default function BurnBloc({ burn, onClickBuy, onClickPutOnSale }) {
   const { user } = useAuth();
+  const translation = useTranslation();
   //TODO REMOVE
   const [showModal, setShowModal] = useState(false);
   const [qrCodeData, setQrCodeData] = useState();
 
+  function isBurnOwner() {
+    return burn.collector.id === user?.id;
+  }
+
   function renderBurnAction() {
-    if (burn.collector.id === user?.id) {
-      if (burn.status === BURN_STATUS.forSale) {
-        return <Text color="orange">Mis en vente ({burn.pricetag})</Text>;
-      }
+    if (isBurnOwner()) {
       return (
-        <Button stretch type="small-outlined" onClick={() => setShowModal(true)}>
-          Voir
+        <Button stretch type="small-outlined-orange" onClick={() => setShowModal(true)}>
+          {translation.see}
         </Button>
       );
     }
     if (burn.status === BURN_STATUS.forSale) {
       return (
         <Button stretch type="small" onClick={() => onClickBuy(burn)}>
-          ACHETER
+          {translation.buy}
         </Button>
       );
     }
@@ -37,13 +40,19 @@ export default function BurnListBloc({ burn, onClickBuy, onClickPutOnSale }) {
   }
 
   function renderBurnPrice() {
-    if (burn.collector.id === user?.id) {
-      return "Acheté";
+    if (isBurnOwner()) {
+      return <MineLabel />;
     }
     if (burn.price) {
-      return burn.pricetag;
+      return <Text type="bold">{burn.pricetag}</Text>;
     }
-    return <Text>-</Text>;
+  }
+
+  function renderBurnNumber() {
+    if (isBurnOwner()) {
+      return <Text color="orange">N°{burn.rank}</Text>;
+    }
+    return <Text>N°{burn.rank}</Text>;
   }
 
   return (
@@ -79,13 +88,9 @@ export default function BurnListBloc({ burn, onClickBuy, onClickPutOnSale }) {
           )}
         </Modal>
       )}
-      <div className={style.container}>
-        <div>
-          <Text>N°{burn.rank}</Text>
-        </div>
-        <div>
-          <Text type="bold">{renderBurnPrice()}</Text>
-        </div>
+      <div className={`${style.container} ${burn.collector.id === user?.id && style.mine}`}>
+        <div>{renderBurnNumber()}</div>
+        <div>{renderBurnPrice()}</div>
         <div className={style.burnAction}>{renderBurnAction()}</div>
       </div>
     </>

@@ -1,8 +1,14 @@
+@import "app/assets/style/variables";
+
 .container {
   display: flex;
+  padding: 23px $rightContainerPadding;
   align-items: center;
   justify-content: space-between;
-
+  border-bottom: solid 1px $carbon-70;
+  &.mine {
+    background: #{$burn-50}24;
+  }
   .burnAction {
     overflow: hidden;
     text-overflow: ellipsis;

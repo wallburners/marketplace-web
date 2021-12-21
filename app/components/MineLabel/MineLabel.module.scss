@@ -1,0 +1,28 @@
+@import "app/assets/style/variables";
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0px 7px 14px rgba(0, 0, 0, 0.5));
+
+  padding: 6px 12px 7px;
+  * {
+    cursor: initial;
+  }
+  > *:not(:first-child) {
+    margin-left: 10px;
+  }
+  background:linear-gradient(90deg, #FF0052 0%, #FEE733 100%)
+    left
+    bottom
+    #FFF
+    no-repeat;
+  background-size:100% 4px ;
+  span {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color : $carbon-90;
+  }
+}

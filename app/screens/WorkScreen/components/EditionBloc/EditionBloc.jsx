@@ -1,6 +1,6 @@
 import style from "./EditionBloc.module.scss";
 import Image from "next/image";
-import { Button, EditionFlag, Text } from "app/components";
+import { Button, EditionFlag, ImageWithVisualizer, Text } from "app/components";
 import { editionService } from "app/services";
 import useTranslation from "i18n";
 import { Utils } from "app/utils";
@@ -8,37 +8,59 @@ import { Utils } from "app/utils";
 export default function EditionBloc({ right = false, work, edition }) {
   const translation = useTranslation();
 
-  function computePrice() {
-    return editionService.getPriceRange(edition);
+  function renderPrice() {
+    let price = editionService.getPriceRange(edition);
+    return <Text type="h3">{price}</Text>;
+  }
+  function renderFlag() {
+    return <EditionFlag />;
   }
 
   function renderAvailability() {
+    if (!edition.left) {
+      return <Text>Indisponible</Text>;
+    }
     let available = Utils.pad2(edition.left);
     let total = Utils.pad2(edition.total);
+
     return (
-      <>
+      <div>
         <Text type="bold">{available}</Text>
-        <Text>/{total}</Text> {translation.burnAvailable}
-      </>
+        <Text>/{total} </Text>
+        <Text>{translation.burnAvailable}</Text>
+      </div>
+    );
+  }
+
+  function renderCTA() {
+    if (!edition.left) {
+      return (
+        <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
+          {translation.seeBurnsList}
+        </Button>
+      );
+    }
+    return (
+      <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
+        {translation.buy}
+      </Button>
     );
   }
 
   return (
     <div className={`${right && style.containerRight}`}>
       <div className={style.imageContainer}>
-        <Image src={edition.img} layout={"responsive"} objectFit={"cover"} width={120} height={120} />
+        <ImageWithVisualizer src={edition.img}>
+          <img src={edition.img} />
+        </ImageWithVisualizer>
       </div>
       <div className={style.infoContainer}>
-        <Text type="h3">{computePrice()}</Text>
+        {renderPrice()}
         <div className={style.info}>
-          <EditionFlag />
-          <Text>{renderAvailability()}</Text>
+          {renderFlag()}
+          {renderAvailability()}
         </div>
-        <div className={style.button}>
-          <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
-            {translation.buy}
-          </Button>
-        </div>
+        <div className={style.button}>{renderCTA()}</div>
       </div>
     </div>
   );

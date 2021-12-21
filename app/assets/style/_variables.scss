@@ -8,6 +8,8 @@ $black : #121212;
 $white : #FFFFFF;
 
 $carbon-20 : #D8D9D9;
+$carbon-30 : #BEC0C0;
+$carbon-40 : #A5A7A7;
 $carbon-60 : #717474;
 $carbon-70 : #3F3F3F;
 $carbon-80 : #2A2A2A;
@@ -20,11 +22,14 @@ $burn-50 : #FF8A00;
 
 /* LAYOUT */
 $headerHeight : 100;
-
 $maxWidthContainer : 1300px;
 $maxWidthHeader : 1500px;
 $headerHeightPx : $headerHeight * 1px;
 $layoutHorizontalPadding : 24px;
+
+$rightContainerPadding : 40px;
+$rightContainerWidth : 26vw;
+
 
 :export {
   headerHeight : $headerHeight

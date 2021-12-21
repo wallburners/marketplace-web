@@ -3,7 +3,8 @@
 .container {
   display: flex;
   position: sticky;
-  z-index: 1;
+  position: -webkit-sticky;
+  z-index: 2;
   top: 0;
   height : $headerHeightPx;
   &.no-fade {
@@ -19,6 +20,11 @@
     margin:  auto;
     padding : 0 $layoutHorizontalPadding;
   }
+}
+
+.containerLogo {
+  position: relative;
+  width: 200px;
 }
 
 .containerRight {

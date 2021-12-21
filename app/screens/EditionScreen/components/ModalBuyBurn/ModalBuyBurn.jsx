@@ -29,14 +29,12 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     }
   }
 
-  console.debug("render", transactionStatus, displayCollectorForm);
-
   async function handleBuyBurn() {
     setClosable(false);
     try {
       setTransactionStatus("PENDING");
       let prepare = await burnService.prepareBuy(edition.id, burn.rank, burn.price.toString());
-      console.debug("ok");
+
       prepare.buyCall
         .send(prepare.payload)
         .on("transactionHash", function (hash) {
@@ -49,7 +47,6 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
           }
         })
         .on("receipt", function (receipt) {
-          console.log("RECEIPT", receipt);
           setReceipt(receipt);
         })
         .on("error", function (error, receipt) {
@@ -134,7 +131,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   }
 
   function renderConfirmation() {
-    if (confirmationNumber === Constants.MIN_CONFIRMATION_NODES) {
+    if (confirmationNumber >= Constants.MIN_CONFIRMATION_NODES) {
       return renderSuccess();
     }
     return (

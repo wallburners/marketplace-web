@@ -16,19 +16,18 @@ export default function WorkScreen({ work = {} }) {
   const stickyColumnRef = useRef();
   const translation = useTranslation();
 
-  function onWindowResize() {
-    const stickyColumnHeight = stickyColumnRef.current?.clientHeight;
-    if (stickyColumnHeight) {
-      let top = window.innerHeight - stickyColumnHeight;
-      if (top < STICKY_TOP) {
-        setStickyTop(top - STICKY_TOP);
-      } else {
-        setStickyTop(STICKY_TOP);
+  useEffect(() => {
+    function onWindowResize() {
+      const stickyColumnHeight = stickyColumnRef.current?.clientHeight;
+      if (stickyColumnHeight) {
+        let top = window.innerHeight - stickyColumnHeight;
+        if (top < STICKY_TOP) {
+          setStickyTop(top - STICKY_TOP);
+        } else {
+          setStickyTop(STICKY_TOP);
+        }
       }
     }
-  }
-
-  useEffect(() => {
     window.addEventListener("resize", onWindowResize);
     onWindowResize();
     return () => window.removeEventListener("resize", onWindowResize);
@@ -93,7 +92,12 @@ export default function WorkScreen({ work = {} }) {
             <div className={style.editionsWrapper}>
               <div>
                 <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
-                  <Text type="h3">{translation.editions}</Text>
+                  <Text type="h3">
+                    {translation.editions}{" "}
+                    <Text type="h3" color="grey">
+                      ({work.editions.length})
+                    </Text>
+                  </Text>
                   <EditionBloc work={work} edition={work.editions[0]} />
                 </div>
               </div>

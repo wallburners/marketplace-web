@@ -13,7 +13,6 @@
   .artistContainer {
     display: flex;
     flex-direction: row;
-
     .info {
       margin-left: 15px;
     }
@@ -28,10 +27,8 @@
 }
 
 .informationsContainer {
-
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-
   .tagsContainer {
     text-align: right;
     > *:not(:first-child) {
@@ -41,15 +38,14 @@
 }
 
 .editionsContainer {
-  position: -webkit-sticky;
-  position: sticky;
-  top: $headerHeightPx + 10px;
-  margin-top: 50px;
+
   .editionsWrapper {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     .editionsStickyColumn {
+      position: -webkit-sticky;
       position: sticky;
+      z-index: 1;
       top: $headerHeightPx + 10px;
     }
   }

@@ -24,7 +24,7 @@ export default function Work({ work, edition }) {
       <Head>
         <title>Work page</title>
       </Head>
-      <WorkScreen work={work} />;
+      <WorkScreen work={work} />
     </>
   );
 }
