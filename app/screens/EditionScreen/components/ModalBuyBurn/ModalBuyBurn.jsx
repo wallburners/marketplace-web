@@ -1,4 +1,4 @@
-import { Modal, Button, Text } from "app/components";
+import { Button, Modal, Text } from "app/components";
 import style from "./ModalBuyBurn.module.scss";
 import { burnService, userService } from "app/services";
 import Image from "next/image";
@@ -6,6 +6,8 @@ import { useState } from "react";
 import { Constants } from "app/utils";
 import { CreateCollectorForm } from "app/forms";
 import { useAuth } from "app/context";
+import Lottie from "react-lottie-player";
+import loader from "app/assets/lottie/loader.json";
 
 export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm, onClose, onSuccess }) {
   const { setUser } = useAuth();
@@ -124,7 +126,12 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   }
 
   function renderPending() {
-    return <Text>En attente de MetaMask</Text>;
+    return (
+      <div className={style.containerTextAndLoader}>
+        <Lottie loop animationData={loader} play style={{ width: 24, height: 24 }} />
+        <Text>En attente de MetaMask</Text>
+      </div>
+    );
   }
   function renderRunning() {
     return <Text>En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...</Text>;
@@ -170,6 +177,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>
+          {/*<Lottie loop animationData={lottieJson} play className={style.lottie} />*/}
           <div className={style.containerImage}>
             <Image src={edition.img} layout="responsive" width={200} height={200} />
           </div>

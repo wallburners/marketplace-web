@@ -1,12 +1,22 @@
 
 .containerStatus {
   text-align: center;
+  position: relative;
 
   .containerImage {
     width: 200px;
     text-align: center;
     margin: auto;
     padding: 40px
+  }
+
+  .containerTextAndLoader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    > *:not(:first-child) {
+      margin-left: 10px;
+    }
   }
 }
 

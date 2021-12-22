@@ -8,10 +8,6 @@ import { Utils } from "app/utils";
 export default function EditionBloc({ right = false, work, edition }) {
   const translation = useTranslation();
 
-  function renderPrice() {
-    let price = editionService.getPriceRange(edition);
-    return <Text type="h3">{price}</Text>;
-  }
   function renderFlag() {
     return <EditionFlag />;
   }
@@ -40,6 +36,7 @@ export default function EditionBloc({ right = false, work, edition }) {
         </Button>
       );
     }
+
     return (
       <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
         {translation.buy}
@@ -55,7 +52,7 @@ export default function EditionBloc({ right = false, work, edition }) {
         </ImageWithVisualizer>
       </div>
       <div className={style.infoContainer}>
-        {renderPrice()}
+        <Text type="h3">{edition.pricetag}</Text>
         <div className={style.info}>
           {renderFlag()}
           {renderAvailability()}
