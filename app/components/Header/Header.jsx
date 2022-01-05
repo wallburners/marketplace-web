@@ -78,7 +78,9 @@ export default function Header({ fade = false }) {
             <Image src={Logo} layout="fill" objectFit="contain" />
           </div>
           <div className={style.containerRight}>
-            <Text type="bold">{translation.gettingStarted}</Text>
+            <div className={style.text}>
+              <Text type="bold">{translation.gettingStarted}</Text>
+            </div>
             {renderConnexion()}
           </div>
         </div>

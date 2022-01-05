@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
+const BREAKPOINT_LG = 900;
 
 export default function EditionScreen({ work, edition }) {
   const translation = useTranslation();
   const containerLeftRef = useRef();
+  const containerRightRef = useRef();
   const imageRef = useRef();
   const bottomRef = useRef();
 
@@ -74,16 +76,22 @@ export default function EditionScreen({ work, edition }) {
   }
 
   function onWindowResize() {
-    let containerLeftHeight = containerLeftRef.current.clientHeight;
+    if (window.innerWidth > BREAKPOINT_LG) {
+      let containerLeftHeight = containerLeftRef.current.clientHeight;
+      let containerLeftWidth = containerLeftRef.current.clientWidth;
+      let bottomHeight = bottomRef.current.clientHeight;
+      let padding = 60;
 
-    let bottomHeight = bottomRef.current.clientHeight;
-    let padding = 60;
+      if (imageRef.current && imageRef.current.complete) {
+        let imageWidth = imageRef.current.clientWidth;
+        let imageHeight = imageRef.current.clientHeight;
+        let residualHeight = containerLeftHeight - (imageHeight + bottomHeight) - padding * 2;
+        let residualWidth = containerLeftWidth - imageWidth - padding * 2;
 
-    if (imageRef.current && imageRef.current.complete) {
-      let imageWidth = imageRef.current.clientWidth;
-      let imageHeight = imageRef.current.clientHeight;
-      let residualHeight = containerLeftHeight - (imageHeight + bottomHeight) - padding * 2;
-      setWrapperCenterWidth(((imageHeight + residualHeight) * imageWidth) / imageHeight + "px");
+        setWrapperCenterWidth(((imageHeight + residualHeight) * imageWidth) / imageHeight + "px");
+      }
+    } else {
+      setWrapperCenterWidth("100%");
     }
   }
   useEffect(() => {
@@ -109,6 +117,12 @@ export default function EditionScreen({ work, edition }) {
 
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
+          <div className={style.containerInformations}>
+            <Text type="h1">{work.name}</Text>
+            <div className={style.containerTextDescription}>
+              <Text>{edition.techdetails}</Text>
+            </div>
+          </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
             <ImageWithVisualizer src={edition.img}>
               <img ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
@@ -127,7 +141,7 @@ export default function EditionScreen({ work, edition }) {
             </div>
           </div>
         </div>
-        <div className={style.containerRight}>
+        <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerInformations}>
               <Text type="h2">{work.name}</Text>

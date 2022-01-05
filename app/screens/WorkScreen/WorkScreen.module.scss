@@ -1,14 +1,29 @@
 @import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
 
-.mainContainer {
-  margin-top: 80px;
+.titleContainer {
+  margin-top: 40px;
+  @include breakpoint( md ) {
+    margin-top: 80px;
+  }
 }
 
 .artistAndOptionsContainer {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  @include breakpoint( md ) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   justify-content: space-between;
   margin-top : 50px;
+
+  .galleryContainer {
+    display: none;
+    @include breakpoint( md ) {
+      display : initial;
+    }
+  }
 
   .artistContainer {
     display: flex;
@@ -28,25 +43,33 @@
 
 .informationsContainer {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  > * {
+    margin: 3px 0;
+  }
+  @include breakpoint( md ) {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .tagsContainer {
-    text-align: right;
     > *:not(:first-child) {
       margin-left: 20px;
+    }
+    @include breakpoint( md ) {
+      text-align: right;
     }
   }
 }
 
 .editionsContainer {
-
   .editionsWrapper {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    .editionsStickyColumn {
-      position: -webkit-sticky;
-      position: sticky;
-      z-index: 1;
-      top: $headerHeightPx + 10px;
+    @include breakpoint(md) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      .editionsStickyColumn {
+        position: -webkit-sticky;
+        position: sticky;
+        z-index: 1;
+        top: $headerHeightPx + 10px;
+      }
     }
   }
 }

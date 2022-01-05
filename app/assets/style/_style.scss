@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap');
 @import "_variables.scss";
+@import "_breakpoints.scss";
 
 html, body {
   height : 100%;
@@ -12,6 +13,7 @@ html, body {
   &::-webkit-scrollbar-thumb {
     background: $burn-40;
   }
+
 }
 
 body.modalOpened {

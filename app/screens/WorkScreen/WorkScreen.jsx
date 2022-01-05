@@ -36,8 +36,10 @@ export default function WorkScreen({ work = {} }) {
   return (
     <BackgroundWithOverlay image={Background}>
       <Header fade />
-      <Container className={style.mainContainer}>
-        <Text type="h1">{work.name}</Text>
+      <Container>
+        <div className={style.titleContainer}>
+          <Text type="h1">{work.name}</Text>
+        </div>
 
         <div className={style.artistAndOptionsContainer}>
           <div>
@@ -55,7 +57,7 @@ export default function WorkScreen({ work = {} }) {
               </div>
             </div>
           </div>
-          <div>
+          <div className={style.galleryContainer}>
             <div>
               <Text type="bold">{translation.gallery}</Text>
             </div>
@@ -64,8 +66,12 @@ export default function WorkScreen({ work = {} }) {
             </div>
           </div>
           <div className={style.optionsContainer}>
-            <ButtonWithIcon icon="heart_inactive">{work.likeCount}</ButtonWithIcon>
-            <ButtonWithIcon icon="share">{translation.share}</ButtonWithIcon>
+            <ButtonWithIcon responsive icon="heart_inactive">
+              {work.likeCount}
+            </ButtonWithIcon>
+            <ButtonWithIcon responsive icon="share">
+              {translation.share}
+            </ButtonWithIcon>
           </div>
         </div>
         <hr />

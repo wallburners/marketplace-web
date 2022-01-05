@@ -1,4 +1,5 @@
 @import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
 
 .container {
   display: flex;
@@ -24,19 +25,28 @@
 
 .containerLogo {
   position: relative;
-  width: 200px;
+  width: 120px;
+  @include breakpoint(md) {
+    width: 200px;
+  }
 }
 
 .containerRight {
   display: flex;
   align-items: center;
+  .text {
+    display: none;
+    @include breakpoint(md) {
+      display: initial;
+    }
+  }
   > *:not(:first-child) {
     margin-left: 40px;
   }
 }
 
 .containerUser {
-  max-width: 200px;
+  max-width: 120px;
   border: solid 1px rgba(255, 255, 255, 0.5);
   border-radius: 8px;
   padding : 5px 12px;
