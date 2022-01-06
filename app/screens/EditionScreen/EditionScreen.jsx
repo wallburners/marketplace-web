@@ -133,7 +133,7 @@ export default function EditionScreen({ work, edition }) {
                 <Text type="h4">
                   {translation.exclusiveContent}{" "}
                   <Text type="h4" color="grey">
-                    ({edition.exclusivepreviews.length})
+                    ({edition.exclusivepreviews?.length})
                   </Text>
                 </Text>
               </div>

@@ -1,7 +1,9 @@
+import Config from "./Config";
+
 export default {
   HEADER_AUTHENTICATE: "www-authenticate",
   WB_AUTH_TOKEN: "WB_AUTH_TOKEN",
   WB_USER: "WB_USER",
-  WB_CONTRACT_ADDRESS: "0xf299Ce7B47BF2666e17e016cd38115Df6dBe0aAa",
+  WB_CONTRACT_ADDRESS: Config.WB_address,
   MIN_CONFIRMATION_NODES: 3,
 };

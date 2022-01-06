@@ -3,6 +3,7 @@ import { Routes } from "../utils";
 
 class EditionService {
   async getEdition(id) {
+    console.log(Routes.URL_GET_EDITION(id));
     let request = await axios.get(Routes.URL_GET_EDITION(id));
     return request?.data;
   }

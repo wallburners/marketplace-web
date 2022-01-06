@@ -3,59 +3,6 @@ import Image from "next/image";
 import { ImageWithVisualizer, Text } from "app/components";
 import { useRef } from "react";
 
-const previews = [
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-  {
-    thumburl: "http://int.wallburners.art/img/edition/2-ladyk-peint.jpg",
-    trailerurl: "http://int.wallburners.art/img/edition/2-ladyk-peint-trailer.mp4",
-    type: "video",
-  },
-];
-
 export default function Slider({ exclusivePreviews }) {
   const sliderRef = useRef();
 
@@ -108,10 +55,13 @@ export default function Slider({ exclusivePreviews }) {
         onMouseLeave={sliderMouseUpOrLeave}
         onMouseUp={sliderMouseUpOrLeave}
       >
-        {previews.map(preview => {
+        {exclusivePreviews.map(preview => {
           return (
             <div className={style.element}>
-              <ImageWithVisualizer src={preview.trailerurl} type="video">
+              <ImageWithVisualizer
+                src={preview.type === "video" ? preview.trailerurl : preview.thumburl}
+                type={preview.type}
+              >
                 <img src={preview.thumburl} className={style.elementImage} />
               </ImageWithVisualizer>
             </div>
