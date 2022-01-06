@@ -1,0 +1,14 @@
+# Node image
+FROM node:current-alpine
+# Install the packages
+RUN mkdir /marketplace-web
+WORKDIR /marketplace-web
+COPY jsconfig.json next.config.js package.json /marketplace-web/
+COPY app/ /marketplace-web/app/
+COPY i18n/ /marketplace-web/i18n/
+COPY pages/ /marketplace-web/pages/
+RUN find /marketplace-web/ -type f -exec chmod a-x {} \; 
+RUN apk add yarn
+RUN yarn install && yarn run build
+
+ENTRYPOINT ["yarn", "start"]
