@@ -3,7 +3,7 @@ FROM node:current-alpine
 # Install the packages
 RUN mkdir /marketplace-web
 WORKDIR /marketplace-web
-COPY jsconfig.json next.config.js package.json /marketplace-web/
+COPY jsconfig.json next.config.js config.*.json package.json /marketplace-web/
 COPY app/ /marketplace-web/app/
 COPY i18n/ /marketplace-web/i18n/
 COPY pages/ /marketplace-web/pages/
