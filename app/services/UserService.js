@@ -23,8 +23,32 @@ class UserService {
     }
   }
 
+  getStoredUser() {
+    let user = {};
+    try {
+      user = JSON.parse(localStorage.getItem(Constants.WB_USER));
+    } catch (error) {
+      console.error("Can't retrieve user from localstorage", error);
+    }
+    return user;
+  }
+
   async getCollector(id) {
     let request = await Api().get(Routes.URL_GET_COLLECTOR(id));
+    return request?.data;
+  }
+
+  async getMe() {
+    let user = this.getStoredUser();
+    if (user.id) {
+      let request = await Api().get(Routes.URL_GET_COLLECTOR(user.id));
+      return request?.data;
+    }
+    return Promise.resolve(undefined);
+  }
+
+  async getMeBurns() {
+    let request = await Api().get(Routes.URL_GET_MY_BURNS);
     return request?.data;
   }
 

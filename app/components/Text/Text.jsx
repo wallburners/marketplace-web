@@ -2,10 +2,10 @@ import style from "./Text.module.scss";
 import PropTypes from "prop-types";
 
 export default function Text({ type = "normal", color, children }) {
-  return <span className={`${style[type]} ${style[color]}`}>{children}</span>;
+  return <span className={`${style[type]} ${color ? style[color] : ""}`}>{children}</span>;
 }
 
 Text.propTypes = {
-  type: PropTypes.oneOf(["h1", "h2", "h3", "h4", "small", "normal", "bold"]),
+  type: PropTypes.oneOf(["h1", "h2", "h3", "h4", "small", "normal", "bold", "mute"]),
   color: PropTypes.string,
 };

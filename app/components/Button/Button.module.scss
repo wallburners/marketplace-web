@@ -22,11 +22,21 @@
     width: 100%;
     text-align: center;
   }
+
   &.small-outlined {
     font-size: 16px;
     padding: 8px 12px;
     color : #FFFFFF;
     border: solid 1px #FFFFFF;
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+  &.small-outlined-muted {
+    font-size: 16px;
+    padding: 8px 12px;
+    color : #FFFFFF;
+    border: solid 1px $carbon-70;
     &:hover {
       background-color: rgba(255, 255, 255, 0.2);
     }
@@ -40,6 +50,7 @@
       background-color: #{$burn-50}30;
     }
   }
+
   &.large-outlined {
     font-size: 18px;
     padding: 12px 26px;

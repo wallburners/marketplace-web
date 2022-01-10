@@ -13,7 +13,12 @@ html, body {
   &::-webkit-scrollbar-thumb {
     background: $burn-40;
   }
+}
 
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 body.modalOpened {

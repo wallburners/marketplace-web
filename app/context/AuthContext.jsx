@@ -14,7 +14,7 @@ function useProvideAuth() {
 
   useEffect(() => {
     try {
-      setUser(JSON.parse(localStorage.getItem(Constants.WB_USER)));
+      setUser(userService.getStoredUser());
     } catch (error) {
       console.error("Can't retrieve user from local storage", error);
     }

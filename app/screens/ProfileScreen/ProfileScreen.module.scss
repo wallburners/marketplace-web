@@ -1,0 +1,49 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.headerContainer {
+  background-color: $carbon-90;
+  padding : 50px 0;
+  border-top: solid 1px $carbon-70;
+
+  .headerWrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+  .avatarAndNameContainer {
+    display: flex;
+    align-items: center;
+    .nameContainer {
+      margin-left: 30px;
+      > * {
+        display: block;
+        margin: 3px 0;
+      }
+
+    }
+  }
+  .descriptionAndSocialContainer {
+    width: 50%;
+    > * {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+  .socialContainer {
+    margin-top: 15px;
+    > *:not(:first-child) {
+      margin-left: 10px;
+    }
+  }
+}
+
+.bodyContainer {
+  background-color: $black-background;
+  flex: 1;
+}

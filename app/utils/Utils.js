@@ -18,9 +18,21 @@ function pad2(number) {
   return ("0" + number).slice(-2);
 }
 
+function truncate(fullStr, strLen) {
+  if (fullStr.length <= strLen) return fullStr;
+  let separator = "...";
+  let sepLen = separator.length,
+    charsToShow = strLen - sepLen,
+    frontChars = Math.ceil(charsToShow / 2),
+    backChars = Math.floor(charsToShow / 2);
+
+  return fullStr.substr(0, frontChars) + separator + fullStr.substr(fullStr.length - backChars);
+}
+
 export default {
   isNumber,
   toFancyDate,
   random,
+  truncate,
   pad2,
 };

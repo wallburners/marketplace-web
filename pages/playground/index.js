@@ -10,7 +10,7 @@ export default function Playground() {
     <div style={{ padding: 40 }}>
       <button
         onClick={async () => {
-          let response = await Api().get("http://34.65.132.136/cheat/sendburn/" + user.ethAddr);
+          let response = await Api().get("http://int.wallburners.art/cheat/sendburn/" + user.ethAddr);
           setResult(response.data);
         }}
       >
