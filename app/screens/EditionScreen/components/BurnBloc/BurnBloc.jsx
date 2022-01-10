@@ -18,7 +18,7 @@ export default function BurnBloc({ burn, onClickBuy, onClickPutOnSale }) {
   const [qrCodeData, setQrCodeData] = useState();
 
   function isBurnOwner() {
-    return burn.collector.id === user?.id;
+    return burn.collector?.id === user?.id;
   }
 
   function renderBurnAction() {
@@ -36,7 +36,7 @@ export default function BurnBloc({ burn, onClickBuy, onClickPutOnSale }) {
         </Button>
       );
     }
-    return <UserWithIcon name={burn.collector.name} />;
+    return <UserWithIcon name={burn.collector?.name} />;
   }
 
   function renderBurnPrice() {
@@ -88,7 +88,7 @@ export default function BurnBloc({ burn, onClickBuy, onClickPutOnSale }) {
           )}
         </Modal>
       )}
-      <div className={`${style.container} ${burn.collector.id === user?.id && style.mine}`}>
+      <div className={`${style.container} ${burn.collector?.id === user?.id && style.mine}`}>
         <div>{renderBurnNumber()}</div>
         <div>{renderBurnPrice()}</div>
         <div className={style.burnAction}>{renderBurnAction()}</div>
