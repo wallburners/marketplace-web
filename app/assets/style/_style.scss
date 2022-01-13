@@ -14,6 +14,10 @@ html, body {
     background: $burn-40;
   }
 }
+a {
+  text-decoration: none !important;
+  color : initial;
+}
 
 .container {
   display: flex;

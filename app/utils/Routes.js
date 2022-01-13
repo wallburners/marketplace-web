@@ -7,6 +7,7 @@ export default {
   URL_BURN: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}`,
   URL_BURN_PURCHASE_TOKEN: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}/purchasetoken`,
   URL_BURN_PUT_ON_SALE: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}/putonsale`,
+  URL_BURN_STOP_SALE: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}/stopsale`,
   URL_LOGIN: API_URL + `/login`,
   URL_CREATE_COLLECTOR: API_URL + `/collector`,
   URL_GET_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,

@@ -1,9 +1,9 @@
 import axios from "axios";
-import { Routes } from "../utils";
+import { Routes } from "app/utils";
+import { burnService } from "app/services";
 
 class EditionService {
   async getEdition(id) {
-    console.log(Routes.URL_GET_EDITION(id));
     let request = await axios.get(Routes.URL_GET_EDITION(id));
     return request?.data;
   }
@@ -13,12 +13,11 @@ class EditionService {
       if (edition.burns.length == 1) {
         return edition.burns[0].pricetag;
       }
-      let burns = [...edition.burns].filter(burn => burn.status === "for-sale");
+      let burns = [...edition.burns].filter(burn => burn.status === burnService.BURN_STATUS.forSale);
       if (!burns.length) {
         return "Indisponible";
       }
       burns?.sort((a, b) => a.price - b.price);
-      console.log(burns);
       let firstBurn = burns[0];
       let lastBurn = burns[burns.length - 1];
 

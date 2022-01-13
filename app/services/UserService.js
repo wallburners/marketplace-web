@@ -40,7 +40,7 @@ class UserService {
 
   async getMe() {
     let user = this.getStoredUser();
-    if (user.id) {
+    if (user?.id) {
       let request = await Api().get(Routes.URL_GET_COLLECTOR(user.id));
       return request?.data;
     }
@@ -49,7 +49,7 @@ class UserService {
 
   async getMeBurns() {
     let request = await Api().get(Routes.URL_GET_MY_BURNS);
-    return request?.data;
+    return request?.data?.works;
   }
 
   async createCollector(data) {

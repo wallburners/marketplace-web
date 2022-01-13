@@ -2,8 +2,9 @@ export { default as BackgroundWithOverlay } from "./BackgroundWithOverlay/Backgr
 export { default as Container } from "./Container/Container";
 export { default as Text } from "./Text/Text";
 export { default as Header } from "./Header/Header";
+export { default as Loader } from "./Loader/Loader";
 export { default as ButtonWithIcon } from "./ButtonWithIcon/ButtonWithIcon";
-export { default as TextArea } from "./TextArea/TextArea";
+export { default as ButtonWithDropdown } from "./ButtonWithDropdown/ButtonWithDropdown";
 export { default as Button } from "./Button/Button";
 export { default as Modal } from "./Modal/Modal";
 export { default as Icon } from "./Icon/Icon";

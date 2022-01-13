@@ -14,7 +14,8 @@ export default function Modal({ title, closable = true, onClose, children }) {
     <div className={style.overlay}>
       <div className={style.container}>
         <div className={style.header}>
-          {closable ? <Icon name="close" onClick={onClose} /> : <div>&nbsp;</div>}
+          {closable ? <Icon name="close" pointer onClick={onClose} /> : <div>&nbsp;</div>}
+
           <Text type="h4">{title}</Text>
           <div>&nbsp;</div>
         </div>

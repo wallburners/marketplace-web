@@ -1,0 +1,24 @@
+@import "app/assets/style/variables";
+
+// DROPDOWN
+.dropdown-menu {
+  padding : 0 !important;
+
+  .dropdown-item {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600 !important;
+    color : $carbon-90;
+    margin : 5px 0;
+    &.active, &:active, &:focus, &:hover {
+      background-color: initial !important;
+      color : $carbon-90 !important;
+    }
+    &:hover {
+      color : $burn-50 !important;
+    }
+    &:not(:last-child) {
+      border-bottom: solid 1px $carbon-20;
+    }
+  }
+}

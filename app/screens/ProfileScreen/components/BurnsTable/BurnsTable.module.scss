@@ -1,0 +1,83 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+$paddingHorizontal : 50px;
+
+.titleContainer {
+  padding : 40px 0 20px;
+  > * {
+    display: inline-block;
+    margin-right : 40px;
+  }
+  .title {
+    cursor: pointer;
+    &.active {
+      border-bottom: solid 2px $burn-50;
+    }
+  }
+}
+.table {
+  color: white;
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    font-family: 'Bebas Neue', cursive;
+    color: $carbon-50;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    border-bottom: solid 1px $carbon-70;
+    padding-bottom: 5px;
+    &.center {
+      text-align: center;
+    }
+    &:first-child {
+      padding-left: $paddingHorizontal;
+    }
+
+  }
+  tr:nth-child(even) {
+    background-color: $carbon-90;
+  }
+  td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    &:first-child {
+      padding-left :  $paddingHorizontal;
+    }
+
+
+  }
+}
+.center {
+  text-align: center;
+}
+
+.artworkContainer {
+  display: flex;
+  align-items: center;
+
+  .imageContainer {
+    position: relative;
+    width: 100px;
+    height :80px;
+    .onSaleBadge {
+      position: absolute;
+      background-color: $burn-50;
+      z-index: 1;
+      top : 0;
+      right : 0;
+      padding : 0 5px;
+    }
+  }
+  .infoContainer {
+    margin-left: 16px;
+    > * {
+      display: block;
+    }
+  }
+}
+.visibilityContainer {
+  text-align: center;
+}

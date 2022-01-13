@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
+import Link from "next/link";
+
 const BREAKPOINT_LG = 900;
 
 export default function EditionScreen({ work, edition }) {
@@ -43,36 +45,13 @@ export default function EditionScreen({ work, edition }) {
     setBurnsList(
       burnsList.map(b => {
         if (b.id === burn.id) {
-          b.status = "not-for-sale";
+          b.status = burnService.BURN_STATUS.notForSale;
           b.collector = user;
         }
         return b;
       })
     );
     setModalBuyBurnData();
-  }
-
-  function onBurnPutOnSale(burn, priceTag, price) {
-    setBurnsList(
-      burnsList.map(b => {
-        if (b.id === burn.id) {
-          b.status = "for-sale";
-          b.price = price;
-          b.pricetag = priceTag;
-        }
-        return b;
-      })
-    );
-  }
-
-  async function handleOnClickPutOnSale(burn) {
-    let newPrice = prompt("Price ?");
-    try {
-      let price = await burnService.putOnSale(edition.id, burn.rank, newPrice);
-      onBurnPutOnSale(burn, newPrice + " ETH", price);
-    } catch (error) {
-      console.log(error.response);
-    }
   }
 
   function onWindowResize() {
@@ -118,7 +97,11 @@ export default function EditionScreen({ work, edition }) {
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerInformations}>
-            <Text type="h1">{work.name}</Text>
+            <Link href={`/work/${work.id}`}>
+              <a>
+                <Text type="h1">{work.name}</Text>
+              </a>
+            </Link>
             <div className={style.containerTextDescription}>
               <Text>{edition.techdetails}</Text>
             </div>
@@ -144,7 +127,11 @@ export default function EditionScreen({ work, edition }) {
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerInformations}>
-              <Text type="h2">{work.name}</Text>
+              <Link href={`/work/${work.id}`}>
+                <a>
+                  <Text type="h2">{work.name}</Text>
+                </a>
+              </Link>
               <div className={style.containerTextDescription}>
                 <Text>{edition.techdetails}</Text>
               </div>
@@ -160,7 +147,7 @@ export default function EditionScreen({ work, edition }) {
 
             <div className={style.containerBurnsList}>
               {burnsList.map(burn => {
-                return <BurnBloc burn={burn} onClickBuy={handleOnClickBuy} onClickPutOnSale={handleOnClickPutOnSale} />;
+                return <BurnBloc burn={burn} onClickBuy={handleOnClickBuy} />;
               })}
             </div>
           </div>

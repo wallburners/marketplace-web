@@ -34,6 +34,11 @@
   color : $white;
   font-size: 24px;
 }
+.h5 {
+  font-family: 'Bebas Neue', cursive;
+  color : $white;
+  font-size: 18px;
+}
 
 .small {
   font-family: 'Poppins', sans-serif;
@@ -61,5 +66,6 @@
 }
 
 .orange { color : $burn-50; }
+.red { color : red; }
 .grey { color : $carbon-30; }
 .black { color : $carbon-90; }

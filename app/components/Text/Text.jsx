@@ -6,6 +6,6 @@ export default function Text({ type = "normal", color, children }) {
 }
 
 Text.propTypes = {
-  type: PropTypes.oneOf(["h1", "h2", "h3", "h4", "small", "normal", "bold", "mute"]),
+  type: PropTypes.oneOf(["h1", "h2", "h3", "h4", "h5", "small", "normal", "bold", "mute"]),
   color: PropTypes.string,
 };

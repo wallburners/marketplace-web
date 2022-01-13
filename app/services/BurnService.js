@@ -3,6 +3,11 @@ import { userService } from "app/services";
 import WB from "../Wallburners.json";
 
 class BurnService {
+  BURN_STATUS = {
+    notForSale: "not-for-sale",
+    forSale: "for-sale",
+  };
+
   async prepareBuy(editionId, burnRank, price) {
     try {
       let contract = new Web3.eth.Contract(WB.abi, Constants.WB_CONTRACT_ADDRESS);
@@ -34,6 +39,24 @@ class BurnService {
       console.error(error);
       throw Error(error.message);
     }
+  }
+
+  async stopSale(editionId, burnRank) {
+    try {
+      let response = await Api().put(Routes.URL_BURN_STOP_SALE(editionId, burnRank));
+      return response.data;
+    } catch (error) {
+      console.error(error);
+      throw Error(error.message);
+    }
+  }
+
+  async transfer(burnId) {
+    let response = await Api().put(Routes.URL_TRANSFER_BURN(burnId));
+    await Web3.eth.requestAccounts();
+    let accounts = await Web3.eth.getAccounts();
+    let signed = await Web3.eth.personal.sign(response.data.hostnonce, accounts[0], "");
+    return response.data.hostnonce + "-" + signed + "-" + burnId;
   }
 }
 

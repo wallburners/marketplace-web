@@ -1,0 +1,32 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+.buttonContainer {
+  margin-top: 40px;
+  text-align: center;
+  > *:not(:first-child) {
+    margin-left: 25px;
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  > div {
+    width: 45%;
+  }
+  .sellFormContainer {
+    background-color: $carbon-80;
+    padding : 25px;
+    border-radius: 4px;
+
+    .sellFormFooter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: solid 1px $carbon-70;
+      margin-top: 20px;
+    }
+  }
+}

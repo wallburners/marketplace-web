@@ -29,7 +29,8 @@
     }
   }
   .descriptionAndSocialContainer {
-    width: 50%;
+    width: 40%;
+    word-break: break-all;
     > * {
       width: 100%;
       max-width: 100%;

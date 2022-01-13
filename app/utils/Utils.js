@@ -1,8 +1,13 @@
+import setObjectValue from "set-value";
+
 function isNumber(str) {
   return /^\+?\d+$/.test(str);
 }
 
 function toFancyDate(timestamp) {
+  if (!timestamp) {
+    return "-";
+  }
   let date = new Date(timestamp * 1000);
   return date.toLocaleDateString("default", { year: "numeric", month: "long", day: "numeric" });
 }
@@ -35,4 +40,5 @@ export default {
   random,
   truncate,
   pad2,
+  setObjectValue,
 };

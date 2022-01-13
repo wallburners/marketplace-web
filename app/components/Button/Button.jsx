@@ -2,7 +2,7 @@ import style from "./Button.module.scss";
 import PropTypes from "prop-types";
 import Link from "next/link";
 
-export default function Button({ type = "small-outlined", stretch = false, onClick, linkTo, children }) {
+export default function Button({ type = "small-outlined", stretch = false, onClick, linkTo, disabled, children }) {
   if (linkTo) {
     return (
       <Link href={linkTo}>
@@ -11,7 +11,11 @@ export default function Button({ type = "small-outlined", stretch = false, onCli
     );
   }
   return (
-    <button onClick={onClick} className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>
+    <button
+      disabled={disabled}
+      onClick={onClick}
+      className={`${style.button} ${stretch && style.stretch} ${disabled && style.disabled} ${type && style[type]}`}
+    >
       {children}
     </button>
   );
