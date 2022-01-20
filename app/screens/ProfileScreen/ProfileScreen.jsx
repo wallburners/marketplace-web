@@ -45,7 +45,9 @@ export default function ProfileScreen() {
                   </div>
                 </div>
                 <div className={style.descriptionAndSocialContainer}>
-                  <Text>{me.description}</Text>
+                  <Text>
+                    <div dangerouslySetInnerHTML={{ __html: me.description || "" }} />
+                  </Text>
                   <div className={style.socialContainer}>
                     <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
                       <Text type="small">glafont</Text>

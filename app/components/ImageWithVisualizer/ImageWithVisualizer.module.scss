@@ -1,13 +1,14 @@
-.containerVisualizedImage {
-  position: relative;
-  width: 90vw;
-  height: 90vh;
-  video {
+
+  .image {
+    max-width:100%;
+    max-height:90vh;
+
+  }
+  .video {
     width : 100%;
-    max-height: 100%;
+    max-height: 90vh;
     height: auto;
   }
-}
 
 .container {
   height: 100%;

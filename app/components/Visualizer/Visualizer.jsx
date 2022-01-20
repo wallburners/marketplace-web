@@ -20,7 +20,7 @@ export default function Visualizer({ onClose, children }) {
 
   return (
     <div ref={visualizerRef} className={style.overlay} onClick={handleOnClickOverlay}>
-      <div>
+      <div className={style.container}>
         <div className={style.closeIcon}>
           <Icon name="close-rounded" onClick={onClose} />
         </div>

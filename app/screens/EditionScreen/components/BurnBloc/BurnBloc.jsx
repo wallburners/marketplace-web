@@ -18,7 +18,7 @@ export default function BurnBloc({ burn, onClickBuy }) {
   function renderBurnAction() {
     if (isBurnOwner()) {
       return (
-        <Button stretch type="small-outlined-orange" onClick={() => setShowModal(true)}>
+        <Button linkTo="/me" stretch type="small-outlined-orange">
           {translation.see}
         </Button>
       );

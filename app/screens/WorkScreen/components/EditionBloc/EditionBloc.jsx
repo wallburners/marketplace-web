@@ -1,7 +1,5 @@
 import style from "./EditionBloc.module.scss";
-import Image from "next/image";
 import { Button, EditionFlag, ImageWithVisualizer, Text } from "app/components";
-import { editionService } from "app/services";
 import useTranslation from "i18n";
 import { Utils } from "app/utils";
 
@@ -9,12 +7,12 @@ export default function EditionBloc({ right = false, work, edition }) {
   const translation = useTranslation();
 
   function renderFlag() {
-    return <EditionFlag />;
+    return <EditionFlag type={edition.rareness?.toLowerCase()} />;
   }
 
   function renderAvailability() {
     if (!edition.left) {
-      return <Text>Indisponible</Text>;
+      return <Text>{translation.burnNotAvailable}</Text>;
     }
     let available = Utils.pad2(edition.left);
     let total = Utils.pad2(edition.total);
@@ -39,7 +37,7 @@ export default function EditionBloc({ right = false, work, edition }) {
 
     return (
       <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
-        {translation.buy}
+        {translation.editionBuy}
       </Button>
     );
   }

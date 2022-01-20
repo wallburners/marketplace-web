@@ -6,11 +6,11 @@ html, body {
   height : 100%;
   margin : 0;
   padding : 0;
-  &::-webkit-scrollbar {
+  *::-webkit-scrollbar {
     width: 8px;
     background-color: $carbon-70; /* or add it to the track */
   }
-  &::-webkit-scrollbar-thumb {
+  *::-webkit-scrollbar-thumb {
     background: $burn-40;
   }
 }

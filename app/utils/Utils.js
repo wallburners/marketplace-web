@@ -23,7 +23,7 @@ function pad2(number) {
   return ("0" + number).slice(-2);
 }
 
-function truncate(fullStr, strLen) {
+function truncate(fullStr = "", strLen) {
   if (fullStr.length <= strLen) return fullStr;
   let separator = "...";
   let sepLen = separator.length,
@@ -34,10 +34,40 @@ function truncate(fullStr, strLen) {
   return fullStr.substr(0, frontChars) + separator + fullStr.substr(fullStr.length - backChars);
 }
 
+function getContainedSize(img) {
+  let ratio = img.naturalWidth / img.naturalHeight;
+  let width = img.height * ratio;
+  let height = img.height;
+  if (width > img.width) {
+    width = img.width;
+    height = img.width / ratio;
+  }
+  return [width, height];
+}
+
+function randomFloatRange(min, max) {
+  return (Math.random() * (min - max) + max).toFixed(4);
+}
+
+function countdownFromNowToDate(timestamp) {
+  let countDownDate = new Date(timestamp * 1000);
+  let now = new Date().getTime();
+  let left = countDownDate - now;
+
+  let days = Math.floor(left / (1000 * 60 * 60 * 24));
+  let hours = Math.floor((left % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  let minutes = Math.floor((left % (1000 * 60 * 60)) / (1000 * 60));
+  let seconds = Math.floor((left % (1000 * 60)) / 1000);
+  return `${days}j ${hours}h ${minutes}m ${seconds}s`;
+}
+
 export default {
+  getContainedSize,
   isNumber,
+  countdownFromNowToDate,
   toFancyDate,
   random,
+  randomFloatRange,
   truncate,
   pad2,
   setObjectValue,

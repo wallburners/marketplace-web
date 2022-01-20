@@ -1,17 +1,36 @@
 import { Button, Modal } from "app/components";
 import { EditProfileForm } from "app/forms";
 import { useState } from "react";
-import style from "./ModalEditProfile.module.scss";
 import useTranslation from "i18n";
 import { useAuth } from "app/context";
+import { userService } from "app/services";
+import style from "./ModalEditProfile.module.scss";
 
 export default function ModalEditProfile({ onClose }) {
   const [data, setData] = useState();
   const translation = useTranslation();
   const { user } = useAuth();
 
-  function handleOnEditProfile(e) {
+  async function handleOnEditProfile(e) {
     e.preventDefault();
+    try {
+      await userService.updateCollector(user.id, data);
+      await updateSocialMedia();
+    } catch (error) {
+      console.error("Can't update collector", error);
+    }
+  }
+
+  async function updateSocialMedia() {
+    if (data.social) {
+      Object.keys(data.social)?.map(async key => {
+        try {
+          await userService.updateCollectorSM(user.id, data.social[key], key);
+        } catch (error) {
+          console.error("Can't update social media : " + data.social[key], error);
+        }
+      });
+    }
   }
 
   return (

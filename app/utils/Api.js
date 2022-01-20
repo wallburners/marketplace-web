@@ -9,7 +9,8 @@ instance.interceptors.response.use(
     return response;
   },
   async function (error) {
-    if (401 === error.response.status) {
+    if (401 === error.response?.status) {
+      console.debug("401, trying to log again.");
       let authenticateHdr = error.response.headers[Constants.HEADER_AUTHENTICATE];
       let bearerStart = 'Bearer realm="wbr", challenge="';
       let account = await userService.getCurrentWalletAddress();

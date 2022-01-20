@@ -1,0 +1,47 @@
+import { ButtonWithIcon, Container, Tag, Text } from "app/components";
+import style from "./HeaderBloc.module.scss";
+import Image from "next/image";
+import Avatar from "app/assets/img/avatar_big.png";
+import { Utils } from "app/utils";
+import useTranslation from "i18n";
+
+export default function HeaderBloc({ type, data }) {
+  const translation = useTranslation();
+
+  return (
+    <Container className={style.container}>
+      <div className={style.avatarAndNameContainer}>
+        <div>
+          <Image layout="fixed" src={Avatar} width={110} height={110} />
+        </div>
+        <div className={style.nameContainer}>
+          <div className={style.typeTag}>
+            <Text type="h5">{type}</Text>
+          </div>
+          <Text type="h3">{Utils.truncate(data.name, 30)}</Text>
+          <Text type="mute">
+            {data.worksCount} {translation.artworks}
+          </Text>
+        </div>
+      </div>
+      <div className={style.informationsContainer}>
+        <Text>
+          <div dangerouslySetInnerHTML={{ __html: data.description }} />
+        </Text>
+        <div className={style.tagsContainer}>
+          {data.tags?.map(tag => (
+            <Tag>{tag}</Tag>
+          ))}
+        </div>
+        <div className={style.socialContainer}>
+          <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
+            <Text type="small">{data.name}</Text>
+          </ButtonWithIcon>
+          <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
+            <Text type="small">{data.name}</Text>
+          </ButtonWithIcon>
+        </div>
+      </div>
+    </Container>
+  );
+}

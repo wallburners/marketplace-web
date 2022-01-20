@@ -1,0 +1,47 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.headerContainer {
+  background-color: $carbon-90;
+  border-top: solid 1px $carbon-70;
+  padding : 60px 0;
+}
+.contentContainer {
+  display: flex;
+  flex-direction: row;
+  height: calc(100% - #{$headerHeightPx});
+
+  .listContainer {
+    flex : 1;
+    background-color: $black-background;
+    overflow-y: scroll;
+    height: 100%;
+    .listWrapper {
+      padding : 40px;
+    }
+    .titleAndFilterContainer {
+      background-color: $black-background;
+      padding : 10px 0;
+      position: sticky;
+      display: flex;
+      justify-content: space-between;
+      top : 0;
+    }
+  }
+  .artworkListContainer {
+    > div {
+      margin-bottom: 20px;
+    }
+  }
+  .mapContainer {
+    flex : 1;
+    height: 100%;
+    width: 100%;
+  }
+}

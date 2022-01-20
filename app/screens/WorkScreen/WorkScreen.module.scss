@@ -24,7 +24,9 @@
       display : initial;
     }
   }
-
+  .artistLink {
+    display: inline-block;
+  }
   .artistContainer {
     display: flex;
     flex-direction: row;

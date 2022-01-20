@@ -6,4 +6,5 @@ export default {
   WB_USER: "WB_USER",
   WB_CONTRACT_ADDRESS: Config.WB_address,
   MIN_CONFIRMATION_NODES: 3,
+  GOOGLE_MAP_API_KEY: "AIzaSyApqWXqcArnkula0Z_zrjNjF5T65aSokqs",
 };

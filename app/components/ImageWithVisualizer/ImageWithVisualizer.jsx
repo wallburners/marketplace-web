@@ -10,13 +10,14 @@ export default function ImageWithVisualizer({ src, type = "image", children }) {
 
   function renderImage() {
     if (type === "image") {
-      return <Image src={src} layout="fill" objectFit="contain" />;
+      return <img className={style.image} src={src} />;
     }
   }
+
   function renderVideo() {
     if (type === "video") {
       return (
-        <video playsInline autoPlay muted loop controls={true}>
+        <video className={style.video} playsInline autoPlay muted loop controls={true}>
           <source src={src} type="video/mp4" />
         </video>
       );
@@ -27,10 +28,8 @@ export default function ImageWithVisualizer({ src, type = "image", children }) {
     <>
       {showVisualizer && (
         <Visualizer onClose={() => setShowVisualizer(false)}>
-          <div className={style.containerVisualizedImage}>
-            {renderImage()}
-            {renderVideo()}
-          </div>
+          {renderImage()}
+          {renderVideo()}
         </Visualizer>
       )}
       <div className={style.container} onClick={() => setShowVisualizer(true)}>

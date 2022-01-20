@@ -103,12 +103,14 @@ export default function EditionScreen({ work, edition }) {
               </a>
             </Link>
             <div className={style.containerTextDescription}>
-              <Text>{edition.techdetails}</Text>
+              <Text>
+                <div dangerouslySetInnerHTML={{ __html: edition.techdetails }} />
+              </Text>
             </div>
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
             <ImageWithVisualizer src={edition.img}>
-              <img ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
+              <img className={style.image} ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
             </ImageWithVisualizer>
             <div ref={bottomRef}>
               <div className={style.containerExclusiveContentTitle}>
@@ -133,7 +135,9 @@ export default function EditionScreen({ work, edition }) {
                 </a>
               </Link>
               <div className={style.containerTextDescription}>
-                <Text>{edition.techdetails}</Text>
+                <Text>
+                  <div dangerouslySetInnerHTML={{ __html: edition.techdetails }} />
+                </Text>
               </div>
             </div>
             <div className={style.containerTitleBurnList}>

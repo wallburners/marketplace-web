@@ -1,21 +1,36 @@
 import React from "react";
-import { Icon } from "app/components";
+import { Button, Icon } from "app/components";
 import { Dropdown } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Utils } from "app/utils";
+import style from "./ButtonWithDropdown.module.scss";
 
-function ButtonWithDropdown({ icon, children }) {
-  const CustomToggle = React.forwardRef(({ children, onClick }, ref) => (
-    <Icon
-      ref={ref}
-      name={icon}
-      pointer
-      onClick={e => {
-        e.preventDefault();
-        onClick(e);
-      }}
-    />
-  ));
+function ButtonWithDropdown({ icon, label, children }) {
+  const CustomToggle = React.forwardRef(({ children, onClick }, ref) => {
+    if (icon) {
+      return (
+        <Icon
+          ref={ref}
+          name={icon}
+          pointer
+          onClick={e => {
+            e.preventDefault();
+            onClick(e);
+          }}
+        />
+      );
+    }
+    return (
+      <Button
+        onClick={e => {
+          e.preventDefault();
+          onClick(e);
+        }}
+      >
+        <span className={style.label}> {label}</span> <Icon name="chevron-down" size={16} />
+      </Button>
+    );
+  });
 
   return (
     <Dropdown align="start">

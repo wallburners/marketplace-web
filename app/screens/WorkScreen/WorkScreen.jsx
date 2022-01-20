@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import style from "./WorkScreen.module.scss";
-
+import Link from "next/link";
 import Avatar from "app/assets/img/avatar.png";
 import Background from "app/assets/img/img_background.png";
 import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text, Tag } from "app/components";
@@ -43,19 +43,23 @@ export default function WorkScreen({ work = {} }) {
 
         <div className={style.artistAndOptionsContainer}>
           <div>
-            <div className={style.artistContainer}>
-              <Image src={Avatar} objectFit="contain" />
-              <div className={style.info}>
-                <div>
-                  <Text type="bold">{work.artists[0].name}</Text>
+            <Link href={`/artist/${work.artists[0].id}`}>
+              <a className={style.artistLink}>
+                <div className={style.artistContainer}>
+                  <Image src={Avatar} objectFit="contain" />
+                  <div className={style.info}>
+                    <div>
+                      <Text type="bold">{work.artists[0].name}</Text>
+                    </div>
+                    <div>
+                      <Text type="small">
+                        {work.artists[0].worksCount} {translation.artworks}
+                      </Text>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <Text type="small">
-                    {work.artists[0].worksCount} {translation.artworks}
-                  </Text>
-                </div>
-              </div>
-            </div>
+              </a>
+            </Link>
           </div>
           <div className={style.galleryContainer}>
             <div>
@@ -90,7 +94,9 @@ export default function WorkScreen({ work = {} }) {
         </div>
         <hr />
         <div className={style.descriptionContainer}>
-          <Text>{work.description}</Text>
+          <Text>
+            <div dangerouslySetInnerHTML={{ __html: work.description }} />
+          </Text>
         </div>
         <hr />
         <div className={style.editionsContainer}>
