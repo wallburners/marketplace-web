@@ -29,8 +29,8 @@ export default function BurnsTable() {
     let works = await userService.getMeBurns();
     let nbOnSale = 0;
     works.map(work =>
-      work.editions.map(edition =>
-        edition.burns.map(burn => burn.status === burnService.BURN_STATUS.forSale && nbOnSale++)
+      work.editions?.map(edition =>
+        edition.burns?.map(burn => burn.status === burnService.BURN_STATUS.forSale && nbOnSale++)
       )
     );
     setNumberOfworksOnSale(nbOnSale);
@@ -58,28 +58,29 @@ export default function BurnsTable() {
           </thead>
           <tbody>
             {worksList.map((work, index) => {
-              return work.editions.map(edition => {
-                return edition.burns.map(burn => {
+              return work.editions?.map(edition => {
+                return edition.burns?.map(burn => {
                   return (
                     <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
-                      <td>
+                      <td className={style.firstTd}>
                         <BurnArtworkAndName work={work} edition={edition} burn={burn} />
+                        <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
                       </td>
-                      <td>
+                      <td className={style.td}>
                         <Text>{work.artists[0].name}</Text>
                       </td>
-                      <td>
+                      <td className={style.td}>
                         <Text type="bold">{Web3.utils.fromWei(burn.purchaseprice?.toString() || "", "ether")} ETH</Text>
                       </td>
-                      <td>
+                      <td className={style.td}>
                         <Text>{burn.devicename || "-"}</Text>
                       </td>
-                      <td>
+                      <td className={style.td}>
                         <div className={style.center}>
                           <Icon name="eye" />
                         </div>
                       </td>
-                      <td>
+                      <td className={style.td}>
                         <div className={style.center}>{renderActions({ work, edition, burn })}</div>
                       </td>
                     </tr>
@@ -156,8 +157,8 @@ export default function BurnsTable() {
           </thead>
           <tbody>
             {worksList.map((work, index) => {
-              return work.editions.map(edition => {
-                return edition.burns.map(burn => {
+              return work.editions?.map(edition => {
+                return edition.burns?.map(burn => {
                   if (burn.status === burnService.BURN_STATUS.forSale) {
                     return (
                       <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>

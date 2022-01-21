@@ -26,6 +26,24 @@ export default function ProfileScreen() {
     }
   }
 
+  function renderDescriptionAndSocial() {
+    return (
+      <>
+        <Text>
+          <div dangerouslySetInnerHTML={{ __html: me.description || "" }} />
+        </Text>
+        <div className={style.socialContainer}>
+          <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
+            <Text type="small">glafont</Text>
+          </ButtonWithIcon>
+          <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
+            <Text type="small">glafont</Text>
+          </ButtonWithIcon>
+        </div>
+      </>
+    );
+  }
+
   function renderProfile() {
     if (me) {
       return (
@@ -44,19 +62,7 @@ export default function ProfileScreen() {
                     <Text type="mute">{Utils.truncate(me.ethAddr, 12)}</Text>
                   </div>
                 </div>
-                <div className={style.descriptionAndSocialContainer}>
-                  <Text>
-                    <div dangerouslySetInnerHTML={{ __html: me.description || "" }} />
-                  </Text>
-                  <div className={style.socialContainer}>
-                    <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
-                      <Text type="small">glafont</Text>
-                    </ButtonWithIcon>
-                    <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
-                      <Text type="small">glafont</Text>
-                    </ButtonWithIcon>
-                  </div>
-                </div>
+                <div className={style.descriptionAndSocialContainer}>{renderDescriptionAndSocial()}</div>
                 <div>
                   <ButtonWithIcon
                     type="small-outlined"
@@ -69,6 +75,7 @@ export default function ProfileScreen() {
                   </ButtonWithIcon>
                 </div>
               </div>
+              <div className={style.descriptionAndSocialContainerSM}>{renderDescriptionAndSocial()}</div>
             </Container>
           </div>
           <div className={style.bodyContainer}>

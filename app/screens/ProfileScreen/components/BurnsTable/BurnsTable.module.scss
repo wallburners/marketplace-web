@@ -22,6 +22,10 @@ $paddingHorizontal : 50px;
   border-collapse: collapse;
 
   th {
+    display:none;
+    @include breakpoint(lg) {
+      display: table-cell;
+    }
     font-family: 'Bebas Neue', cursive;
     color: $carbon-50;
     font-size: 14px;
@@ -46,8 +50,25 @@ $paddingHorizontal : 50px;
     &:first-child {
       padding-left :  $paddingHorizontal;
     }
-
-
+  }
+  .td {
+    display:none;
+    @include breakpoint(lg) {
+      display: table-cell;
+    }
+  }
+  .firstTd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .firstTdActions {
+      padding : 20px;
+    }
+    @include breakpoint(lg) {
+      .firstTdActions {
+        display: none;
+      }
+    }
   }
 }
 .center {

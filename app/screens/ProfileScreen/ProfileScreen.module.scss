@@ -10,13 +10,14 @@
 
 .headerContainer {
   background-color: $carbon-90;
-  padding : 50px 0;
+  padding : 40px 0;
   border-top: solid 1px $carbon-70;
 
   .headerWrapper {
     display: flex;
     justify-content: space-between;
   }
+
   .avatarAndNameContainer {
     display: flex;
     align-items: center;
@@ -31,10 +32,22 @@
   }
   .descriptionAndSocialContainer {
     width: 40%;
+    display: none;
+    @include breakpoint(lg) {
+      display: initial;
+    }
     word-break: break-all;
+    margin: 0 20px;
     > * {
       width: 100%;
       max-width: 100%;
+    }
+  }
+  .descriptionAndSocialContainerSM {
+    @extend .descriptionAndSocialContainer;
+    display: initial;
+    @include breakpoint(lg) {
+      display: none;
     }
   }
   .socialContainer {

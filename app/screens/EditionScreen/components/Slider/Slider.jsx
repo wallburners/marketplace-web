@@ -1,5 +1,4 @@
 import style from "./Slider.module.scss";
-import Image from "next/image";
 import { ImageWithVisualizer, Text } from "app/components";
 import { useRef } from "react";
 
@@ -55,7 +54,7 @@ export default function Slider({ exclusivePreviews }) {
         onMouseLeave={sliderMouseUpOrLeave}
         onMouseUp={sliderMouseUpOrLeave}
       >
-        {exclusivePreviews.map(preview => {
+        {exclusivePreviews?.map(preview => {
           return (
             <div className={style.element}>
               <ImageWithVisualizer
