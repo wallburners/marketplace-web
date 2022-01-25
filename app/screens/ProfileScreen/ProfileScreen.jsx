@@ -7,18 +7,37 @@ import { Utils } from "app/utils";
 import Avatar from "app/assets/img/avatar_big.png";
 import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
+import { useRouter } from "next/router";
+import { useAuth } from "../../context";
 
 export default function ProfileScreen() {
   const [me, setMe] = useState();
+  const { setUser } = useAuth();
+  const router = useRouter();
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
 
-  useMemo(() => {
-    (async function () {
+  async function load() {
+    try {
       let me = await userService.getMe();
+      if (!me) {
+        await router.push("/");
+      }
       setMe(me);
-    })();
+      setUser(me);
+    } catch (error) {
+      console.error("Can't get current collector information", error);
+    }
+  }
+
+  useMemo(() => {
+    load();
   }, []);
+
+  async function handleOnEditSuccess() {
+    setShowModalEditProfile(false);
+    await load();
+  }
 
   function renderEmpty() {
     if (!me) {
@@ -33,12 +52,16 @@ export default function ProfileScreen() {
           <div dangerouslySetInnerHTML={{ __html: me.description || "" }} />
         </Text>
         <div className={style.socialContainer}>
-          <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
-            <Text type="small">glafont</Text>
-          </ButtonWithIcon>
-          <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
-            <Text type="small">glafont</Text>
-          </ButtonWithIcon>
+          {me.social?.instagram && (
+            <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
+              <Text type="small">{me.social?.instagram}</Text>
+            </ButtonWithIcon>
+          )}
+          {me.social?.twitter && (
+            <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
+              <Text type="small">{me.social?.twitter}</Text>
+            </ButtonWithIcon>
+          )}
         </div>
       </>
     );
@@ -48,13 +71,19 @@ export default function ProfileScreen() {
     if (me) {
       return (
         <>
-          {showModalEditProfile && <ModalEditProfile onClose={() => setShowModalEditProfile(false)} />}
+          {showModalEditProfile && (
+            <ModalEditProfile
+              user={me}
+              onSuccess={handleOnEditSuccess}
+              onClose={() => setShowModalEditProfile(false)}
+            />
+          )}
           <div className={style.headerContainer}>
             <Container>
               <div className={style.headerWrapper}>
                 <div className={style.avatarAndNameContainer}>
                   <div className={style.avatarContainer}>
-                    <Image layout="fixed" src={Avatar} width={110} height={110} />
+                    <Image layout="fixed" src={Avatar} width={80} height={80} />
                   </div>
                   <div className={style.nameContainer}>
                     <Text type="h4">{Utils.truncate(me.name, 30)}</Text>
@@ -79,9 +108,7 @@ export default function ProfileScreen() {
             </Container>
           </div>
           <div className={style.bodyContainer}>
-            <Container>
-              <BurnsTable />
-            </Container>
+            <BurnsTable />
           </div>
         </>
       );

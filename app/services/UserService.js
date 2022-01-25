@@ -63,7 +63,10 @@ class UserService {
   }
 
   async updateCollectorSM(collectorId, value, media) {
-    let request = await Api().put(Routes.URL_UPDATE_COLLECTOR_SM(collectorId, media), { profile: value });
+    let request = await Api().put(Routes.URL_UPDATE_COLLECTOR_SM(collectorId, media), {
+      profile: value,
+      proof: "proof",
+    });
     return request?.data;
   }
 

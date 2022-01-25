@@ -4,8 +4,10 @@
 .overlay {
   position: fixed;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  overflow-y : auto;
   top: 0;
   left: 0;
   right: 0;

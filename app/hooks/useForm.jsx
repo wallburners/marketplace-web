@@ -11,7 +11,6 @@ export default function useForm(initialState = {}) {
 
   function getInputProps(name) {
     let value = data[name];
-
     if (name.includes(".")) {
       try {
         value = name.split(".").reduce((o, i) => o[i], data);
@@ -27,5 +26,5 @@ export default function useForm(initialState = {}) {
     };
   }
 
-  return { data, getInputProps };
+  return { data, setData, getInputProps };
 }

@@ -30,11 +30,11 @@ const mapStyle = [
 function MarkerWithInfo({ artist, work, visibleId, setVisibleId, activeWork }) {
   function computeMarkerUrl() {
     if (activeWork && activeWork.id === work.id) {
-      return "/marker-selected.svg";
+      return "/img/marker-selected.svg";
     }
-    return "/marker.svg";
+    return "/img/marker.svg";
   }
-  work.id;
+
   return (
     <>
       <Marker
@@ -116,7 +116,6 @@ export default function Map({ works, artist, activeWork }) {
         onUnmount={onUnmount}
       >
         {renderMarkers()}
-        {/* Child components, such as markers, info windows, etc. */}
         <></>
       </GoogleMap>
     </LoadScript>

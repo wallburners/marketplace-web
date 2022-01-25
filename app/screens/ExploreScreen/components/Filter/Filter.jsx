@@ -23,7 +23,7 @@ export default function Filter({ onChange = () => {} }) {
     },
     {
       label: translation.explorer.selectByPriceDesc,
-      value: "pricemin",
+      value: "pricemax",
     },
     {
       label: translation.explorer.selectByDateAsc,

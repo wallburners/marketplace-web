@@ -12,6 +12,17 @@
 
   }
 }
+.cguContainer {
+  margin-top: 10px;
+  * {
+    font-size: 14px;
+  }
+  label {
+    display: inline;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+}
 .buttonContainer {
   margin-top: 40px;
   text-align: center;

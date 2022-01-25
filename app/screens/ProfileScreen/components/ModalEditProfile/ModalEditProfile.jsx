@@ -1,24 +1,32 @@
-import { Button, Modal } from "app/components";
+import { Button, Error, Modal } from "app/components";
 import { EditProfileForm } from "app/forms";
 import { useState } from "react";
 import useTranslation from "i18n";
-import { useAuth } from "app/context";
 import { userService } from "app/services";
 import style from "./ModalEditProfile.module.scss";
 
-export default function ModalEditProfile({ onClose }) {
+export default function ModalEditProfile({ user, onSuccess, onClose }) {
   const [data, setData] = useState();
+  const [formIsOnError, setFormIsOnError] = useState(false);
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState();
+
   const translation = useTranslation();
-  const { user } = useAuth();
 
   async function handleOnEditProfile(e) {
     e.preventDefault();
+    setLoading(true);
     try {
       await userService.updateCollector(user.id, data);
       await updateSocialMedia();
+      // Toast.success(translation.modalEditProfile.informationSaved)
+      onSuccess();
     } catch (error) {
       console.error("Can't update collector", error);
+      setError(error.message);
     }
+    setLoading(false);
   }
 
   async function updateSocialMedia() {
@@ -36,9 +44,12 @@ export default function ModalEditProfile({ onClose }) {
   return (
     <Modal onClose={onClose} title={translation.modalEditProfile.title}>
       <form onSubmit={handleOnEditProfile}>
-        <EditProfileForm initialState={user} onChange={data => setData(data)} />
+        <EditProfileForm initialState={user} onChange={data => setData(data)} onError={setFormIsOnError} />
         <div className={style.buttonContainer}>
-          <Button type="large"> {translation.button.validate}</Button>
+          {error && <Error>{error}</Error>}
+          <Button type="large" loading={loading} disabled={formIsOnError}>
+            {translation.button.validate}
+          </Button>
         </div>
       </form>
     </Modal>

@@ -53,9 +53,8 @@ class BurnService {
 
   async transfer(burnId) {
     let response = await Api().put(Routes.URL_TRANSFER_BURN(burnId));
-    await Web3.eth.requestAccounts();
-    let accounts = await Web3.eth.getAccounts();
-    let signed = await Web3.eth.personal.sign(response.data.hostnonce, accounts[0], "");
+    let account = await userService.getCurrentWalletAddress();
+    let signed = await Web3.eth.personal.sign(response.data.hostnonce, account, "");
     return response.data.hostnonce + "-" + signed + "-" + burnId;
   }
 }

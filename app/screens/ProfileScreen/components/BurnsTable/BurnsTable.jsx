@@ -1,4 +1,4 @@
-import { ButtonWithDropdown, Icon, Text } from "app/components";
+import { Button, ButtonWithDropdown, Container, Icon, Loader, Text } from "app/components";
 import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
@@ -15,6 +15,7 @@ const MODE = {
 export default function BurnsTable() {
   const translation = useTranslation();
   const [worksList, setWorksList] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [numberOfworksOnSale, setNumberOfworksOnSale] = useState();
   const [mode, setMode] = useState(MODE.ALL);
   const [modalTransferBurnData, setModalTransferBurnData] = useState();
@@ -26,15 +27,44 @@ export default function BurnsTable() {
   }, []);
 
   async function load() {
-    let works = await userService.getMeBurns();
-    let nbOnSale = 0;
-    works.map(work =>
-      work.editions?.map(edition =>
-        edition.burns?.map(burn => burn.status === burnService.BURN_STATUS.forSale && nbOnSale++)
-      )
-    );
-    setNumberOfworksOnSale(nbOnSale);
-    setWorksList(works);
+    setLoading(true);
+    try {
+      let works = await userService.getMeBurns();
+      let nbOnSale = 0;
+      works.map(work =>
+        work.editions?.map(edition =>
+          edition.burns?.map(burn => burn.status === burnService.BURN_STATUS.forSale && nbOnSale++)
+        )
+      );
+      setNumberOfworksOnSale(nbOnSale);
+      setWorksList(works);
+    } catch (error) {
+      console.error("Can't fetch current collector burn list", error);
+    }
+    setLoading(false);
+  }
+
+  function renderLoading() {
+    if (loading) {
+      return (
+        <div className={style.emptyContainer}>
+          <Loader size={72} />
+        </div>
+      );
+    }
+  }
+
+  function renderEmpty() {
+    if (!worksList?.length && !loading) {
+      return (
+        <div className={style.emptyContainer}>
+          <Text type="h4">{translation.profileBurnTable.noBurns}</Text>
+          <div className={style.buttonContainer}>
+            <Button linkTo="/">{translation.profileBurnTable.noBurnsButton}</Button>
+          </div>
+        </div>
+      );
+    }
   }
 
   function renderActions({ work, edition, burn }) {
@@ -44,8 +74,97 @@ export default function BurnsTable() {
     return renderAllActionsDropdown({ work, edition, burn });
   }
 
-  function renderAllTable() {
+  function renderHeader() {
+    if (worksList?.length) {
+      return (
+        <div className={style.titleContainer}>
+          <div className={`${style.title} ${mode === MODE.ALL && style.active}`} onClick={() => setMode(MODE.ALL)}>
+            <Text type="h4" color={mode === MODE.ALL ? "orange" : ""}>
+              {translation.profileBurnTable.myBurns} ({worksList.length})
+            </Text>
+          </div>
+          <div
+            className={`${style.title} ${mode === MODE.ON_SALE && style.active}`}
+            onClick={() => setMode(MODE.ON_SALE)}
+          >
+            <Text type="h4" color={mode === MODE.ON_SALE ? "orange" : ""}>
+              {translation.profileBurnTable.myBurnsOnSale} ({numberOfworksOnSale})
+            </Text>
+          </div>
+        </div>
+      );
+    }
+  }
+
+  function renderFirstTdDescription({ work, burn }) {
     if (mode === MODE.ALL) {
+      return (
+        <>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.artist}
+            </Text>
+            <Text>{work.artists[0].name}</Text>
+          </div>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.purchasePrice}
+            </Text>
+            <Text>{computePrice(burn.purchasePrice)}</Text>
+          </div>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.device}
+            </Text>
+            <Text>{burn.devicename || "-"}</Text>
+          </div>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.visibility}
+            </Text>
+            <Icon name="eye" />
+          </div>
+        </>
+      );
+    }
+    if (mode === MODE.ON_SALE) {
+      return (
+        <>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.artist}
+            </Text>
+            <Text>{work.artists[0].name}</Text>
+          </div>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.purchasePrice}
+            </Text>
+            <Text>{computePrice(burn.purchasePrice)}</Text>
+          </div>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.salePrice}
+            </Text>
+            <Text>{computePrice(burn.price)}</Text>
+          </div>
+          <div>
+            <Text type="h5" color="grey">
+              {translation.profileBurnTable.dateSale}
+            </Text>
+            <Text>{Utils.toFancyDate(burn.putonsaletimestamp)}</Text>
+          </div>
+        </>
+      );
+    }
+  }
+
+  function computePrice(price) {
+    return Web3.utils.fromWei(price?.toString() || "", "ether") + " ETH";
+  }
+
+  function renderAllTable() {
+    if (worksList?.length && mode === MODE.ALL) {
       return (
         <table className={style.table}>
           <thead>
@@ -63,14 +182,19 @@ export default function BurnsTable() {
                   return (
                     <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
                       <td className={style.firstTd}>
-                        <BurnArtworkAndName work={work} edition={edition} burn={burn} />
-                        <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
+                        <div className={style.firstTdHeader}>
+                          <BurnArtworkAndName work={work} edition={edition} burn={burn} />
+                          <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
+                        </div>
+                        <div className={style.firstTdDescription}>
+                          {renderFirstTdDescription({ work, edition, burn })}
+                        </div>
                       </td>
                       <td className={style.td}>
                         <Text>{work.artists[0].name}</Text>
                       </td>
                       <td className={style.td}>
-                        <Text type="bold">{Web3.utils.fromWei(burn.purchaseprice?.toString() || "", "ether")} ETH</Text>
+                        <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
                       </td>
                       <td className={style.td}>
                         <Text>{burn.devicename || "-"}</Text>
@@ -144,7 +268,7 @@ export default function BurnsTable() {
   }
 
   function renderOnSaleTable() {
-    if (mode === MODE.ON_SALE) {
+    if (worksList?.length && mode === MODE.ON_SALE) {
       return (
         <table className={style.table}>
           <thead>
@@ -162,24 +286,28 @@ export default function BurnsTable() {
                   if (burn.status === burnService.BURN_STATUS.forSale) {
                     return (
                       <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
-                        <td>
-                          <BurnArtworkAndName work={work} edition={edition} burn={burn} />
+                        <td className={style.firstTd}>
+                          <div className={style.firstTdHeader}>
+                            <BurnArtworkAndName work={work} edition={edition} burn={burn} />
+                            <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
+                          </div>
+                          <div className={style.firstTdDescription}>
+                            {renderFirstTdDescription({ work, edition, burn })}
+                          </div>
                         </td>
-                        <td>
+                        <td className={style.td}>
                           <Text>{work.artists[0].name}</Text>
                         </td>
-                        <td>
-                          <Text type="bold">
-                            {Web3.utils.fromWei(burn.purchaseprice?.toString() || "", "ether")} ETH
-                          </Text>
+                        <td className={style.td}>
+                          <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
                         </td>
-                        <td>
-                          <Text type="bold">{Web3.utils.fromWei(burn.price.toString(), "ether")} ETH</Text>
+                        <td className={style.td}>
+                          <Text type="bold">{computePrice(burn.price)}</Text>
                         </td>
-                        <td>
+                        <td className={style.td}>
                           <Text>{Utils.toFancyDate(burn.putonsaletimestamp)}</Text>
                         </td>
-                        <td>
+                        <td className={style.td}>
                           <div className={style.center}>{renderActions({ work, edition, burn })}</div>
                         </td>
                       </tr>
@@ -205,23 +333,13 @@ export default function BurnsTable() {
       {modalStopSellBurnData && (
         <ModalStopSellBurn {...modalStopSellBurnData} onClose={() => setModalStopSellBurnData()} reload={load} />
       )}
-      <div className={style.titleContainer}>
-        <div className={`${style.title} ${mode === MODE.ALL && style.active}`} onClick={() => setMode(MODE.ALL)}>
-          <Text type="h4" color={mode === MODE.ALL ? "orange" : ""}>
-            {translation.profileBurnTable.myBurns} ({worksList.length})
-          </Text>
-        </div>
-        <div
-          className={`${style.title} ${mode === MODE.ON_SALE && style.active}`}
-          onClick={() => setMode(MODE.ON_SALE)}
-        >
-          <Text type="h4" color={mode === MODE.ON_SALE ? "orange" : ""}>
-            {translation.profileBurnTable.myBurnsOnSale} ({numberOfworksOnSale})
-          </Text>
-        </div>
-      </div>
-      {renderAllTable()}
-      {renderOnSaleTable()}
+      {renderLoading()}
+      {renderEmpty()}
+      <Container>
+        {renderHeader()}
+        {renderAllTable()}
+        {renderOnSaleTable()}
+      </Container>
     </>
   );
 }

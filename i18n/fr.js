@@ -26,9 +26,12 @@ const app = {
   burningIn: "BURNING IN",
   message: {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
+    formEthInput: "La saisie doit être numérique, séparée par des points",
+    formEmailInput: "L'adresse saisie n'est pas valide",
   },
   modalEditProfile: {
     title: "Editer le profil",
+    informationSaved: "Votre profil a bien été mis à jour",
   },
   modalSellBurn: {
     title: "Vendre un burn",
@@ -57,6 +60,8 @@ const app = {
     confirmSell: "Confirmer la mise en vente",
   },
   profileBurnTable: {
+    noBurns: "Vous ne possédez pas encore de burns !",
+    noBurnsButton: "Acheter un burn",
     myBurns: "Mes burns",
     myBurnsOnSale: "Mes burns en vente",
     artwork: "Oeuvre",

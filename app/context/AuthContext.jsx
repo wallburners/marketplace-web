@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { Constants } from "app/utils";
 import { userService } from "../services";
+import { useRouter } from "next/router";
 
 const authContext = createContext();
 
@@ -11,6 +12,7 @@ export function useAuth() {
 function useProvideAuth() {
   // The current user object
   const [user, setUser] = useState({});
+  const router = useRouter();
 
   useEffect(() => {
     try {
@@ -19,9 +21,12 @@ function useProvideAuth() {
       console.error("Can't retrieve user from local storage", error);
     }
     if (window.ethereum) {
-      window.ethereum.on("accountsChanged", function (accounts) {
+      window.ethereum.on("accountsChanged", function () {
         userService.logout();
         setUser({});
+        if (router.pathname === "/me") {
+          router.replace("/");
+        }
       });
     }
   }, []);

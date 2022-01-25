@@ -3,9 +3,7 @@
 .text {
     margin-left: 8px;
     &.responsive {
-        @include breakpoint(sm) {
-            display: none;
-        }
+        display: none;
         @include breakpoint(md) {
             display: initial;
         }

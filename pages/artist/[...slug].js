@@ -1,7 +1,6 @@
 import Head from "next/head";
 import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
-import { useEffect } from "react";
 import { Utils } from "../../app/utils";
 
 export async function getServerSideProps(context) {
@@ -9,7 +8,7 @@ export async function getServerSideProps(context) {
   let works = {};
 
   function curateArtistName(artistName) {
-    return artistName;
+    return artistName.toLowerCase().replace(/[^a-z0-9]/gi, "");
   }
 
   try {
@@ -18,14 +17,15 @@ export async function getServerSideProps(context) {
     artist = await artistService.getArtist(artistId);
     works = await artistService.getWorks(artistId);
     let artistCuratedName = curateArtistName(artist.name);
-    /*if (slug.length === 2) {
+
+    if (slug.length === 1 || artistCuratedName !== curateArtistName(slug[1])) {
       return {
         redirect: {
           destination: `/artist/${artistId}/${artistCuratedName}`,
           permanent: false,
         },
       };
-    }*/
+    }
     Array(10)
       .fill()
       .map((value, index) => {

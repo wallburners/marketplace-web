@@ -3,6 +3,7 @@ export { default as Container } from "./Container/Container";
 export { default as Text } from "./Text/Text";
 export { default as Header } from "./Header/Header";
 export { default as Loader } from "./Loader/Loader";
+export { default as Error } from "./Error/Error";
 export { default as ButtonWithIcon } from "./ButtonWithIcon/ButtonWithIcon";
 export { default as ButtonWithDropdown } from "./ButtonWithDropdown/ButtonWithDropdown";
 export { default as Button } from "./Button/Button";

@@ -3,11 +3,10 @@ import style from "./EditProfileForm.module.scss";
 import { useEffect } from "react";
 import useTranslation from "i18n";
 import { useForm } from "app/hooks";
-import { useRouter } from "next/router";
+import { Regexp } from "app/utils";
 
-export default function EditProfileForm({ initialState, onChange }) {
+export default function EditProfileForm({ initialState, onChange, onError }) {
   const translation = useTranslation();
-  const { locale } = useRouter();
   const { data, getInputProps } = useForm(initialState);
 
   useEffect(() => {
@@ -19,13 +18,20 @@ export default function EditProfileForm({ initialState, onChange }) {
       <div className={style.container}>
         <Text type="h4">{translation.userInformations}</Text>
         <div className={style.rowContainer}>
-          <InputText label={translation.firstname} {...getInputProps("name")} />
+          <InputText label={translation.lastname} {...getInputProps("name")} />
         </div>
         <div className={style.rowContainer}>
-          <InputText required label={translation.email} {...getInputProps("email")} />
+          <InputText
+            regexp={Regexp.email}
+            error={translation.message.formEmailInput}
+            onError={onError}
+            required
+            label={translation.email}
+            {...getInputProps("email")}
+          />
         </div>
         <div className={style.rowContainer}>
-          <InputText type="textarea" label={translation.description} {...getInputProps(`rawdescription.${locale}`)} />
+          <InputText type="textarea" label={translation.description} {...getInputProps("rawdescription")} />
         </div>
         <div className={style.colContainer}>
           <InputText label={translation.socials} icon="instagram" {...getInputProps("social.instagram")} />
