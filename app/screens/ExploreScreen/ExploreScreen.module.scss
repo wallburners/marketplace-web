@@ -18,6 +18,13 @@
   height: calc(100% - #{$headerHeightPx});
 
   .listContainer {
+    display: none;
+    &.selected {
+      display: block;
+    }
+    @include breakpoint(lg) {
+      display: block;
+    }
     flex : 1;
     background-color: $black-background;
     overflow-y: scroll;
@@ -40,6 +47,13 @@
     }
   }
   .mapContainer {
+    display: none;
+    &.selected {
+      display: block;
+    }
+    @include breakpoint(lg) {
+      display: block;
+    }
     flex : 1;
     height: 100%;
     width: 100%;

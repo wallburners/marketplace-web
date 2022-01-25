@@ -4,10 +4,16 @@ import { ArtworkBloc, Filter, HeaderBloc, Map } from "./components";
 import useTranslation from "i18n";
 import { useState } from "react";
 
+const DISPLAY = {
+  LIST: "LIST",
+  MAP: "MAP",
+};
+
 export default function ExploreScreen({ artist, _works }) {
   const translation = useTranslation();
   const [activeWork, setActiveWork] = useState();
   const [works, setWorks] = useState(_works);
+  const [display, setDisplay] = useState(DISPLAY.LIST);
 
   function computeProps() {
     return {
@@ -27,7 +33,7 @@ export default function ExploreScreen({ artist, _works }) {
         <HeaderBloc {...computeProps()} />
       </div>
       <div className={style.contentContainer}>
-        <div className={style.listContainer}>
+        <div className={`${style.listContainer} ${display === DISPLAY.LIST ? style.selected : ""}`}>
           <div className={style.listWrapper}>
             <div className={style.titleAndFilterContainer}>
               <Text type="h3">
@@ -54,7 +60,7 @@ export default function ExploreScreen({ artist, _works }) {
             </div>
           </div>
         </div>
-        <div className={style.mapContainer}>
+        <div className={`${style.mapContainer} ${display === DISPLAY.MAP ? style.selected : ""}`}>
           <Map works={works} artist={artist} activeWork={activeWork} />
         </div>
       </div>
