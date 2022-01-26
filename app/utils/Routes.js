@@ -14,6 +14,7 @@ export default {
   URL_UPDATE_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR_SM: (collectorId, media) => API_URL + `/collector/${collectorId}/social/${media}`,
   URL_GET_COLLECTOR_WORKS: collectorId => API_URL + `/collector/${collectorId}/works`,
+  URL_GET_TAG_WORKS: tagName => API_URL + `/tags/${tagName}/works`,
   URL_GET_WORK: workId => API_URL + `/work/${workId}`,
   URL_GET_EDITION: editionId => API_URL + `/edition/${editionId}`,
   URL_GET_ARTIST: artistId => API_URL + `/artist/${artistId}`,

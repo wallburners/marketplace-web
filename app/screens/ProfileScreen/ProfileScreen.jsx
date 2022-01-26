@@ -8,7 +8,7 @@ import Avatar from "app/assets/img/avatar_big.png";
 import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
 import { useRouter } from "next/router";
-import { useAuth } from "../../context";
+import { useAuth } from "app/context";
 
 export default function ProfileScreen() {
   const [me, setMe] = useState();

@@ -1,0 +1,50 @@
+import Head from "next/head";
+import { ExploreScreen } from "app/screens";
+import { userService } from "app/services";
+import { Utils } from "../../app/utils";
+
+export async function getServerSideProps(context) {
+  let collector = {};
+  let works = {};
+
+  function curateName(name) {
+    return name.toLowerCase().replace(/[^a-z0-9]/gi, "");
+  }
+
+  try {
+    let { slug } = context.params;
+    let collectorId = slug[0];
+    collector = await userService.getCollector(collectorId);
+    works = await userService.getCollectorWorks(collectorId);
+    let collectorCuratedName = curateName(collector.name);
+
+    if (slug.length === 1 || collectorCuratedName !== curateName(slug[1])) {
+      return {
+        redirect: {
+          destination: `/collector/${collectorId}/${collectorCuratedName}`,
+          permanent: false,
+        },
+      };
+    }
+  } catch (error) {
+    console.error(error.response);
+    return {
+      notFound: true,
+    };
+  }
+
+  return {
+    props: { collector, works },
+  };
+}
+
+export default function Collector({ collector, works }) {
+  return (
+    <>
+      <Head>
+        <title>Collector page </title>
+      </Head>
+      <ExploreScreen collector={collector} _works={works} />
+    </>
+  );
+}

@@ -1,4 +1,4 @@
-import { Button, Modal, Text } from "app/components";
+import { Button, Loader, Modal, Text } from "app/components";
 import style from "./ModalBuyBurn.module.scss";
 import { burnService, userService } from "app/services";
 import Image from "next/image";
@@ -8,16 +8,17 @@ import { CreateCollectorForm } from "app/forms";
 import { useAuth } from "app/context";
 import Lottie from "react-lottie-player";
 import loader from "app/assets/lottie/loader.json";
+import useTranslation from "i18n";
 
 export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm, onClose, onSuccess }) {
   const { setUser } = useAuth();
-
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [collectorData, setCollectorData] = useState();
   const [closable, setClosable] = useState(true);
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
+  const translation = useTranslation();
 
   async function handleOnCreateCollector(event) {
     event.preventDefault();
@@ -52,15 +53,18 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
           setReceipt(receipt);
         })
         .on("error", function (error, receipt) {
-          setClosable(true);
-          setTransactionStatus("ERROR");
-          setMessage(error.message);
+          handleError(error);
         });
     } catch (error) {
-      setClosable(true);
-      setTransactionStatus("ERROR");
-      setMessage(error.message);
+      handleError(error);
     }
+  }
+
+  function handleError(error) {
+    setClosable(true);
+    setTransactionStatus("ERROR");
+    let err = translation.modalBuyBurn.errors[error.code];
+    setMessage(err || error.message);
   }
 
   function renderIdle() {
@@ -128,13 +132,18 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   function renderPending() {
     return (
       <div className={style.containerTextAndLoader}>
-        <Lottie loop animationData={loader} play style={{ width: 24, height: 24 }} />
-        <Text>En attente de MetaMask</Text>
+        <Loader size={24} />
+        <Text>{translation.modalBuyBurn.status.pending}</Text>
       </div>
     );
   }
   function renderRunning() {
-    return <Text>En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...</Text>;
+    return (
+      <div className={style.containerTextAndLoader}>
+        <Loader size={24} />
+        <Text>{translation.modalBuyBurn.status.running}</Text>
+      </div>
+    );
   }
 
   function renderConfirmation() {
@@ -143,12 +152,15 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     }
     return (
       <div>
-        <Text>
-          Confirmation de la transaction : {confirmationNumber}/{Constants.MIN_CONFIRMATION_NODES} noeuds.
-        </Text>
+        <div className={style.containerTextAndLoader}>
+          <Loader size={24} />
+          <Text>
+            {translation.modalBuyBurn.status.confirm(`${confirmationNumber}/${Constants.MIN_CONFIRMATION_NODES}`)}
+          </Text>
+        </div>
         {receipt && (
           <div>
-            <Text>Le reçu a bien été généré.</Text>
+            <Text>{translation.modalBuyBurn.status.receipt}</Text>
           </div>
         )}
       </div>
@@ -158,10 +170,10 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   function renderSuccess() {
     return (
       <div>
-        <Text>Succès ! Burn acheté.</Text>
+        <Text>{translation.modalBuyBurn.status.success}</Text>
         <div className={style.containerButtonSuccess}>
           <Button type="small" onClick={() => onSuccess(burn)}>
-            Fermer
+            {translation.button.close}
           </Button>
         </div>
       </div>
@@ -169,11 +181,15 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   }
 
   function renderError() {
-    return <Text>Une erreur est survenue : {message} </Text>;
+    return (
+      <Text>
+        {translation.modalBuyBurn.error} {message}
+      </Text>
+    );
   }
 
   return (
-    <Modal closable={closable} onClose={onClose} title="Compléter l'achat">
+    <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>

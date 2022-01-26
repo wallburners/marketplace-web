@@ -27,7 +27,7 @@ const mapStyle = [
   },
 ];
 
-function MarkerWithInfo({ artist, work, visibleId, setVisibleId, activeWork }) {
+function MarkerWithInfo({ work, visibleId, setVisibleId, activeWork }) {
   function computeMarkerUrl() {
     if (activeWork && activeWork.id === work.id) {
       return "/img/marker-selected.svg";
@@ -44,14 +44,14 @@ function MarkerWithInfo({ artist, work, visibleId, setVisibleId, activeWork }) {
       />
       {visibleId === work.id && (
         <InfoWindow position={{ lat: work.lat, lng: work.long }}>
-          <ArtworkBloc work={work} artist={artist} imgWidth={110} />
+          <ArtworkBloc work={work} imgWidth={110} />
         </InfoWindow>
       )}
     </>
   );
 }
 
-export default function Map({ works, artist, activeWork }) {
+export default function Map({ works, activeWork }) {
   const [visibleId, setVisibleId] = useState();
   const [map, setMap] = useState(null);
 
@@ -63,15 +63,7 @@ export default function Map({ works, artist, activeWork }) {
 
   function renderMarkers() {
     return works?.works?.map(work => {
-      return (
-        <MarkerWithInfo
-          work={work}
-          artist={artist}
-          visibleId={visibleId}
-          setVisibleId={setVisibleId}
-          activeWork={activeWork}
-        />
-      );
+      return <MarkerWithInfo work={work} visibleId={visibleId} setVisibleId={setVisibleId} activeWork={activeWork} />;
     });
   }
 

@@ -38,6 +38,11 @@ class UserService {
     return request?.data;
   }
 
+  async getCollectorWorks(collectorId) {
+    let request = await Api().get(Routes.URL_GET_COLLECTOR_WORKS(collectorId));
+    return request?.data;
+  }
+
   async getMe() {
     let user = this.getStoredUser();
     if (user?.id) {

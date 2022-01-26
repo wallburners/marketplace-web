@@ -52,9 +52,24 @@ const app = {
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Non ullamcorper ultricies quam habitasse egestas sollicitudin integer ornare. Sem ipsum aliquam sit non quam auctor orci. Elementum nisl, etiam dui tinciduntut porttitor urna.",
   },
+  modalBuyBurn: {
+    title: "Compléter l'achat",
+    status: {
+      pending: "En attente de MetaMask",
+      running: "En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...",
+      confirm: value => `Confirmation de la transaction : ${value} noeuds`,
+      receipt: "Le reçu a bien été généré",
+      success: "Le burn a bien été acheté !",
+    },
+    error: "Une erreur est survenue : ",
+    errors: {
+      "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
+    },
+  },
   button: {
     editProfile: "Editer le profil",
     cancel: "Annuler",
+    close: "Fermer",
     validate: "Valider",
     confirm: "Confirmer",
     confirmSell: "Confirmer la mise en vente",
@@ -75,6 +90,8 @@ const app = {
     stopSale: "Retirer de la vente",
   },
   explorer: {
+    switchMap: "Voir la carte",
+    switchList: "Voir la liste",
     selectByNew: "Nouveau",
     selectByArtistNameAsc: "Nom d'artiste A 🠢 Z",
     selectByArtistNameDesc: "Nom d'artiste Z 🠢 A",
@@ -82,6 +99,9 @@ const app = {
     selectByPriceDesc: "Prix décroissant",
     selectByDateAsc: "Date la plus récente",
     selectByDateDesc: "Date la plus ancienne",
+    artist: "Artiste",
+    collector: "Collectionneur",
+    curator: "Curateur",
   },
   userInformations: "Vos coordonnées",
   firstname: "Prénom",
@@ -89,6 +109,10 @@ const app = {
   email: "Email",
   description: "Description",
   socials: "Réseaux sociaux",
+  cgu: {
+    text1: "En cochant cette case, j’accepte les ",
+    text2: "conditions de vente de Wallburners",
+  },
 };
 
 export default app;

@@ -16,29 +16,34 @@ export default function Filter({ onChange = () => {} }) {
     {
       label: translation.explorer.selectByNew,
       value: "id",
+      order: -1,
     },
     {
       label: translation.explorer.selectByPriceAsc,
-      value: "pricemin",
+      value: "minprice",
+      order: -1,
     },
     {
       label: translation.explorer.selectByPriceDesc,
-      value: "pricemax",
+      value: "maxprice",
+      order: 1,
     },
     {
       label: translation.explorer.selectByDateAsc,
       value: "timestamp",
+      order: 1,
     },
     {
       label: translation.explorer.selectByDateDesc,
       value: "timestamp",
+      order: -1,
     },
   ];
   const [label, setLabel] = useState(filterArray[0].label);
 
   function handleOnSelect(filter) {
     setLabel(filter.label);
-    onChange(filter.value);
+    onChange(filter);
   }
 
   return (

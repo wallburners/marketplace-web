@@ -22,6 +22,7 @@ function ButtonWithDropdown({ icon, label, children }) {
     }
     return (
       <Button
+        ref={ref}
         onClick={e => {
           e.preventDefault();
           onClick(e);

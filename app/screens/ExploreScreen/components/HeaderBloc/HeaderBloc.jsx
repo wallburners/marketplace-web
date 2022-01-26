@@ -4,9 +4,34 @@ import Image from "next/image";
 import Avatar from "app/assets/img/avatar_big.png";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
+import { useMemo } from "react";
 
-export default function HeaderBloc({ type, data }) {
+export default function HeaderBloc({ artist, collector }) {
   const translation = useTranslation();
+
+  const data = useMemo(() => {
+    if (artist) {
+      return artist;
+    } else if (collector) {
+      return collector;
+    }
+  }, [artist, collector]);
+
+  function computeType() {
+    if (artist) {
+      return translation.explorer.artist;
+    } else if (collector) {
+      return translation.explorer.collector;
+    }
+  }
+
+  function renderNbOfWorks() {
+    if (artist) {
+      return `${data.worksCount} ${translation.artworks}`;
+    } else if (collector) {
+      return "";
+    }
+  }
 
   return (
     <Container className={style.container}>
@@ -16,12 +41,10 @@ export default function HeaderBloc({ type, data }) {
         </div>
         <div className={style.nameContainer}>
           <div className={style.typeTag}>
-            <Text type="h5">{type}</Text>
+            <Text type="h5">{computeType()}</Text>
           </div>
           <Text type="h3">{Utils.truncate(data.name, 30)}</Text>
-          <Text type="mute">
-            {data.worksCount} {translation.artworks}
-          </Text>
+          <Text type="mute">{renderNbOfWorks()}</Text>
         </div>
       </div>
       <div className={style.informationsContainer}>
@@ -30,7 +53,7 @@ export default function HeaderBloc({ type, data }) {
         </Text>
         <div className={style.tagsContainer}>
           {data.tags?.map(tag => (
-            <Tag>{tag}</Tag>
+            <Tag name={tag} />
           ))}
         </div>
         <div className={style.socialContainer}>

@@ -1,8 +1,24 @@
 import style from "./Text.module.scss";
 import PropTypes from "prop-types";
+import Link from "next/link";
 
-export default function Text({ type = "normal", color, children }) {
-  return <span className={`${style[type]} ${color ? style[color] : ""}`}>{children}</span>;
+export default function Text({ type = "normal", color, children, linkTo, targetBlank }) {
+  const Element = () => <span className={`${style[type]} ${color && style[color]}`}>{children}</span>;
+
+  function wrap() {
+    if (linkTo) {
+      return (
+        <Link href={linkTo}>
+          <a {...(targetBlank ? { target: "_blank" } : "")} className={style.link}>
+            <Element />
+          </a>
+        </Link>
+      );
+    }
+    return <Element />;
+  }
+
+  return wrap();
 }
 
 Text.propTypes = {

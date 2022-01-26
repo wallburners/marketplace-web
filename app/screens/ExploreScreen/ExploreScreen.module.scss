@@ -1,6 +1,8 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
+.headless {
 
+}
 .container {
   display: flex;
   flex-direction: column;
@@ -10,25 +12,34 @@
 .headerContainer {
   background-color: $carbon-90;
   border-top: solid 1px $carbon-70;
-  padding : 60px 0;
+  &:not(.headless) {
+    padding : 50px 0;
+  }
+
 }
 .contentContainer {
   display: flex;
   flex-direction: row;
-  height: calc(100% - #{$headerHeightPx});
+  flex : 1;
+  @include breakpoint(lg) {
+    height: 100%;
+    &:not(.headless) {
+      height: calc(100% - #{$headerHeightPx});
+    }
+  }
 
   .listContainer {
     display: none;
+    flex : 1;
+    background-color: $black-background;
+    height: 100%;
     &.selected {
       display: block;
     }
     @include breakpoint(lg) {
       display: block;
+      overflow-y: scroll;
     }
-    flex : 1;
-    background-color: $black-background;
-    overflow-y: scroll;
-    height: 100%;
     .listWrapper {
       padding : 40px;
     }
@@ -38,7 +49,7 @@
       position: sticky;
       display: flex;
       justify-content: space-between;
-      top : 0;
+      top : 0px;
     }
   }
   .artworkListContainer {
@@ -57,5 +68,16 @@
     flex : 1;
     height: 100%;
     width: 100%;
+  }
+}
+
+.switchButtonContainer {
+  position: fixed;
+  display: block;
+  width: 100%;
+  text-align: center;
+  bottom : 20px;
+  @include breakpoint(lg) {
+    display: none;
   }
 }

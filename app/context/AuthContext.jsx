@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { Constants } from "app/utils";
-import { userService } from "../services";
+import { userService } from "app/services";
 import { useRouter } from "next/router";
 
 const authContext = createContext();

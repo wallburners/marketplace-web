@@ -1,6 +1,6 @@
 import axios from "axios";
 import { Constants, Web3 } from "app/utils";
-import { userService } from "../services";
+import { userService } from "app/services";
 
 const instance = axios.create();
 

@@ -1,47 +1,30 @@
 import style from "./Button.module.scss";
-import PropTypes from "prop-types";
 import Link from "next/link";
 import { Loader } from "app/components";
+import React from "react";
 
-export default function Button({
-  type = "small-outlined",
-  stretch = false,
-  onClick,
-  linkTo,
-  disabled,
-  loading = false,
-  children,
-}) {
-  if (loading) {
-    disabled = loading;
-  }
+export default React.forwardRef(
+  ({ type = "small-outlined", stretch = false, onClick, linkTo, disabled, loading = false, children }, ref) => {
+    if (loading) {
+      disabled = loading;
+    }
 
-  if (linkTo) {
+    if (linkTo) {
+      return (
+        <Link ref={ref} href={linkTo}>
+          <a className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>{children}</a>
+        </Link>
+      );
+    }
     return (
-      <Link href={linkTo}>
-        <a className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>{children}</a>
-      </Link>
+      <button
+        ref={ref}
+        disabled={disabled}
+        onClick={onClick}
+        className={`${style.button} ${stretch && style.stretch} ${disabled && style.disabled} ${type && style[type]}`}
+      >
+        {loading ? <Loader /> : children}
+      </button>
     );
   }
-  return (
-    <button
-      disabled={disabled}
-      onClick={onClick}
-      className={`${style.button} ${stretch && style.stretch} ${disabled && style.disabled} ${type && style[type]}`}
-    >
-      {loading ? <Loader /> : children}
-    </button>
-  );
-}
-
-Button.propTypes = {
-  type: PropTypes.oneOf([
-    "small-outlined",
-    "small-outlined-muted",
-    "small-outlined-orange",
-    "large-outlined",
-    "large-outlined-orange",
-    "large",
-    "small",
-  ]),
-};
+);

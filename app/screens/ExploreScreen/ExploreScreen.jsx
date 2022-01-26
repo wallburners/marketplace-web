@@ -1,38 +1,55 @@
-import { Header, Text } from "app/components";
+import { Button, Container, Header, Text } from "app/components";
 import style from "./ExploreScreen.module.scss";
 import { ArtworkBloc, Filter, HeaderBloc, Map } from "./components";
 import useTranslation from "i18n";
 import { useState } from "react";
+import { useRouter } from "next/router";
 
 const DISPLAY = {
   LIST: "LIST",
   MAP: "MAP",
 };
 
-export default function ExploreScreen({ artist, _works }) {
+export default function ExploreScreen({ artist, collector, tagName, _works, headless = false }) {
   const translation = useTranslation();
+
   const [activeWork, setActiveWork] = useState();
   const [works, setWorks] = useState(_works);
   const [display, setDisplay] = useState(DISPLAY.LIST);
 
-  function computeProps() {
-    return {
-      type: "artist",
-      data: artist,
-    };
+  function handleOnClickSwitchButton() {
+    setDisplay(display === DISPLAY.MAP ? DISPLAY.LIST : DISPLAY.MAP);
   }
 
   function onFilter(filter) {
-    setWorks({ ...works, works: works.works.sort((a, b) => (a[filter] > b[filter] ? 1 : -1)) });
+    setWorks({
+      ...works,
+      works: works.works.sort((a, b) => (a[filter.value] < b[filter.value] ? filter.order : filter.order * -1)),
+    });
+  }
+
+  function renderHeader() {
+    if (headless) {
+      return <></>;
+    }
+    if (!tagName) {
+      return <HeaderBloc artist={artist} collector={collector} />;
+    }
+    return (
+      <Container>
+        <Text type="h1">#{tagName}</Text>
+      </Container>
+    );
   }
 
   return (
     <div className={style.container}>
-      <Header />
-      <div className={style.headerContainer}>
-        <HeaderBloc {...computeProps()} />
-      </div>
-      <div className={style.contentContainer}>
+      {!headless && <Header />}
+      <div className={`${style.headerContainer} ${headless && style.headless}`}>{renderHeader()}</div>
+      <div
+        className={`${style.contentContainer} ${headless && style.headless}`}
+        /* style={{ height: display === DISPLAY.MAP ? "100%" : "" }}*/
+      >
         <div className={`${style.listContainer} ${display === DISPLAY.LIST ? style.selected : ""}`}>
           <div className={style.listWrapper}>
             <div className={style.titleAndFilterContainer}>
@@ -40,7 +57,7 @@ export default function ExploreScreen({ artist, _works }) {
                 {translation.theArtworks}
                 <Text type="h3" color="grey">
                   {" "}
-                  ({3})
+                  ({works.works?.length})
                 </Text>
               </Text>
               <div className={style.filterContainer}>
@@ -49,19 +66,18 @@ export default function ExploreScreen({ artist, _works }) {
             </div>
             <div className={style.artworkListContainer}>
               {works.works?.map(work => (
-                <ArtworkBloc
-                  key={work.id}
-                  artist={artist}
-                  work={work}
-                  onClick={setActiveWork}
-                  activeWork={activeWork}
-                />
+                <ArtworkBloc key={work.id} work={work} onClick={setActiveWork} activeWork={activeWork} />
               ))}
             </div>
           </div>
         </div>
         <div className={`${style.mapContainer} ${display === DISPLAY.MAP ? style.selected : ""}`}>
-          <Map works={works} artist={artist} activeWork={activeWork} />
+          <Map works={works} activeWork={activeWork} />
+        </div>
+        <div className={style.switchButtonContainer}>
+          <Button onClick={handleOnClickSwitchButton} type="large">
+            {translation.explorer[display === DISPLAY.MAP ? "switchList" : "switchMap"]}
+          </Button>
         </div>
       </div>
     </div>

@@ -21,11 +21,8 @@ class BurnService {
       });
       return { buyCall, payload: { from: buyer, value: price, gas: gasEstimate } };
     } catch (error) {
-      if (error.code === -32000) {
-        error.message =
-          "vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)";
-      }
-      throw Error(error.message);
+      console.error("Can't buy burn", error);
+      throw error;
     }
   }
 
@@ -36,7 +33,7 @@ class BurnService {
       });
       return response.data?.price;
     } catch (error) {
-      console.error(error);
+      console.error("Can't put on sale", error);
       throw Error(error.message);
     }
   }

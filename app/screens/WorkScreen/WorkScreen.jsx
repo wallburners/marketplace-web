@@ -88,7 +88,7 @@ export default function WorkScreen({ work = {} }) {
           </div>
           <div className={style.tagsContainer}>
             {work.tags?.map(tag => (
-              <Tag>{tag}</Tag>
+              <Tag name={tag} />
             ))}
           </div>
         </div>

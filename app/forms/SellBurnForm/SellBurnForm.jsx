@@ -1,10 +1,9 @@
 import { InputText, Text } from "app/components";
-
+import style from "./SellBurnForm.module.scss";
 import { useEffect } from "react";
 import useTranslation from "i18n";
 import { useForm } from "app/hooks";
-import { Regexp } from "app/utils";
-import style from "../CreateCollectorForm/CreateCollectorForm.module.scss";
+import { Constants, Regexp } from "app/utils";
 
 export default function SellBurnForm({ onChange, onError }) {
   const translation = useTranslation();
@@ -28,7 +27,10 @@ export default function SellBurnForm({ onChange, onError }) {
         <input required id="cgu-checkbox" type="checkbox" onChange={() => setData({ ...data, cgvcheck: true })} />
         <Text>
           <label htmlFor="cgu-checkbox">
-            En cochant cette case, j’accepte les <Text color="orange">conditions de vente de Wallburners</Text>
+            {translation.cgu.text1}{" "}
+            <Text linkTo={Constants.CGV_URL} targetBlank color="orange">
+              {translation.cgu.text2}
+            </Text>
           </label>
         </Text>
       </div>

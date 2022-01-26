@@ -5,7 +5,7 @@ import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import { useEffect, useState } from "react";
 
-export default function ArtworkBloc({ artist, work, imgWidth = 150, onClick = () => {}, activeWork }) {
+export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, activeWork }) {
   const translation = useTranslation();
   const [seconds, setSeconds] = useState(0);
 
@@ -42,23 +42,21 @@ export default function ArtworkBloc({ artist, work, imgWidth = 150, onClick = ()
       className={`${style.container} ${activeWork && activeWork.id === work.id ? style.selected : ""}`}
       onClick={() => onClick(work)}
     >
-      <div>
-        <img width={imgWidth} src={work.img} />
-      </div>
-      <div className={style.descriptionContainer}>
-        <div onClick={e => e.stopPropagation()} className={style.linkContainer}>
-          <Link href={`/work/${work.id}`}>
-            <a>
-              <Text type="h4">{work.name}</Text>
-            </a>
-          </Link>
-        </div>
+      <img width={imgWidth} src={work.img} />
+      <div className={style.informationContainer}>
+        <div className={style.descriptionContainer}>
+          <div onClick={e => e.stopPropagation()} className={style.linkContainer}>
+            <Text linkTo={`/work/${work.id}`} type="h4">
+              {work.name}
+            </Text>
+          </div>
 
-        <Text type="mute">
-          {artist.name} - {Utils.toFancyDate(work.timestamp)}
-        </Text>
+          <Text type="mute">
+            {work.artists[0].name} - {Utils.toFancyDate(work.timestamp)}
+          </Text>
+        </div>
+        <div className={style.bottomContainer}>{renderBottom()}</div>
       </div>
-      <div className={style.rightContainer}>{renderBottom()}</div>
     </div>
   );
 }

@@ -97,11 +97,10 @@ export default function EditionScreen({ work, edition }) {
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerInformations}>
-            <Link href={`/work/${work.id}`}>
-              <a>
-                <Text type="h1">{work.name}</Text>
-              </a>
-            </Link>
+            <Text linkTo={`/work/${work.id}`} type="h1">
+              {work.name}
+            </Text>
+
             <div className={style.containerTextDescription}>
               <Text>
                 <div dangerouslySetInnerHTML={{ __html: edition.techdetails }} />
@@ -129,11 +128,10 @@ export default function EditionScreen({ work, edition }) {
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerInformations}>
-              <Link href={`/work/${work.id}`}>
-                <a>
-                  <Text type="h2">{work.name}</Text>
-                </a>
-              </Link>
+              <Text linkTo={`/work/${work.id}`} type="h2">
+                {work.name}
+              </Text>
+
               <div className={style.containerTextDescription}>
                 <Text>
                   <div dangerouslySetInnerHTML={{ __html: edition.techdetails }} />

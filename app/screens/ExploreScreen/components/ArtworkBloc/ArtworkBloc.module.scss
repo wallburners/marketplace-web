@@ -15,6 +15,9 @@
     height: auto;
     object-fit: cover;
   }
+  .informationContainer {
+    width: 100%;
+  }
   .descriptionContainer {
     padding : 20px;
     > * {
@@ -28,11 +31,8 @@
       }
     }
   }
-  .rightContainer {
-    display: flex;
-    flex: 1;
-    align-items: flex-end;
-    justify-content: flex-end;
+  .bottomContainer {
+    text-align: right;
     padding : 5px 15px;
   }
 }

@@ -1,7 +1,11 @@
 @import "app/assets/style/variables";
 
-.tag {
+.tag, .tag * {
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
     color: $burn-50;
+    &:hover {
+        color: $burn-50;
+        text-decoration: underline;
+    }
 }

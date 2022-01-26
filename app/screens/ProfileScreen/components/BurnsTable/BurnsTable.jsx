@@ -16,7 +16,7 @@ export default function BurnsTable() {
   const translation = useTranslation();
   const [worksList, setWorksList] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [numberOfworksOnSale, setNumberOfworksOnSale] = useState();
+  const [numberOfWorksOnSale, setNumberOfWorksOnSale] = useState();
   const [mode, setMode] = useState(MODE.ALL);
   const [modalTransferBurnData, setModalTransferBurnData] = useState();
   const [modalSellBurnData, setModalSellBurnData] = useState();
@@ -36,7 +36,10 @@ export default function BurnsTable() {
           edition.burns?.map(burn => burn.status === burnService.BURN_STATUS.forSale && nbOnSale++)
         )
       );
-      setNumberOfworksOnSale(nbOnSale);
+      if (!nbOnSale && mode === MODE.ON_SALE) {
+        setMode(MODE.ALL);
+      }
+      setNumberOfWorksOnSale(nbOnSale);
       setWorksList(works);
     } catch (error) {
       console.error("Can't fetch current collector burn list", error);
@@ -83,14 +86,16 @@ export default function BurnsTable() {
               {translation.profileBurnTable.myBurns} ({worksList.length})
             </Text>
           </div>
-          <div
-            className={`${style.title} ${mode === MODE.ON_SALE && style.active}`}
-            onClick={() => setMode(MODE.ON_SALE)}
-          >
-            <Text type="h4" color={mode === MODE.ON_SALE ? "orange" : ""}>
-              {translation.profileBurnTable.myBurnsOnSale} ({numberOfworksOnSale})
-            </Text>
-          </div>
+          {numberOfWorksOnSale && (
+            <div
+              className={`${style.title} ${mode === MODE.ON_SALE && style.active}`}
+              onClick={() => setMode(MODE.ON_SALE)}
+            >
+              <Text type="h4" color={mode === MODE.ON_SALE ? "orange" : ""}>
+                {translation.profileBurnTable.myBurnsOnSale} ({numberOfWorksOnSale})
+              </Text>
+            </div>
+          )}
         </div>
       );
     }
@@ -104,7 +109,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.artist}
             </Text>
-            <Text>{work.artists[0].name}</Text>
+            <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -134,7 +139,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.artist}
             </Text>
-            <Text>{work.artists[0].name}</Text>
+            <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -191,7 +196,7 @@ export default function BurnsTable() {
                         </div>
                       </td>
                       <td className={style.td}>
-                        <Text>{work.artists[0].name}</Text>
+                        <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
                       </td>
                       <td className={style.td}>
                         <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
@@ -232,7 +237,7 @@ export default function BurnsTable() {
           <Image layout="fill" objectFit="cover" src={edition.img} width={100} height={80} />
         </div>
         <div className={style.infoContainer}>
-          <Text>{work.name}</Text>
+          <Text linkTo={`/work/${work.id}`}>{work.name}</Text>
           <Text type="mute">N° {burn.rank}</Text>
         </div>
       </div>
@@ -296,7 +301,7 @@ export default function BurnsTable() {
                           </div>
                         </td>
                         <td className={style.td}>
-                          <Text>{work.artists[0].name}</Text>
+                          <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
                         </td>
                         <td className={style.td}>
                           <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
@@ -337,6 +342,7 @@ export default function BurnsTable() {
       {renderEmpty()}
       <Container>
         {renderHeader()}
+
         {renderAllTable()}
         {renderOnSaleTable()}
       </Container>

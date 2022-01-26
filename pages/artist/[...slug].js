@@ -2,13 +2,14 @@ import Head from "next/head";
 import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
 import { Utils } from "../../app/utils";
+import web3 from "../../app/utils/Web3";
 
 export async function getServerSideProps(context) {
   let artist = {};
   let works = {};
 
-  function curateArtistName(artistName) {
-    return artistName.toLowerCase().replace(/[^a-z0-9]/gi, "");
+  function curateName(name) {
+    return name.toLowerCase().replace(/[^a-z0-9]/gi, "");
   }
 
   try {
@@ -16,9 +17,9 @@ export async function getServerSideProps(context) {
     let artistId = slug[0];
     artist = await artistService.getArtist(artistId);
     works = await artistService.getWorks(artistId);
-    let artistCuratedName = curateArtistName(artist.name);
-
-    if (slug.length === 1 || artistCuratedName !== curateArtistName(slug[1])) {
+    let artistCuratedName = curateName(artist.name);
+    console.log(works);
+    if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
           destination: `/artist/${artistId}/${artistCuratedName}`,
@@ -26,6 +27,19 @@ export async function getServerSideProps(context) {
         },
       };
     }
+
+    function getRandomPrice() {
+      let price = parseFloat(Utils.randomFloatRange(0, 0.5));
+      let pricewei = web3.utils.toWei(price.toString(), "ether");
+      let re = {
+        pricetag: price + " ETH",
+        minprice: pricewei,
+        maxprice: pricewei,
+      };
+      console.log(re);
+      return re;
+    }
+
     Array(10)
       .fill()
       .map((value, index) => {
@@ -35,7 +49,7 @@ export async function getServerSideProps(context) {
           name: "Girl with Balloon " + index,
           lat: parseFloat(Utils.randomFloatRange(40.0021, 59.2331)),
           long: parseFloat(Utils.randomFloatRange(0, 10.9876)),
-          timestamp: 1034208000,
+          timestamp: Utils.randomFloatRange(1000000000, 1034208000),
           likeCount: 1,
           artists: [
             {
@@ -60,13 +74,14 @@ export async function getServerSideProps(context) {
               tags: ["corsica", "founder", "geek"],
             },
           ],
-          pricetag: "0.000002 ETH",
-          minprice: "2000000000000",
-          maxprice: "2000000000000",
+          ...getRandomPrice(),
         });
       });
   } catch (error) {
     console.error(error.response);
+    return {
+      notFound: true,
+    };
   }
 
   return {
