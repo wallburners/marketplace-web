@@ -6,6 +6,7 @@ import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 import Link from "next/link";
+import { useMetaMask } from "app/hooks";
 
 const BREAKPOINT_LG = 900;
 
@@ -15,6 +16,7 @@ export default function EditionScreen({ work, edition }) {
   const containerRightRef = useRef();
   const imageRef = useRef();
   const bottomRef = useRef();
+  const { isMetaMaskInstalled } = useMetaMask();
 
   const [modalBuyBurnData, setModalBuyBurnData] = useState();
   const [wrapperCenterWidth, setWrapperCenterWidth] = useState("50vh");
@@ -27,7 +29,7 @@ export default function EditionScreen({ work, edition }) {
       setModalBuyBurnData({ burn });
     } else {
       try {
-        userService.isMetaMaskInstalled();
+        await isMetaMaskInstalled();
         let login = await userService.login();
         setModalBuyBurnData({ burn });
         setUser(login);

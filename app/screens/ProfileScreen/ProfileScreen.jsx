@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { userService } from "app/services";
 import { ButtonWithIcon, Container, Header, Text } from "app/components";
@@ -30,7 +30,12 @@ export default function ProfileScreen() {
     }
   }
 
-  useMemo(() => {
+  useEffect(() => {
+    if (window.ethereum) {
+      window.ethereum.on("accountsChanged", function () {
+        router.replace("/");
+      });
+    }
     load();
   }, []);
 

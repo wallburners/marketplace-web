@@ -49,7 +49,7 @@
       position: sticky;
       display: flex;
       justify-content: space-between;
-      top : 0px;
+      top : 0;
     }
   }
   .artworkListContainer {
@@ -62,7 +62,9 @@
     &.selected {
       display: block;
     }
+    min-height: 50vh;
     @include breakpoint(lg) {
+      min-height: unset;
       display: block;
     }
     flex : 1;

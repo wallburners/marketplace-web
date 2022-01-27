@@ -6,12 +6,6 @@ class UserService {
     this.NO_METAMASK = "NO_METAMASK";
   }
 
-  isMetaMaskInstalled() {
-    if (typeof window.ethereum === "undefined" || window.ethereum.isMetaMask !== true) {
-      throw Error(this.NO_METAMASK);
-    }
-  }
-
   async getCurrentWalletAddress() {
     try {
       await Web3.eth.requestAccounts();

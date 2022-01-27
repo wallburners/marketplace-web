@@ -26,11 +26,7 @@ export default function HeaderBloc({ artist, collector }) {
   }
 
   function renderNbOfWorks() {
-    if (artist) {
-      return `${data.worksCount} ${translation.artworks}`;
-    } else if (collector) {
-      return "";
-    }
+    return `${data.workscount || 0} ${translation.artworks}`;
   }
 
   return (

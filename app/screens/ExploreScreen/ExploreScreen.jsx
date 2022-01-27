@@ -46,10 +46,7 @@ export default function ExploreScreen({ artist, collector, tagName, _works, head
     <div className={style.container}>
       {!headless && <Header />}
       <div className={`${style.headerContainer} ${headless && style.headless}`}>{renderHeader()}</div>
-      <div
-        className={`${style.contentContainer} ${headless && style.headless}`}
-        /* style={{ height: display === DISPLAY.MAP ? "100%" : "" }}*/
-      >
+      <div className={`${style.contentContainer} ${headless && style.headless}`}>
         <div className={`${style.listContainer} ${display === DISPLAY.LIST ? style.selected : ""}`}>
           <div className={style.listWrapper}>
             <div className={style.titleAndFilterContainer}>

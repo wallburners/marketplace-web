@@ -55,7 +55,10 @@
 }
 
 .login {
-
+  transition: all 0.2s ease;
+  &:active {
+    transform: scale(0.96);
+  }
   display: flex;
   > *:not(:first-child) {
     margin-left: 15px;

@@ -2,13 +2,14 @@ import style from "./Header.module.scss";
 import Image from "next/image";
 import Logo from "app/assets/img/logo_wallburner.png";
 import Link from "next/link";
-import { Icon, Text, UserWithIcon } from "app/components";
+import { ButtonWithIcon, Icon, Text, UserWithIcon } from "app/components";
 import { useEffect, useState } from "react";
 import { ModalCreateCollector } from "./components";
 import { userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 import { useRouter } from "next/router";
+import { useMetaMask } from "app/hooks";
 
 const BG_COLOR = "rgba(36, 37, 37, 1)";
 
@@ -17,26 +18,23 @@ export default function Header({ fade = false }) {
   const [backgroundColor, setBackgroundColor] = useState(fade ? "" : BG_COLOR);
   const { user, setUser } = useAuth();
   const router = useRouter();
+  const { isMetaMaskInstalled } = useMetaMask();
   const translation = useTranslation();
 
   async function handleLogin() {
     try {
-      userService.isMetaMaskInstalled();
+      await isMetaMaskInstalled();
       let login = await userService.login();
       setUser(login);
     } catch (error) {
       if (error.message === userService.NO_COLLECTOR) {
         setShowModalCreateCollector(true);
-      } else if (error.message === userService.NO_METAMASK) {
-        alert(translation.message.noMetaMask);
       }
     }
   }
 
   function handleOnClickUsername() {
     router.push("/me");
-    /*await userService.logout();
-    setUser({});*/
   }
 
   function renderConnexion() {

@@ -23,9 +23,6 @@ function useProvideAuth() {
       window.ethereum.on("accountsChanged", function () {
         userService.logout();
         setUser({});
-        if (router.pathname === "/me") {
-          router.replace("/");
-        }
       });
     }
   }, []);

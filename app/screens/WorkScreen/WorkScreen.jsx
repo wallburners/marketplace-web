@@ -53,7 +53,7 @@ export default function WorkScreen({ work = {} }) {
                     </div>
                     <div>
                       <Text type="small">
-                        {work.artists[0].worksCount} {translation.artworks}
+                        {work.artists[0].workscount} {translation.artworks}
                       </Text>
                     </div>
                   </div>
