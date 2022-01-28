@@ -21,13 +21,15 @@
   flex-direction: column;
   border: none;
   border-radius: 10px;
+  margin : 0 10px;
   @include breakpoint(lg) {
+    margin : 0;
     width: 70vw;
     min-width: 300px;
   }
   max-width: 800px;
   z-index: 2;
-  padding: 30px 40px;
+  padding: 20px 30px;
   background-color: $modal-background;
 
   .header {

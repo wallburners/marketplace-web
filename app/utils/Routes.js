@@ -23,4 +23,5 @@ export default {
   URL_GET_CURATOR_WORKS: curatorId => API_URL + `/curator/${curatorId}/works`,
   URL_GET_MY_BURNS: API_URL + "/myburns",
   URL_TRANSFER_BURN: id => API_URL + `/burntransfer/${id}`,
+  URL_LIKE_WORK: workId => API_URL + `/work/${workId}/like`,
 };

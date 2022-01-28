@@ -8,7 +8,6 @@ export async function getServerSideProps(context) {
   try {
     let { id } = context.params;
     work = await workService.getWork(id);
-    work.tags = ["Tag1", "Mural", "PARIS"];
   } catch (error) {
     console.error(error.response);
   }

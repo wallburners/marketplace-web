@@ -9,6 +9,7 @@ import { useMemo } from "react";
 export default function HeaderBloc({ artist, collector, curator }) {
   const translation = useTranslation();
 
+  /* ADAPTER - centralisation of entity specs. */
   const data = useMemo(() => {
     if (artist) {
       return artist;
@@ -36,8 +37,8 @@ export default function HeaderBloc({ artist, collector, curator }) {
   return (
     <Container className={style.container}>
       <div className={style.avatarAndNameContainer}>
-        <div>
-          <Image layout="fixed" src={Avatar} width={110} height={110} />
+        <div className={style.avatarContainer}>
+          <Image layout="responsive" src={Avatar} />
         </div>
         <div className={style.nameContainer}>
           <div className={style.typeTag}>

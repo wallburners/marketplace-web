@@ -7,7 +7,9 @@ $paddingHorizontal : 50px;
   padding : 40px 0 20px;
   > * {
     display: inline-block;
-    margin-right : 40px;
+    &:not(:last-child) {
+      margin-right : 24px;
+    }
   }
   .title {
     cursor: pointer;

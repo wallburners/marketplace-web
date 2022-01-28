@@ -168,59 +168,24 @@ export default function BurnsTable() {
     return Web3.utils.fromWei(price?.toString() || "", "ether") + " ETH";
   }
 
-  function renderAllTable() {
-    if (worksList?.length && mode === MODE.ALL) {
-      return (
-        <table className={style.table}>
-          <thead>
-            <th>{translation.profileBurnTable.artwork}</th>
-            <th>{translation.profileBurnTable.artist}</th>
-            <th>{translation.profileBurnTable.purchasePrice}</th>
-            <th>{translation.profileBurnTable.device}</th>
-            <th className={style.center}>{translation.profileBurnTable.visibility}</th>
-            <th className={style.center}>{translation.actions}</th>
-          </thead>
-          <tbody>
-            {worksList.map((work, index) => {
-              return work.editions?.map(edition => {
-                return edition.burns?.map(burn => {
-                  return (
-                    <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
-                      <td className={style.firstTd}>
-                        <div className={style.firstTdHeader}>
-                          <BurnArtworkAndName work={work} edition={edition} burn={burn} />
-                          <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
-                        </div>
-                        <div className={style.firstTdDescription}>
-                          {renderFirstTdDescription({ work, edition, burn })}
-                        </div>
-                      </td>
-                      <td className={style.td}>
-                        <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
-                      </td>
-                      <td className={style.td}>
-                        <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
-                      </td>
-                      <td className={style.td}>
-                        <Text>{burn.devicename || "-"}</Text>
-                      </td>
-                      <td className={style.td}>
-                        <div className={style.center}>
-                          <Icon name="eye" />
-                        </div>
-                      </td>
-                      <td className={style.td}>
-                        <div className={style.center}>{renderActions({ work, edition, burn })}</div>
-                      </td>
-                    </tr>
-                  );
-                });
-              });
-            })}
-          </tbody>
-        </table>
-      );
-    }
+  function renderCommonColumns({ work, edition, burn }) {
+    return (
+      <>
+        <td className={style.firstTd}>
+          <div className={style.firstTdHeader}>
+            <BurnArtworkAndName work={work} edition={edition} burn={burn} />
+            <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
+          </div>
+          <div className={style.firstTdDescription}>{renderFirstTdDescription({ work, edition, burn })}</div>
+        </td>
+        <td className={style.td}>
+          <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
+        </td>
+        <td className={style.td}>
+          <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
+        </td>
+      </>
+    );
   }
 
   const BurnArtworkAndName = ({ work, edition, burn }) => {
@@ -272,6 +237,47 @@ export default function BurnsTable() {
     );
   }
 
+  function renderAllTable() {
+    if (worksList?.length && mode === MODE.ALL) {
+      return (
+        <table className={style.table}>
+          <thead>
+            <th>{translation.profileBurnTable.artwork}</th>
+            <th>{translation.profileBurnTable.artist}</th>
+            <th>{translation.profileBurnTable.purchasePrice}</th>
+            <th>{translation.profileBurnTable.device}</th>
+            <th className={style.center}>{translation.profileBurnTable.visibility}</th>
+            <th className={style.center}>{translation.actions}</th>
+          </thead>
+          <tbody>
+            {worksList.map((work, index) => {
+              return work.editions?.map(edition => {
+                return edition.burns?.map(burn => {
+                  return (
+                    <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
+                      {renderCommonColumns({ work, edition, burn })}
+                      <td className={style.td}>
+                        <Text>{burn.devicename || "-"}</Text>
+                      </td>
+                      <td className={style.td}>
+                        <div className={style.center}>
+                          <Icon name="eye" />
+                        </div>
+                      </td>
+                      <td className={style.td}>
+                        <div className={style.center}>{renderActions({ work, edition, burn })}</div>
+                      </td>
+                    </tr>
+                  );
+                });
+              });
+            })}
+          </tbody>
+        </table>
+      );
+    }
+  }
+
   function renderOnSaleTable() {
     if (worksList?.length && mode === MODE.ON_SALE) {
       return (
@@ -291,21 +297,7 @@ export default function BurnsTable() {
                   if (burn.status === burnService.BURN_STATUS.forSale) {
                     return (
                       <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
-                        <td className={style.firstTd}>
-                          <div className={style.firstTdHeader}>
-                            <BurnArtworkAndName work={work} edition={edition} burn={burn} />
-                            <div className={style.firstTdActions}>{renderActions({ work, edition, burn })}</div>
-                          </div>
-                          <div className={style.firstTdDescription}>
-                            {renderFirstTdDescription({ work, edition, burn })}
-                          </div>
-                        </td>
-                        <td className={style.td}>
-                          <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
-                        </td>
-                        <td className={style.td}>
-                          <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
-                        </td>
+                        {renderCommonColumns({ work, edition, burn })}
                         <td className={style.td}>
                           <Text type="bold">{computePrice(burn.price)}</Text>
                         </td>

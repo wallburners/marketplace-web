@@ -41,7 +41,10 @@
       overflow-y: scroll;
     }
     .listWrapper {
-      padding : 40px;
+      padding : 20px;
+      @include breakpoint(lg) {
+       padding : 40px;
+      }
     }
     .titleAndFilterContainer {
       background-color: $black-background;

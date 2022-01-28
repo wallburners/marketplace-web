@@ -21,8 +21,15 @@
   .avatarAndNameContainer {
     display: flex;
     align-items: center;
+    .avatarContainer {
+      position: relative;
+      width: 50px;
+      @include breakpoint(lg) {
+        width: 80px;
+      }
+    }
     .nameContainer {
-      margin-left: 30px;
+      margin-left: 20px;
       > * {
         display: block;
         margin: 3px 0;
@@ -51,7 +58,7 @@
     }
   }
   .socialContainer {
-    margin-top: 15px;
+    margin-top: 20px;
     > *:not(:first-child) {
       margin-left: 10px;
     }
