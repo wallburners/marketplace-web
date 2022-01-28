@@ -30,9 +30,9 @@ const mapStyle = [
 function MarkerWithInfo({ work, visibleId, setVisibleId, activeWork }) {
   function computeMarkerUrl() {
     if (activeWork && activeWork.id === work.id) {
-      return "/img/marker-selected.svg";
+      return "/app/img/marker-selected.svg";
     }
-    return "/img/marker.svg";
+    return "/app/img/marker.svg";
   }
 
   return (

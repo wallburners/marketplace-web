@@ -10,7 +10,7 @@ const DISPLAY = {
   MAP: "MAP",
 };
 
-export default function ExploreScreen({ artist, collector, tagName, _works, headless = false }) {
+export default function ExploreScreen({ artist, collector, curator, tagName, _works, headless = false }) {
   const translation = useTranslation();
 
   const [activeWork, setActiveWork] = useState();
@@ -33,7 +33,7 @@ export default function ExploreScreen({ artist, collector, tagName, _works, head
       return <></>;
     }
     if (!tagName) {
-      return <HeaderBloc artist={artist} collector={collector} />;
+      return <HeaderBloc curator={curator} artist={artist} collector={collector} />;
     }
     return (
       <Container>

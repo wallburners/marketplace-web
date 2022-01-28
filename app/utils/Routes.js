@@ -19,6 +19,8 @@ export default {
   URL_GET_EDITION: editionId => API_URL + `/edition/${editionId}`,
   URL_GET_ARTIST: artistId => API_URL + `/artist/${artistId}`,
   URL_GET_ARTIST_WORKS: artistId => API_URL + `/artist/${artistId}/works`,
+  URL_GET_CURATOR: curatorId => API_URL + `/curator/${curatorId}`,
+  URL_GET_CURATOR_WORKS: curatorId => API_URL + `/curator/${curatorId}/works`,
   URL_GET_MY_BURNS: API_URL + "/myburns",
   URL_TRANSFER_BURN: id => API_URL + `/burntransfer/${id}`,
 };

@@ -6,7 +6,7 @@ import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import { useMemo } from "react";
 
-export default function HeaderBloc({ artist, collector }) {
+export default function HeaderBloc({ artist, collector, curator }) {
   const translation = useTranslation();
 
   const data = useMemo(() => {
@@ -14,14 +14,18 @@ export default function HeaderBloc({ artist, collector }) {
       return artist;
     } else if (collector) {
       return collector;
+    } else if (curator) {
+      return curator;
     }
-  }, [artist, collector]);
+  }, [artist, collector, curator]);
 
   function computeType() {
     if (artist) {
       return translation.explorer.artist;
     } else if (collector) {
       return translation.explorer.collector;
+    } else if (curator) {
+      return translation.explorer.curator;
     }
   }
 
@@ -39,7 +43,7 @@ export default function HeaderBloc({ artist, collector }) {
           <div className={style.typeTag}>
             <Text type="h5">{computeType()}</Text>
           </div>
-          <Text type="h3">{Utils.truncate(data.name, 30)}</Text>
+          <Text type="h3">{Utils.truncate(data?.name, 30)}</Text>
           <Text type="mute">{renderNbOfWorks()}</Text>
         </div>
       </div>
