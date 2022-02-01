@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { userService } from "app/services";
 import { Utils } from "../../app/utils";
@@ -41,9 +41,9 @@ export async function getServerSideProps(context) {
 export default function Collector({ collector, works }) {
   return (
     <>
-      <Head>
+      <Header>
         <title>Collector page </title>
-      </Head>
+      </Header>
       <ExploreScreen collector={collector} _works={works} />
     </>
   );

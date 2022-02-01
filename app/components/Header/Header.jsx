@@ -4,7 +4,7 @@ import Logo from "app/assets/img/logo_wallburner.png";
 import Link from "next/link";
 import { ButtonWithIcon, Icon, Text, UserWithIcon } from "app/components";
 import { useEffect, useState } from "react";
-import { ModalCreateCollector } from "./components";
+import { LanguageSwitch, ModalCreateCollector } from "./components";
 import { userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
@@ -57,7 +57,10 @@ export default function Header({ fade = false }) {
     if (fade) {
       function onScroll() {
         let opacity = Math.min(window.scrollY / 100, 1);
-        setBackgroundColor(`rgba(36, 37, 37, ${opacity})`);
+        if (opacity > 0.3) {
+          opacity = 0.3;
+        }
+        setBackgroundColor(`rgba(0, 0, 0, ${opacity})`);
       }
       window.addEventListener("scroll", onScroll);
       return () => window.removeEventListener("scroll", onScroll);
@@ -75,8 +78,9 @@ export default function Header({ fade = false }) {
             </a>
           </Link>
           <div className={style.containerRight}>
-            <div className={style.text}>
+            <div className={style.options}>
               <Text type="bold">{translation.gettingStarted}</Text>
+              <LanguageSwitch />
             </div>
             {renderConnexion()}
           </div>

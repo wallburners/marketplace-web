@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { curatorService } from "app/services";
 
@@ -40,9 +40,9 @@ export async function getServerSideProps(context) {
 export default function Curator({ curator, works }) {
   return (
     <>
-      <Head>
+      <Header>
         <title>Curator page </title>
-      </Head>
+      </Header>
       <ExploreScreen curator={curator} _works={works} />
     </>
   );

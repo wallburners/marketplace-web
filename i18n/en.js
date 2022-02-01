@@ -5,7 +5,7 @@ const app = {
   login: "Se connecter",
   gallery: "Gallerie",
   share: "Partager",
-  editions: "Burns exclusifs",
+  editions: "Exclusive burns",
   buy: "Acheter",
   editionBuy: "Voir les burns - Acheter",
   transfer: "Transférer",

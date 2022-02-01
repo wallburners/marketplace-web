@@ -1,6 +1,6 @@
-import Head from "next/head";
 import { workService } from "app/services";
 import { WorkScreen } from "app/screens";
+import { Header } from "pagesComponents";
 
 export async function getServerSideProps(context) {
   let work = {};
@@ -20,9 +20,9 @@ export async function getServerSideProps(context) {
 export default function Work({ work, edition }) {
   return (
     <>
-      <Head>
+      <Header>
         <title>Work page</title>
-      </Head>
+      </Header>
       <WorkScreen work={work} />
     </>
   );

@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
 import { Utils } from "../../app/utils";
@@ -92,9 +92,9 @@ export async function getServerSideProps(context) {
 export default function Artist({ artist, works }) {
   return (
     <>
-      <Head>
+      <Header>
         <title>Artist page </title>
-      </Head>
+      </Header>
       <ExploreScreen artist={artist} _works={works} />
     </>
   );

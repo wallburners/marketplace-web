@@ -13,6 +13,7 @@ export default function ModalTransferBurn({ burn, onClose }) {
     (async function () {
       try {
         let qrCode = await burnService.transfer(burn.id);
+        console.log(qrCode);
         setQrCodeData(qrCode);
       } catch (error) {
         console.error("Can't transfer burn", error);
@@ -50,7 +51,7 @@ export default function ModalTransferBurn({ burn, onClose }) {
           {qrCodeData && (
             <img
               className={style.image}
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrCodeData}`}
+              src={`https://qrickit.com/api/qr.php?d=${encodeURIComponent(qrCodeData)}&qrsize=256`}
             />
           )}
         </div>

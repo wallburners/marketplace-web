@@ -1,13 +1,13 @@
-import Head from "next/head";
+import { Header } from "pagesComponents";
 import { ProfileScreen } from "app/screens";
 
 export default function me() {
   return (
     <>
-      <Head>
+      <Header>
         <title>Wallburners</title>
         <link rel="icon" href="/favicon.ico" />
-      </Head>
+      </Header>
       <ProfileScreen />
     </>
   );

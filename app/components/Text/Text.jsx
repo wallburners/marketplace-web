@@ -2,13 +2,13 @@ import style from "./Text.module.scss";
 import PropTypes from "prop-types";
 import Link from "next/link";
 
-export default function Text({ type = "normal", color, children, linkTo, targetBlank }) {
+export default function Text({ type = "normal", color, children, linkTo, locale, targetBlank }) {
   const Element = () => <span className={`${style[type]} ${color && style[color]}`}>{children}</span>;
 
   function wrap() {
     if (linkTo) {
       return (
-        <Link href={linkTo}>
+        <Link href={linkTo} {...(locale ? { locale: locale } : "")}>
           <a {...(targetBlank ? { target: "_blank" } : "")} className={style.link}>
             <Element />
           </a>

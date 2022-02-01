@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { artistService, tagService } from "app/services";
 import { Utils } from "../../app/utils";
@@ -25,9 +25,9 @@ export async function getServerSideProps(context) {
 export default function Tag({ tagname, works, headless }) {
   return (
     <>
-      <Head>
+      <Header>
         <title>Tag page</title>
-      </Head>
+      </Header>
       <ExploreScreen tagName={tagname} _works={works} headless={headless} />
     </>
   );

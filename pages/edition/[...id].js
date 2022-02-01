@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { Header } from "pagesComponents";
 import { EditionScreen, WorkEditionScreen } from "app/screens";
 import { editionService } from "../../app/services";
 
@@ -23,9 +23,9 @@ export async function getServerSideProps(context) {
 export default function Edition({ work, edition }) {
   return (
     <>
-      <Head>
+      <Header>
         <title>Edition page </title>
-      </Head>
+      </Header>
       <EditionScreen edition={edition} work={work} />
     </>
   );
