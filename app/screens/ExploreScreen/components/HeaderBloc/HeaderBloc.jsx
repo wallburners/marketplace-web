@@ -1,7 +1,7 @@
-import { ButtonWithIcon, Container, Tag, Text } from "app/components";
+import { ButtonWithIcon, Container, Description, Tag, Text } from "app/components";
+import Avatar from "app/assets/img/avatar_big.png";
 import style from "./HeaderBloc.module.scss";
 import Image from "next/image";
-import Avatar from "app/assets/img/avatar_big.png";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import { useMemo } from "react";
@@ -49,9 +49,8 @@ export default function HeaderBloc({ artist, collector, curator }) {
         </div>
       </div>
       <div className={style.informationsContainer}>
-        <Text>
-          <div dangerouslySetInnerHTML={{ __html: data.description }} />
-        </Text>
+        <Description>{data.description}</Description>
+
         <div className={style.tagsContainer}>
           {data.tags?.map(tag => (
             <Tag name={tag} />

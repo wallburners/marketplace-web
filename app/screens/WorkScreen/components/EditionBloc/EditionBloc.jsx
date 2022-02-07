@@ -2,6 +2,7 @@ import style from "./EditionBloc.module.scss";
 import { Button, EditionFlag, ImageWithVisualizer, Text } from "app/components";
 import useTranslation from "i18n";
 import { Utils } from "app/utils";
+import Link from "next/link";
 
 export default function EditionBloc({ right = false, work, edition }) {
   const translation = useTranslation();
@@ -50,11 +51,15 @@ export default function EditionBloc({ right = false, work, edition }) {
         </ImageWithVisualizer>
       </div>
       <div className={style.infoContainer}>
-        <Text type="h3">{edition.pricetag}</Text>
-        <div className={style.info}>
-          {renderFlag()}
-          {renderAvailability()}
-        </div>
+        <Link href={`/edition/${edition.id}`}>
+          <a>
+            <Text type="h3">{edition.pricetag}</Text>
+            <div className={style.info}>
+              {renderFlag()}
+              {renderAvailability()}
+            </div>
+          </a>
+        </Link>
         <div className={style.button}>{renderCTA()}</div>
       </div>
     </div>

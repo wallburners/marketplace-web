@@ -3,9 +3,8 @@ import Image from "next/image";
 import style from "./WorkScreen.module.scss";
 import Link from "next/link";
 import Avatar from "app/assets/img/avatar.png";
-import Background from "app/assets/img/img_background.png";
-import { BackgroundWithOverlay, ButtonWithIcon, Container, Header, Text, Tag } from "app/components";
-import { EditionBloc } from "./components";
+import { BackgroundWithOverlay, ButtonWithIcon, Container, Description, Header, Tag, Text } from "app/components";
+import { BurningIn, ButtonLike, EditionBloc } from "./components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 
@@ -13,6 +12,7 @@ const STICKY_TOP = 110;
 
 export default function WorkScreen({ work = {} }) {
   const [stickyTop, setStickyTop] = useState(STICKY_TOP);
+  const [minIndexRightColumn, setMinIndexRightColumn] = useState(work.droptimestamp ? 0 : 1);
   const stickyColumnRef = useRef();
   const translation = useTranslation();
 
@@ -33,8 +33,24 @@ export default function WorkScreen({ work = {} }) {
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
 
+  function handleOnClickShare() {
+    if (navigator.share) {
+      navigator.share({
+        title: document.title,
+        url: window.location,
+      });
+    }
+  }
+
+  function renderFirstEdition() {
+    if (work.droptimestamp) {
+      return <BurningIn work={work} />;
+    }
+    return <EditionBloc work={work} edition={work.editions[0]} />;
+  }
+
   return (
-    <BackgroundWithOverlay image={Background}>
+    <BackgroundWithOverlay image={work.img}>
       <Header fade />
       <Container>
         <div className={style.titleContainer}>
@@ -70,10 +86,8 @@ export default function WorkScreen({ work = {} }) {
             </div>
           </div>
           <div className={style.optionsContainer}>
-            <ButtonWithIcon responsive icon="heart_inactive">
-              {work.likeCount}
-            </ButtonWithIcon>
-            <ButtonWithIcon responsive icon="share">
+            <ButtonLike likecount={work.likecount} workId={work.id} />
+            <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
               {translation.share}
             </ButtonWithIcon>
           </div>
@@ -94,9 +108,7 @@ export default function WorkScreen({ work = {} }) {
         </div>
         <hr />
         <div className={style.descriptionContainer}>
-          <Text>
-            <div dangerouslySetInnerHTML={{ __html: work.description }} />
-          </Text>
+          <Description>{work.description}</Description>
         </div>
         <hr />
         <div className={style.editionsContainer}>
@@ -110,13 +122,13 @@ export default function WorkScreen({ work = {} }) {
                       ({work.editions.length})
                     </Text>
                   </Text>
-                  <EditionBloc work={work} edition={work.editions[0]} />
+                  {renderFirstEdition()}
                 </div>
               </div>
               <div>
                 <Text type="h3">&nbsp;</Text>
                 {work.editions?.map((edition, index) => {
-                  if (index !== 0) {
+                  if (index >= minIndexRightColumn) {
                     return <EditionBloc work={work} right edition={edition} />;
                   }
                 })}

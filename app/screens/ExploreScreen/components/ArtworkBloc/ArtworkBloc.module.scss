@@ -20,13 +20,16 @@
   }
   .descriptionContainer {
     padding : 20px;
-    > * {
-      display: block;
-    }
-    .linkContainer {
-      &:hover {
-        span {
-          text-decoration: underline;
+
+    .linkAndLikeContainer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      .like {
+        display: flex;
+        align-items: center;
+        > *:not(:first-child) {
+          margin-left: 5px;
         }
       }
     }

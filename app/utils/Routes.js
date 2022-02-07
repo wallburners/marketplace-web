@@ -14,6 +14,7 @@ export default {
   URL_UPDATE_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR_SM: (collectorId, media) => API_URL + `/collector/${collectorId}/social/${media}`,
   URL_GET_COLLECTOR_WORKS: collectorId => API_URL + `/collector/${collectorId}/works`,
+  URL_GET_TAG: tagName => API_URL + `/tags/${tagName}`,
   URL_GET_TAG_WORKS: tagName => API_URL + `/tags/${tagName}/works`,
   URL_GET_WORK: workId => API_URL + `/work/${workId}`,
   URL_GET_EDITION: editionId => API_URL + `/edition/${editionId}`,
@@ -23,5 +24,6 @@ export default {
   URL_GET_CURATOR_WORKS: curatorId => API_URL + `/curator/${curatorId}/works`,
   URL_GET_MY_BURNS: API_URL + "/myburns",
   URL_TRANSFER_BURN: id => API_URL + `/burntransfer/${id}`,
+  URL_SHOWOWNER_BURN: id => API_URL + `/burnshowowner/${id}`,
   URL_LIKE_WORK: workId => API_URL + `/work/${workId}/like`,
 };

@@ -1,7 +1,6 @@
 import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { userService } from "app/services";
-import { Utils } from "../../app/utils";
 
 export async function getServerSideProps(context) {
   let collector = {};
@@ -12,10 +11,11 @@ export async function getServerSideProps(context) {
   }
 
   try {
+    let authorizationToken = context.req.cookies?.Authorization;
     let { slug } = context.params;
     let collectorId = slug[0];
     collector = await userService.getCollector(collectorId);
-    works = await userService.getCollectorWorks(collectorId);
+    works = await userService.getCollectorWorks(collectorId, authorizationToken);
     let collectorCuratedName = curateName(collector.name);
 
     if (slug.length === 1 || collectorCuratedName !== curateName(slug[1])) {

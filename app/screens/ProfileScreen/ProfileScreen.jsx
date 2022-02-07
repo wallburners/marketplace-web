@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { userService } from "app/services";
-import { ButtonWithIcon, Container, Header, Text } from "app/components";
+import { ButtonWithIcon, Container, Description, Header, Text } from "app/components";
 import style from "./ProfileScreen.module.scss";
 import { Utils } from "app/utils";
 import Avatar from "app/assets/img/avatar_big.png";
@@ -53,9 +53,7 @@ export default function ProfileScreen() {
   function renderDescriptionAndSocial() {
     return (
       <>
-        <Text>
-          <div dangerouslySetInnerHTML={{ __html: me.description || "" }} />
-        </Text>
+        <Description>{me.description || ""}</Description>
         <div className={style.socialContainer}>
           {me.social?.instagram && (
             <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>

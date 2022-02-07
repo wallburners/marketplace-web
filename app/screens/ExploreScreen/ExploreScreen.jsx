@@ -1,24 +1,39 @@
-import { Button, Container, Header, Text } from "app/components";
+import { BackgroundWithOverlay, Button, Container, Header, Text } from "app/components";
 import style from "./ExploreScreen.module.scss";
-import { ArtworkBloc, Filter, HeaderBloc, Map } from "./components";
+import { ArtworkBloc, Filter, HeaderBloc, Map, TagHeaderBloc } from "./components";
 import useTranslation from "i18n";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Background from "app/assets/img/img_background.png";
 
 const DISPLAY = {
   LIST: "LIST",
   MAP: "MAP",
 };
 
-export default function ExploreScreen({ artist, collector, curator, tagName, _works, headless = false }) {
+/*
+const ExploreContainer = ({ tag, children }) => {
+  /!* if (tag) {
+    return <BackgroundWithOverlay image={tag.img}>{children}</BackgroundWithOverlay>;
+  }*!/
+  return <>{children}</>;
+};
+*/
+
+export default function ExploreScreen({ artist, collector, curator, tag, tagName, _works, headless = false }) {
   const translation = useTranslation();
 
   const [activeWork, setActiveWork] = useState();
   const [works, setWorks] = useState(_works);
-  const [display, setDisplay] = useState(DISPLAY.LIST);
+  const [display, setDisplay] = useState({
+    type: DISPLAY.LIST,
+    scroll: 0,
+  });
 
   function handleOnClickSwitchButton() {
-    setDisplay(display === DISPLAY.MAP ? DISPLAY.LIST : DISPLAY.MAP);
+    let type = display.type === DISPLAY.LIST ? DISPLAY.MAP : DISPLAY.LIST;
+    let scroll = display.type === DISPLAY.LIST ? window.scrollY : display.scroll;
+    setDisplay({ type, scroll });
   }
 
   function onFilter(filter) {
@@ -32,22 +47,39 @@ export default function ExploreScreen({ artist, collector, curator, tagName, _wo
     if (headless) {
       return <></>;
     }
-    if (!tagName) {
-      return <HeaderBloc curator={curator} artist={artist} collector={collector} />;
+    if (tagName && !tag) {
+      return (
+        <Container>
+          <Text type="h1">#{tagName}</Text>
+        </Container>
+      );
     }
-    return (
-      <Container>
-        <Text type="h1">#{tagName}</Text>
-      </Container>
-    );
+    if (tag) {
+      return <TagHeaderBloc tag={tag} />;
+    }
+
+    return <HeaderBloc curator={curator} artist={artist} collector={collector} />;
   }
 
+  useEffect(() => {
+    if (display.type === DISPLAY.LIST) {
+      console.log(display);
+      window.scrollTo(0, display.scroll);
+    }
+  }, [display]);
+
   return (
-    <div className={style.container}>
-      {!headless && <Header />}
-      <div className={`${style.headerContainer} ${headless && style.headless}`}>{renderHeader()}</div>
+    <div
+      className={`${style.container} ${display.type === DISPLAY.LIST && style.responsiveList} ${tag && style.tag}`}
+      style={tag && { backgroundImage: `url(${tag.img})` }}
+    >
+      {!headless && <Header fade={!!tag} />}
+
+      <div className={`${style.headerContainer} ${headless && style.headless} ${tag && style.tag}`}>
+        {renderHeader()}
+      </div>
       <div className={`${style.contentContainer} ${headless && style.headless}`}>
-        <div className={`${style.listContainer} ${display === DISPLAY.LIST ? style.selected : ""}`}>
+        <div className={`${style.listContainer} ${display.type === DISPLAY.LIST ? style.selected : ""}`}>
           <div className={style.listWrapper}>
             <div className={style.titleAndFilterContainer}>
               <Text type="h3">
@@ -68,12 +100,12 @@ export default function ExploreScreen({ artist, collector, curator, tagName, _wo
             </div>
           </div>
         </div>
-        <div className={`${style.mapContainer} ${display === DISPLAY.MAP ? style.selected : ""}`}>
+        <div className={`${style.mapContainer} ${display.type === DISPLAY.MAP ? style.selected : ""}`}>
           <Map works={works} activeWork={activeWork} />
         </div>
         <div className={style.switchButtonContainer}>
           <Button onClick={handleOnClickSwitchButton} type="large">
-            {translation.explorer[display === DISPLAY.MAP ? "switchList" : "switchMap"]}
+            {translation.explorer[display.type === DISPLAY.MAP ? "switchList" : "switchMap"]}
           </Button>
         </div>
       </div>

@@ -58,7 +58,13 @@ function countdownFromNowToDate(timestamp) {
   let hours = Math.floor((left % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   let minutes = Math.floor((left % (1000 * 60 * 60)) / (1000 * 60));
   let seconds = Math.floor((left % (1000 * 60)) / 1000);
-  return `${days}j ${hours}h ${minutes}m ${seconds}s`;
+  return {
+    days: pad2(days),
+    hours: pad2(hours),
+    minutes: pad2(minutes),
+    seconds: pad2(seconds),
+    fancyText: `${days}j ${hours}h ${minutes}m`,
+  };
 }
 
 export default {

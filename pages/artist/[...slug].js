@@ -18,7 +18,6 @@ export async function getServerSideProps(context) {
     artist = await artistService.getArtist(artistId);
     works = await artistService.getWorks(artistId);
     let artistCuratedName = curateName(artist.name);
-    console.log(works);
     if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
@@ -36,7 +35,6 @@ export async function getServerSideProps(context) {
         minprice: pricewei,
         maxprice: pricewei,
       };
-      console.log(re);
       return re;
     }
 

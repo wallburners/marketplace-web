@@ -1,5 +1,5 @@
 import style from "./EditionScreen.module.scss";
-import { Header, Icon, ImageWithVisualizer, Text } from "app/components";
+import { Description, Header, Icon, ImageWithVisualizer, Text } from "app/components";
 import { BurnBloc, ModalBuyBurn, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
@@ -104,9 +104,7 @@ export default function EditionScreen({ work, edition }) {
             </Text>
 
             <div className={style.containerTextDescription}>
-              <Text>
-                <div dangerouslySetInnerHTML={{ __html: edition.techdetails }} />
-              </Text>
+              <Description>{edition.techdetails}</Description>
             </div>
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
@@ -135,9 +133,7 @@ export default function EditionScreen({ work, edition }) {
               </Text>
 
               <div className={style.containerTextDescription}>
-                <Text>
-                  <div dangerouslySetInnerHTML={{ __html: edition.techdetails }} />
-                </Text>
+                <Description>{edition.techdetails}</Description>
               </div>
             </div>
             <div className={style.containerTitleBurnList}>

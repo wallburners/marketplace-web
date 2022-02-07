@@ -4,7 +4,7 @@ import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
 import { Utils, Web3 } from "app/utils";
-import { ModalSellBurn, ModalStopSellBurn, ModalTransferBurn } from "./components";
+import { BurnShowowner, ModalSellBurn, ModalStopSellBurn, ModalTransferBurn } from "./components";
 import useTranslation from "i18n";
 
 const MODE = {
@@ -127,7 +127,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.visibility}
             </Text>
-            <Icon name="eye" />
+            <BurnShowowner />
           </div>
         </>
       );
@@ -261,7 +261,7 @@ export default function BurnsTable() {
                       </td>
                       <td className={style.td}>
                         <div className={style.center}>
-                          <Icon name="eye" />
+                          <BurnShowowner />
                         </div>
                       </td>
                       <td className={style.td}>

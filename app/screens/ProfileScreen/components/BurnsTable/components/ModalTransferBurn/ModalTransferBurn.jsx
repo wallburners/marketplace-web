@@ -13,7 +13,6 @@ export default function ModalTransferBurn({ burn, onClose }) {
     (async function () {
       try {
         let qrCode = await burnService.transfer(burn.id);
-        console.log(qrCode);
         setQrCodeData(qrCode);
       } catch (error) {
         console.error("Can't transfer burn", error);

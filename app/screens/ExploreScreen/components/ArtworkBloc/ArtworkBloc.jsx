@@ -1,9 +1,10 @@
 import style from "./ArtworkBloc.module.scss";
-import { Text } from "app/components";
+import { Icon, Text } from "app/components";
 import Link from "next/link";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import { useEffect, useState } from "react";
+import { ButtonLike } from "../../../WorkScreen/components";
 
 export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, activeWork }) {
   const translation = useTranslation();
@@ -15,7 +16,7 @@ export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, 
     if (work.droptimestamp) {
       interval = setInterval(() => {
         setSeconds(seconds => seconds + 1);
-      }, 1000);
+      }, 60000);
     }
 
     return () => clearInterval(interval);
@@ -30,7 +31,7 @@ export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, 
               {translation.burningIn}
             </Text>
           </div>
-          <Text type="h4">{Utils.countdownFromNowToDate(work.droptimestamp)}</Text>;
+          <Text type="h4">{Utils.countdownFromNowToDate(work.droptimestamp).fancyText}</Text>;
         </div>
       );
     }
@@ -42,13 +43,17 @@ export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, 
       className={`${style.container} ${activeWork && activeWork.id === work.id ? style.selected : ""}`}
       onClick={() => onClick(work)}
     >
-      <img width={imgWidth} src={work.img} />
+      <img alt={work.name} width={imgWidth} src={work.img} />
       <div className={style.informationContainer}>
         <div className={style.descriptionContainer}>
-          <div onClick={e => e.stopPropagation()} className={style.linkContainer}>
+          <div onClick={e => e.stopPropagation()} className={style.linkAndLikeContainer}>
             <Text linkTo={`/work/${work.id}`} type="h4">
               {work.name}
             </Text>
+            <div className={style.like}>
+              <Icon size={20} name="heart_inactive" />
+              <Text>{work.likecount || 0}</Text>
+            </div>
           </div>
 
           <Text type="mute">

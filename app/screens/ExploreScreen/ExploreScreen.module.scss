@@ -1,12 +1,26 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 .headless {
+}
+.tag {
 
 }
 .container {
   display: flex;
   flex-direction: column;
   height: 100%;
+
+  &.responsiveList {
+    height: auto;
+    @include breakpoint(lg) {
+      height: 100%;
+    }
+  }
+  &.tag {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+  }
 }
 
 .headerContainer {
@@ -15,7 +29,10 @@
   &:not(.headless) {
     padding : 50px 0;
   }
-
+  &.tag {
+    background: linear-gradient(to bottom, rgba(255,255,255, 0) 0%, $black-background 100%);
+    border: none;
+  }
 }
 .contentContainer {
   display: flex;
@@ -49,7 +66,7 @@
     .titleAndFilterContainer {
       background-color: $black-background;
       padding : 10px 0;
-      position: sticky;
+     // position: sticky;
       display: flex;
       justify-content: space-between;
       top : 0;

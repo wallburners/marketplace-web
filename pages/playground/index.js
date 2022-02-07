@@ -47,7 +47,6 @@ export default function Playground() {
             });
             setResult(response.data);
           } catch (error) {
-            console.log(error.response);
             setResult(error.response.data);
           }
         }}

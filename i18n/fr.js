@@ -23,7 +23,11 @@ const app = {
   see: "Voir",
   actions: "Actions",
   total: "Total",
-  burningIn: "BURNING IN",
+  burningIn: "burning in",
+  days: "jours",
+  hours: "heures",
+  minutes: "minutes",
+  warn: "m'avertir",
   message: {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
     formEthInput: "La saisie doit être numérique, séparée par des points",

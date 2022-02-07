@@ -1,6 +1,7 @@
 import axios from "axios";
 import { Constants, Web3 } from "app/utils";
 import { userService } from "app/services";
+import Cookies from "universal-cookie";
 
 const instance = axios.create();
 
@@ -20,6 +21,8 @@ instance.interceptors.response.use(
         let signed = await Web3.eth.personal.sign(challenge, account, "");
         let token = `Bearer wbr.${challenge}.${signed}`;
         localStorage.setItem(Constants.WB_AUTH_TOKEN, token);
+        const cookies = new Cookies();
+        cookies.set("Authorization", token, { path: "/" });
         instance.defaults.headers.common["Authorization"] = token;
         error.config.headers["Authorization"] = token;
         return instance.request(error.config);
@@ -32,8 +35,10 @@ instance.interceptors.response.use(
   }
 );
 
-export default function getInstance() {
-  if (typeof window !== "undefined") {
+export default function getInstance(token) {
+  if (token) {
+    instance.defaults.headers.common["Authorization"] = token;
+  } else if (typeof window !== "undefined") {
     instance.defaults.headers.common["Authorization"] = localStorage.getItem(Constants.WB_AUTH_TOKEN);
   }
   return instance;
