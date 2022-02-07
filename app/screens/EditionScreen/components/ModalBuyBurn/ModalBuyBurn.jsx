@@ -6,8 +6,6 @@ import { useState } from "react";
 import { Constants } from "app/utils";
 import { CreateCollectorForm } from "app/forms";
 import { useAuth } from "app/context";
-import Lottie from "react-lottie-player";
-import loader from "app/assets/lottie/loader.json";
 import useTranslation from "i18n";
 
 export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm, onClose, onSuccess }) {

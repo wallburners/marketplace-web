@@ -33,8 +33,15 @@
   background-color: $modal-background;
 
   .header {
-    display: flex;
-    justify-content: space-between;
+    > span {
+      margin-top: 20px;
+      display: block;
+      text-align: center;
+    }
+    @include breakpoint(lg) {
+      display: flex;
+      justify-content: space-between;
+    }
   }
 
   .closeIcon {

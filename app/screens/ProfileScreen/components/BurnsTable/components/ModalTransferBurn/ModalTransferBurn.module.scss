@@ -1,17 +1,30 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
 .container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+  @include breakpoint( lg ) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    > div {
+      width: 45%;
+    }
+  }
+
   margin-top: 50px;
 
   .containerLeft {
-> div {
-  margin : 20px 0;
-}
+    > div {
+      margin : 20px 0;
+    }
   }
   .containerRight {
     text-align: center;
     flex: 1;
+    margin: 40px 0;
+    @include breakpoint( lg ) {
+      margin: 0;
+    }
     .image {
       width: 256px;
     }

@@ -7,16 +7,23 @@
 }
 
 .container {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 40px;
-  > div {
-    width: 45%;
+  @include breakpoint( md ) {
+    display: flex;
+    justify-content: space-between;
+    > div {
+      width: 45%;
+    }
   }
+  margin-top: 40px;
+
   .sellFormContainer {
     background-color: $carbon-80;
     padding : 25px;
     border-radius: 4px;
+    margin-top: 40px;
+    @include breakpoint( md ) {
+      margin-top: 0;
+    }
 
     .sellFormFooter {
       display: flex;
