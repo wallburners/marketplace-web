@@ -146,8 +146,8 @@ export default function EditionScreen({ work, edition }) {
             </div>
 
             <div className={style.containerBurnsList}>
-              {burnsList.map(burn => {
-                return <BurnBloc burn={burn} onClickBuy={handleOnClickBuy} />;
+              {burnsList.map((burn, index) => {
+                return <BurnBloc key={"burnbloc-" + burn.id + "-" + index} burn={burn} onClickBuy={handleOnClickBuy} />;
               })}
             </div>
           </div>

@@ -95,7 +95,12 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
             </div>
             <div className={style.artworkListContainer}>
               {works.works?.map(work => (
-                <ArtworkBloc key={work.id} work={work} onClick={setActiveWork} activeWork={activeWork} />
+                <ArtworkBloc
+                  key={"artworkbloc-" + work.id}
+                  work={work}
+                  onClick={setActiveWork}
+                  activeWork={activeWork}
+                />
               ))}
             </div>
           </div>

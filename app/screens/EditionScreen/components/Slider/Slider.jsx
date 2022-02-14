@@ -54,9 +54,9 @@ export default function Slider({ exclusivePreviews }) {
         onMouseLeave={sliderMouseUpOrLeave}
         onMouseUp={sliderMouseUpOrLeave}
       >
-        {exclusivePreviews?.map(preview => {
+        {exclusivePreviews?.map((preview, index) => {
           return (
-            <div className={style.element}>
+            <div key={"preview-" + index} className={style.element}>
               <ImageWithVisualizer
                 src={preview.type === "video" ? preview.trailerurl : preview.thumburl}
                 type={preview.type}

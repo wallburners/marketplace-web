@@ -63,7 +63,15 @@ export default function Map({ works, activeWork }) {
 
   function renderMarkers() {
     return works?.works?.map(work => {
-      return <MarkerWithInfo work={work} visibleId={visibleId} setVisibleId={setVisibleId} activeWork={activeWork} />;
+      return (
+        <MarkerWithInfo
+          key={"marker-work-" + work.id}
+          work={work}
+          visibleId={visibleId}
+          setVisibleId={setVisibleId}
+          activeWork={activeWork}
+        />
+      );
     });
   }
 

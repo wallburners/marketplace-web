@@ -4,7 +4,7 @@ import style from "./WorkScreen.module.scss";
 import Link from "next/link";
 import Avatar from "app/assets/img/avatar.png";
 import { BackgroundWithOverlay, ButtonWithIcon, Container, Description, Header, Tag, Text } from "app/components";
-import { BurningIn, ButtonLike, EditionBloc } from "./components";
+import { BurningIn, ButtonLike, EditionBloc, ModalShare } from "./components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 
@@ -13,6 +13,7 @@ const STICKY_TOP = 110;
 export default function WorkScreen({ work = {} }) {
   const [stickyTop, setStickyTop] = useState(STICKY_TOP);
   const [minIndexRightColumn, setMinIndexRightColumn] = useState(work.droptimestamp ? 0 : 1);
+  const [showModalShare, setShowModalShare] = useState(false);
   const stickyColumnRef = useRef();
   const translation = useTranslation();
 
@@ -39,6 +40,8 @@ export default function WorkScreen({ work = {} }) {
         title: document.title,
         url: window.location,
       });
+    } else {
+      setShowModalShare(true);
     }
   }
 
@@ -50,93 +53,96 @@ export default function WorkScreen({ work = {} }) {
   }
 
   return (
-    <BackgroundWithOverlay image={work.img}>
-      <Header fade />
-      <Container>
-        <div className={style.titleContainer}>
-          <Text type="h1">{work.name}</Text>
-        </div>
+    <>
+      {showModalShare && <ModalShare onClose={() => setShowModalShare(false)} />}
+      <BackgroundWithOverlay image={work.img}>
+        <Header fade />
+        <Container>
+          <div className={style.titleContainer}>
+            <Text type="h1">{work.name}</Text>
+          </div>
 
-        <div className={style.artistAndOptionsContainer}>
-          <div>
-            <Link href={`/artist/${work.artists[0].id}`}>
-              <a className={style.artistLink}>
-                <div className={style.artistContainer}>
-                  <Image src={Avatar} objectFit="contain" />
-                  <div className={style.info}>
-                    <div>
-                      <Text type="bold">{work.artists[0].name}</Text>
-                    </div>
-                    <div>
-                      <Text type="small">
-                        {work.artists[0].workscount} {translation.artworks}
-                      </Text>
+          <div className={style.artistAndOptionsContainer}>
+            <div>
+              <Link href={`/artist/${work.artists[0].id}`}>
+                <a className={style.artistLink}>
+                  <div className={style.artistContainer}>
+                    <Image src={Avatar} objectFit="contain" />
+                    <div className={style.info}>
+                      <div>
+                        <Text type="bold">{work.artists[0].name}</Text>
+                      </div>
+                      <div>
+                        <Text type="small">
+                          {work.artists[0].workscount} {translation.artworks}
+                        </Text>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </a>
-            </Link>
-          </div>
-          <div className={style.galleryContainer}>
-            <div>
-              <Text type="bold">{translation.gallery}</Text>
+                </a>
+              </Link>
             </div>
-            <div>
-              <Text type="small">-</Text>
-            </div>
-          </div>
-          <div className={style.optionsContainer}>
-            <ButtonLike likecount={work.likecount} workId={work.id} />
-            <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
-              {translation.share}
-            </ButtonWithIcon>
-          </div>
-        </div>
-        <hr />
-        <div className={style.informationsContainer}>
-          <div>
-            <Text>{Utils.toFancyDate(work.timestamp)}</Text>
-          </div>
-          <div>
-            <Text>{work.lat + ", " + work.long}</Text>
-          </div>
-          <div className={style.tagsContainer}>
-            {work.tags?.map(tag => (
-              <Tag name={tag} />
-            ))}
-          </div>
-        </div>
-        <hr />
-        <div className={style.descriptionContainer}>
-          <Description>{work.description}</Description>
-        </div>
-        <hr />
-        <div className={style.editionsContainer}>
-          {work.editions?.length && (
-            <div className={style.editionsWrapper}>
+            <div className={style.galleryContainer}>
               <div>
-                <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
-                  <Text type="h3">
-                    {translation.editions}{" "}
-                    <Text type="h3" color="grey">
-                      ({work.editions.length})
+                <Text type="bold">{translation.gallery}</Text>
+              </div>
+              <div>
+                <Text type="small">-</Text>
+              </div>
+            </div>
+            <div className={style.optionsContainer}>
+              <ButtonLike likecount={work.likecount} workId={work.id} />
+              <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
+                {translation.share}
+              </ButtonWithIcon>
+            </div>
+          </div>
+          <hr />
+          <div className={style.informationsContainer}>
+            <div>
+              <Text>{Utils.toFancyDate(work.timestamp)}</Text>
+            </div>
+            <div>
+              <Text>{work.lat + ", " + work.long}</Text>
+            </div>
+            <div className={style.tagsContainer}>
+              {work.tags?.map((tag, index) => (
+                <Tag key={"tag-work-" + tag + "-" + index} name={tag} />
+              ))}
+            </div>
+          </div>
+          <hr />
+          <div className={style.descriptionContainer}>
+            <Description>{work.description}</Description>
+          </div>
+          <hr />
+          <div className={style.editionsContainer}>
+            {work.editions?.length && (
+              <div className={style.editionsWrapper}>
+                <div>
+                  <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
+                    <Text type="h3">
+                      {translation.editions}{" "}
+                      <Text type="h3" color="grey">
+                        ({work.editions.length})
+                      </Text>
                     </Text>
-                  </Text>
-                  {renderFirstEdition()}
+                    {renderFirstEdition()}
+                  </div>
+                </div>
+                <div>
+                  <Text type="h3">&nbsp;</Text>
+                  {work.editions?.map((edition, index) => {
+                    if (index >= minIndexRightColumn) {
+                      return <EditionBloc key={"editionbloc-" + edition.id} work={work} right edition={edition} />;
+                    }
+                  })}
                 </div>
               </div>
-              <div>
-                <Text type="h3">&nbsp;</Text>
-                {work.editions?.map((edition, index) => {
-                  if (index >= minIndexRightColumn) {
-                    return <EditionBloc work={work} right edition={edition} />;
-                  }
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-      </Container>
-    </BackgroundWithOverlay>
+            )}
+          </div>
+        </Container>
+      </BackgroundWithOverlay>
+    </>
   );
 }

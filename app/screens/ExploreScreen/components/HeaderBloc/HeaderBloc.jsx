@@ -52,8 +52,8 @@ export default function HeaderBloc({ artist, collector, curator }) {
         <Description>{data.description}</Description>
 
         <div className={style.tagsContainer}>
-          {data.tags?.map(tag => (
-            <Tag name={tag} />
+          {data.tags?.map((tag, index) => (
+            <Tag key={"tag-explore-" + tag + "-" + index} name={tag} />
           ))}
         </div>
         <div className={style.socialContainer}>

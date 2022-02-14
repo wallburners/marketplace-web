@@ -1,5 +1,5 @@
 import { Header } from "pagesComponents";
-import { EditionScreen, WorkEditionScreen } from "app/screens";
+import { EditionScreen } from "app/screens";
 import { editionService } from "../../app/services";
 
 export async function getServerSideProps(context) {

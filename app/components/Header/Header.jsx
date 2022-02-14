@@ -2,56 +2,18 @@ import style from "./Header.module.scss";
 import Image from "next/image";
 import Logo from "app/assets/img/logo_wallburner.png";
 import Link from "next/link";
-import { ButtonWithIcon, Icon, Text, UserWithIcon } from "app/components";
+import { Icon, Text } from "app/components";
 import { useEffect, useState } from "react";
-import { LanguageSwitch, ModalCreateCollector } from "./components";
-import { userService } from "app/services";
-import { useAuth } from "app/context";
+import { LanguageSwitch, Menu } from "./components";
 import useTranslation from "i18n";
-import { useRouter } from "next/router";
-import { useMetaMask } from "app/hooks";
 
 const BG_COLOR = "rgba(36, 37, 37, 1)";
 
 export default function Header({ fade = false }) {
-  const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
   const [backgroundColor, setBackgroundColor] = useState(fade ? "" : BG_COLOR);
-  const { user, setUser } = useAuth();
-  const router = useRouter();
-  const { isMetaMaskInstalled } = useMetaMask();
+
   const translation = useTranslation();
-
-  async function handleLogin() {
-    try {
-      await isMetaMaskInstalled();
-      let login = await userService.login();
-      setUser(login);
-    } catch (error) {
-      if (error.message === userService.NO_COLLECTOR) {
-        setShowModalCreateCollector(true);
-      }
-    }
-  }
-
-  function handleOnClickUsername() {
-    router.push("/me");
-  }
-
-  function renderConnexion() {
-    if (user?.id) {
-      return (
-        <div className={style.containerUser} onClick={handleOnClickUsername}>
-          <UserWithIcon name={user.name} />
-        </div>
-      );
-    }
-    return (
-      <div className={style.login} onClick={handleLogin}>
-        <Icon name="user" />
-        <Text type="bold">{translation.login}</Text>
-      </div>
-    );
-  }
 
   useEffect(() => {
     if (fade) {
@@ -69,7 +31,7 @@ export default function Header({ fade = false }) {
 
   return (
     <>
-      {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
+      {showMenu && <Menu onClose={() => setShowMenu(false)} />}
       <header className={`${style.container} ${fade && style.noFade}`} style={{ backgroundColor }}>
         <div className={style.inner}>
           <Link href="/">
@@ -80,9 +42,9 @@ export default function Header({ fade = false }) {
           <div className={style.containerRight}>
             <div className={style.options}>
               <Text type="bold">{translation.gettingStarted}</Text>
-              <LanguageSwitch />
             </div>
-            {renderConnexion()}
+
+            <Icon name="menu" pointer onClick={() => setShowMenu(true)} />
           </div>
         </div>
       </header>

@@ -23,33 +23,7 @@
     }
   }
   .descriptionContainer {
-margin-bottom: 30px;
+    margin-bottom: 30px;
   }
-  .inputContainer {
-    position: relative;
-    input {
-      background : #2A2A2A;
-      border: 1px solid #3F3F3F;
-      box-sizing: border-box;
-      border-radius: 4px;
-      outline: $white;
-      padding: 8px 12px;
-      width: 100%;
-      color : $white;
-      &:focus {
-        border: solid 1px $carbon-60;
-      }
-    }
-    button {
-      position: absolute;
-      right: 0;
-      background: $burn-50;
-      border : solid 1px $burn-50;
-      font-family: 'Bebas Neue', cursive;
-      font-size: 18px;
-      padding: 6px 16px;
-      border-radius: 4px;
 
-    }
-  }
 }

@@ -3,6 +3,7 @@ const app = {
   theArtworks: "Les oeuvres",
   gettingStarted: "Getting started",
   login: "Se connecter",
+  logout: "Se déconnecter",
   gallery: "Gallerie",
   share: "Partager",
   editions: "Burns exclusifs",
@@ -70,6 +71,11 @@ const app = {
       "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
     },
   },
+  modalShare: {
+    title: "Partager",
+    emailSubject: "Wallburners email subject",
+    emailBody: "Wallburners email body",
+  },
   button: {
     editProfile: "Editer le profil",
     cancel: "Annuler",
@@ -117,6 +123,8 @@ const app = {
     text1: "En cochant cette case, j’accepte les ",
     text2: "conditions de vente de Wallburners",
   },
+  copy: "Copier",
+  copied: "Copié",
 };
 
 export default app;

@@ -199,7 +199,7 @@ export default function BurnsTable() {
               </Text>
             </div>
           )}
-          <Image layout="fill" objectFit="cover" src={edition.img} width={100} height={80} />
+          <Image layout="fill" objectFit="cover" src={edition.img} />
         </div>
         <div className={style.infoContainer}>
           <Text linkTo={`/work/${work.id}`}>{work.name}</Text>
@@ -254,7 +254,7 @@ export default function BurnsTable() {
               return work.editions?.map(edition => {
                 return edition.burns?.map(burn => {
                   return (
-                    <tr key={`w${work.id}e${edition.id}b${burn.rank}`}>
+                    <tr key={`w-${work.id}-e-${edition.id}-b-${burn.rank}`}>
                       {renderCommonColumns({ work, edition, burn })}
                       <td className={style.td}>
                         <Text>{burn.devicename || "-"}</Text>

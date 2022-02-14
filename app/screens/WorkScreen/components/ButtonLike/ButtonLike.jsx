@@ -1,31 +1,44 @@
 import { ButtonWithIcon } from "app/components";
 import { useEffect, useState } from "react";
-import { workService } from "../../../../services";
+import { workService } from "app/services";
+import { useAuth } from "app/context";
 
 export default function ButtonLike({ likecount, workId }) {
-  const [like, setLike] = useState({
+  const initialState = {
     likecount,
     userliked: false,
-  });
+  };
+  const { user } = useAuth();
+  const [like, setLike] = useState(initialState);
 
   useEffect(() => {
     load();
-  }, []);
+  }, [user]);
 
   async function load() {
-    let liked = await workService.getLike(workId);
-    setLike(liked);
+    if (user?.id) {
+      try {
+        let liked = await workService.getLike(workId);
+        setLike(liked);
+      } catch (error) {
+        console.error("Can't fetch like information", error);
+      }
+    } else {
+      setLike(initialState);
+    }
   }
 
   async function handleOnLike() {
-    try {
-      if (like.userliked) {
-        setLike(await workService.unlikeWork(workId));
-      } else {
-        setLike(await workService.likeWork(workId));
+    if (user?.id) {
+      try {
+        if (like.userliked) {
+          setLike(await workService.unlikeWork(workId));
+        } else {
+          setLike(await workService.likeWork(workId));
+        }
+      } catch (error) {
+        console.error("Can't toogle like artwork", error);
       }
-    } catch (error) {
-      console.error("Can't toogle like artwork", error);
     }
   }
 

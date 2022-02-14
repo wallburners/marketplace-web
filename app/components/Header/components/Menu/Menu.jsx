@@ -1,0 +1,153 @@
+import style from "./Menu.module.scss";
+import { useEffect, useRef, useState } from "react";
+import { useAuth } from "app/context";
+import { Icon, Loader, Text } from "app/components";
+import Link from "next/link";
+import useTranslation from "i18n";
+import { userService } from "app/services";
+import { useRouter } from "next/router";
+import { useMetaMask } from "app/hooks";
+import { Utils } from "app/utils";
+import { LanguageSwitch, ModalCreateCollector } from "../index";
+
+export default function Menu({ onClose }) {
+  const [menuStyle, setMenuStyle] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [overlayStyle, setOverlayStyle] = useState({});
+  const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
+
+  const overlayRef = useRef();
+  const { user, setUser } = useAuth();
+  const translation = useTranslation();
+  const router = useRouter();
+  const { isMetaMaskInstalled } = useMetaMask();
+
+  useEffect(() => {
+    setMenuStyle({ right: 0 });
+    setOverlayStyle({ backgroundColor: "rgba(23, 23, 23, 0.5)" });
+    if (!document.body.classList.contains("modalOpened")) {
+      document.body.classList.add("modalOpened");
+    }
+    /* if (!document.getElementById("wbkit")) {
+      let script = document.createElement("script");
+      script.id = "wbkit";
+      script.src = "/app/script/wbkit.min.js";
+      document.head.appendChild(script);
+    }*/
+
+    return () => {
+      document.body.classList.remove("modalOpened");
+    };
+  }, []);
+
+  function handleOnClose(event) {
+    if (event.target === overlayRef.current) {
+      close();
+    }
+  }
+
+  function close() {
+    setMenuStyle({ right: "-320px" });
+    setOverlayStyle({ backgroundColor: "rgba(0, 0, 0, 0.0)" });
+    setTimeout(() => {
+      onClose();
+    }, 300);
+  }
+
+  async function handleLogout() {
+    setLoading(true);
+    try {
+      await userService.logout();
+      setUser({});
+    } catch (error) {
+      console.error("Can't logout user", error);
+    }
+    setLoading(false);
+  }
+
+  async function handleLogin() {
+    setLoading(true);
+    try {
+      await isMetaMaskInstalled();
+      let login = await userService.login();
+      setUser(login);
+    } catch (error) {
+      if (error.message === userService.NO_COLLECTOR) {
+        setShowModalCreateCollector(true);
+      }
+    }
+    setLoading(false);
+  }
+
+  function renderUserOrConnexion() {
+    console.log(user);
+    if (user?.id) {
+      return (
+        <>
+          <div className={style.avatar}>
+            <img src={user.img} />
+          </div>
+          <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
+          <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
+          <div className={style.connexionContainer}>
+            <div className={style.logout} onClick={handleLogout}>
+              <Text type="bold">{translation.logout}</Text>
+            </div>
+          </div>
+        </>
+      );
+    }
+    return (
+      <>
+        <div className={style.emptyAvatar}>
+          <Icon name="user" size={32} />
+        </div>
+        <div className={style.connexionContainer}>
+          {loading ? (
+            <Loader />
+          ) : (
+            <div className={style.loginButton} onClick={handleLogin}>
+              <Text type="bold">{translation.login}</Text>
+            </div>
+          )}
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
+      <div ref={overlayRef} className={style.overlay} style={overlayStyle} onClick={handleOnClose}>
+        <div className={style.container} style={menuStyle}>
+          <div>
+            <div className={style.closeContainer}>
+              <Icon name="close" pointer onClick={close} />
+            </div>
+            <div className={style.userContainer}>{renderUserOrConnexion()}</div>
+          </div>
+          <div className={style.bottomContainer}>
+            <LanguageSwitch />
+            <div className={style.socialContainer}>
+              <Link href="https://www.instagram.com/wallburners/">
+                <a target="_blank" rel="noreferrer">
+                  <Icon name="instagram" size={18} pointer />
+                </a>
+              </Link>
+              <Link href="https://discord.com/invite/RAEHxrVAz6">
+                <a target="_blank" rel="noreferrer">
+                  <Icon name="discord" size={18} pointer />
+                </a>
+              </Link>
+              <Link href="https://twitter.com/wallburnersart">
+                <a target="_blank" rel="noreferrer">
+                  <Icon name="twitter" size={18} pointer />
+                </a>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
