@@ -1,6 +1,6 @@
 module.exports = {
   images: {
-    domains: ["wallburners.art", "int.wallburners.art", "34.65.132.136"],
+    domains: ["wallburners.art", "int.wallburners.art", "pp.wallburners.art", "34.65.132.136"],
   },
   serverRuntimeConfig: {
     APP_ENV: process.env.APP_ENV,
