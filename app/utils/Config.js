@@ -1,3 +1,6 @@
+import getConfig from "next/config";
+
+const { serverRuntimeConfig } = getConfig();
 const config = {
   dev: require("./../../config.dev.json"),
   int: require("./../../config.int.json"),
@@ -5,4 +8,4 @@ const config = {
   prod: require("./../../config.prod.json"),
 };
 
-export default config[process.env.APP_ENV];
+export default config[serverRuntimeConfig.APP_ENV];
