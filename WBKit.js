@@ -9,12 +9,14 @@ function loadWeb3(callback) {
     script.id = "Web3";
     document.body.appendChild(script);
     script.onload = () => {
+      console.debug("Web3 loaded");
       if (callback) {
         callback();
       }
     };
   }
   if (existingScript && callback) {
+    console.debug("Web3 already loaded");
     callback();
   }
 }
@@ -23,12 +25,46 @@ if (!window.ethereum) {
   console.error("MetaMask is not installed");
 }
 
+function throwError(callback, message, error = "") {
+  console.error(message, error);
+  return callback({ message, error });
+}
+
 function getCurrentUser(successCb, errorCb) {
   if (!window.ethereum) {
-    return console.error("MetaMask is not installed");
+    return throwError(errorCb, "MetaMask is not installed");
   }
   loadWeb3(async function () {
-    console.debug("Web3 loaded");
+    let user = {};
+    let userString = localStorage.getItem("WB_USER");
+    if (!userString) {
+      return throwError(errorCb, "Current user is empty");
+    }
+    try {
+      user = JSON.parse(userString);
+    } catch (error) {
+      return throwError(errorCb, "Can't parse user data from localstorage", error);
+    }
+    try {
+      const web3Instance = new Web3(Web3.givenProvider);
+      let accounts = await web3Instance.eth.requestAccounts();
+      let ethAddr = accounts[0];
+      if (ethAddr && user.ethAddr?.toLowerCase() === ethAddr.toLowerCase()) {
+        return successCb(user);
+      } else {
+        return throwError(errorCb, "Web3 user ethaddr is not the same as the one stored into the marketplace");
+      }
+    } catch (error) {
+      return throwError(errorCb, "Can't get user from Web3", error);
+    }
+  });
+}
+
+function signin(successCb, errorCb) {
+  if (!window.ethereum) {
+    return throwError(errorCb, "MetaMask is not installed");
+  }
+  loadWeb3(async function () {
     try {
       const web3Instance = new Web3(Web3.givenProvider);
       let accounts = await web3Instance.eth.requestAccounts();
@@ -50,23 +86,25 @@ function getCurrentUser(successCb, errorCb) {
                   let loginJson2 = await loginResponse2.json();
                   let getMeResponse = await fetch(GET_ME_URL + loginJson2.collectorId, options);
                   let getMeJson = await getMeResponse.json();
-                  successCb(getMeJson);
+                  return successCb(getMeJson);
                 }
               });
             } catch (error) {
-              errorCb({ message: "Can't fetch current user", error });
+              return throwError(errorCb, "Can't fetch current user", error);
             }
           }
         });
       } else {
-        errorCb("Can't fetch current user");
+        return throwError(errorCb, "Can't get user from Web3");
       }
     } catch (error) {
-      errorCb({ message: "Can't fetch current user", error });
+      return throwError(errorCb, "Can't fetch current user", error);
     }
   });
 }
+
 const WBkit = {
+  signin,
   getCurrentUser,
 };
 

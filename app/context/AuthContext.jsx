@@ -17,7 +17,6 @@ function useProvideAuth() {
         let _user = userService.getStoredUser();
         if (_user.ethAddr) {
           let ethAddr = await userService.getCurrentWalletAddress();
-
           if (ethAddr && _user.ethAddr?.toLowerCase() === ethAddr.toLowerCase()) {
             setUser(userService.getStoredUser());
           }
@@ -26,6 +25,7 @@ function useProvideAuth() {
         console.error("Can't retrieve user from local storage", error);
       }
     })();
+
     if (window.ethereum) {
       window.ethereum.on("accountsChanged", function () {
         userService.logout();

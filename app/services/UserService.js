@@ -8,7 +8,6 @@ class UserService {
   }
 
   async getCurrentWalletAddress() {
-    console.log("CALL");
     try {
       await Web3.eth.requestAccounts();
       let accounts = await Web3.eth.getAccounts();
