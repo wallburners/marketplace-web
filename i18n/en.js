@@ -20,7 +20,7 @@ const app = {
   rare: "Rare",
   hyperRare: "Hyper-rare",
   unique: "Unique",
-  exclusiveContent: "Additional exclusive content",
+  exclusiveContent: "Exclusive content",
   see: "See",
   actions: "Actions",
   total: "Total",
