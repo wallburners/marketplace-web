@@ -19,7 +19,7 @@ const app = {
   rare: "Rare",
   hyperRare: "Hyper-rare",
   unique: "Unique",
-  exclusiveContent: "Contenus exclusifs supplémentaires",
+  exclusiveContent: "Contenus exclusifs",
   see: "Voir",
   actions: "Actions",
   total: "Total",
@@ -126,7 +126,7 @@ const app = {
   copied: "Copié",
   notForSale: "Pas en vente",
   seeMore: "Voir plus ▼",
-  seeLess: "Voir Moins ▲",
+  seeLess: "Voir moins ▲",
 };
 
 export default app;
