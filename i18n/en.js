@@ -115,7 +115,7 @@ const app = {
   },
   userInformations: "Your information",
   firstname: "Firstname",
-  lastname: "Last name",
+  lastname: "Name",
   email: "Email",
   description: "Description",
   socials: "Social networks",
