@@ -12,7 +12,7 @@ const app = {
   sell: "Vendre",
   burnAvailable: "disponibles",
   burnNotAvailable: "Indisponible",
-  burnsList: "Les burns",
+  burnsList: "Burns",
   seeBurnsList: "Voir les burns",
   mine: "Mine",
   onSale: "EN VENTE",
