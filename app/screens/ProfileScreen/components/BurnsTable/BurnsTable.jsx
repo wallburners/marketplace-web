@@ -127,7 +127,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.visibility}
             </Text>
-            <BurnShowowner />
+            <BurnShowowner burn={burn} />
           </div>
         </>
       );
@@ -228,7 +228,9 @@ export default function BurnsTable() {
     return (
       <ButtonWithDropdown icon="more-vertical">
         <ButtonWithDropdown.Menu>
-          <ButtonWithDropdown.Item>{translation.profileBurnTable.modifyPrice}</ButtonWithDropdown.Item>
+          <ButtonWithDropdown.Item onClick={() => setModalSellBurnData({ work, edition, burn })}>
+            {translation.profileBurnTable.modifyPrice}
+          </ButtonWithDropdown.Item>
           <ButtonWithDropdown.Item onClick={() => setModalStopSellBurnData({ work, edition, burn })}>
             {translation.profileBurnTable.stopSale}
           </ButtonWithDropdown.Item>
@@ -261,7 +263,7 @@ export default function BurnsTable() {
                       </td>
                       <td className={style.td}>
                         <div className={style.center}>
-                          <BurnShowowner />
+                          <BurnShowowner burn={burn} />
                         </div>
                       </td>
                       <td className={style.td}>

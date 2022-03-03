@@ -11,19 +11,11 @@
 .artistAndOptionsContainer {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  @include breakpoint( md ) {
-    grid-template-columns: repeat(3, 1fr);
-  }
 
   justify-content: space-between;
   margin-top : 50px;
 
-  .galleryContainer {
-    display: none;
-    @include breakpoint( md ) {
-      display : initial;
-    }
-  }
+
   .artistLink {
     display: inline-block;
   }

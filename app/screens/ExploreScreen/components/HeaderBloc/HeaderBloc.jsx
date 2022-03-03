@@ -1,4 +1,4 @@
-import { ButtonWithIcon, Container, Description, Tag, Text } from "app/components";
+import { ButtonWithIcon, Container, Description, SocialButtons, Tag, Text } from "app/components";
 import Avatar from "app/assets/img/avatar_big.png";
 import style from "./HeaderBloc.module.scss";
 import Image from "next/image";
@@ -29,7 +29,7 @@ export default function HeaderBloc({ artist, collector, curator }) {
       return translation.explorer.curator;
     }
   }
-
+  console.log(data);
   function renderNbOfWorks() {
     return `${data.workscount || 0} ${translation.artworks}`;
   }
@@ -38,7 +38,7 @@ export default function HeaderBloc({ artist, collector, curator }) {
     <Container className={style.container}>
       <div className={style.avatarAndNameContainer}>
         <div className={style.avatarContainer}>
-          <Image layout="responsive" src={Avatar} />
+          <img src={data.img} />
         </div>
         <div className={style.nameContainer}>
           <div className={style.typeTag}>
@@ -49,7 +49,7 @@ export default function HeaderBloc({ artist, collector, curator }) {
         </div>
       </div>
       <div className={style.informationsContainer}>
-        <Description>{data.description}</Description>
+        <Description truncHeight={150}>{data.description}</Description>
 
         <div className={style.tagsContainer}>
           {data.tags?.map((tag, index) => (
@@ -57,12 +57,7 @@ export default function HeaderBloc({ artist, collector, curator }) {
           ))}
         </div>
         <div className={style.socialContainer}>
-          <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
-            <Text type="small">{data.name}</Text>
-          </ButtonWithIcon>
-          <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
-            <Text type="small">{data.name}</Text>
-          </ButtonWithIcon>
+          <SocialButtons socials={data.social} />
         </div>
       </div>
     </Container>

@@ -8,7 +8,7 @@ export default function EditionBloc({ right = false, work, edition }) {
   const translation = useTranslation();
 
   function renderFlag() {
-    return <EditionFlag type={edition.rareness?.toLowerCase()} />;
+    return <EditionFlag type={edition.rarenesscode?.toLowerCase()} />;
   }
 
   function renderAvailability() {

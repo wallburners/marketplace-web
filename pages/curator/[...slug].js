@@ -12,9 +12,10 @@ export async function getServerSideProps(context) {
 
   try {
     let { slug } = context.params;
+    let language = context.locale;
     let curatorId = slug[0];
-    curator = await curatorService.getCurator(curatorId);
-    works = await curatorService.getCuratorWorks(curatorId);
+    curator = await curatorService.getCurator(curatorId, language);
+    works = await curatorService.getCuratorWorks(curatorId, language);
     let curatorCuratedName = curateName(curator.name);
 
     if (slug.length === 1 || curatorCuratedName !== curateName(slug[1])) {

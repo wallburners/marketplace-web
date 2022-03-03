@@ -5,7 +5,7 @@ export default function TagHeaderBloc({ tag }) {
     <Container>
       <Text type="h1">{tag.name}</Text>
       <div>
-        <Description>{tag.description}</Description>
+        <Description truncHeight={200}>{tag.description}</Description>
       </div>
       {/* //TODO Burning in*/}
     </Container>

@@ -33,7 +33,7 @@ export default function InputText({
 
   return (
     <div className={style.container}>
-      <label className={`${required && style.required} `}>{label}</label>
+      {label && <label className={`${required && style.required} `}>{label}</label>}
       {isOnError && (
         <Text type="small" color="red">
           {error}

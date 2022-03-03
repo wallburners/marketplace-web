@@ -1,5 +1,6 @@
 import { Api, Constants, Routes, Web3 } from "app/utils";
 import Cookies from "universal-cookie";
+import { userService } from "./index";
 
 class UserService {
   constructor() {
@@ -28,13 +29,13 @@ class UserService {
     return user;
   }
 
-  async getCollector(id) {
-    let request = await Api().get(Routes.URL_GET_COLLECTOR(id));
+  async getCollector(id, language) {
+    let request = await Api({ language }).get(Routes.URL_GET_COLLECTOR(id));
     return request?.data;
   }
 
-  async getCollectorWorks(collectorId, authorizationToken) {
-    let request = await Api(authorizationToken).get(Routes.URL_GET_COLLECTOR_WORKS(collectorId));
+  async getCollectorWorks(collectorId, authorizationToken, language) {
+    let request = await Api({ authorizationToken, language }).get(Routes.URL_GET_COLLECTOR_WORKS(collectorId));
     return request?.data;
   }
 
@@ -84,7 +85,8 @@ class UserService {
   }
 
   logout() {
-    localStorage.clear();
+    localStorage.removeItem(Constants.WB_USER);
+    localStorage.removeItem(Constants.WB_AUTH_TOKEN);
     const cookies = new Cookies();
     cookies.remove("Authorization", { path: "/" });
   }

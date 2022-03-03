@@ -5,16 +5,16 @@ import useTranslation from "i18n";
 import { useForm } from "app/hooks";
 import { Constants, Regexp } from "app/utils";
 
-export default function SellBurnForm({ onChange, onError }) {
+export default function SellBurnForm({ onChange, onError, initialState = {} }) {
   const translation = useTranslation();
-  const { data, setData, getInputProps } = useForm();
+  const { data, setData, getInputProps } = useForm(initialState);
 
   useEffect(() => {
     onChange(data);
   }, [data]);
 
   return (
-    <div>
+    <div className={style.container}>
       <InputText
         required
         onError={onError}

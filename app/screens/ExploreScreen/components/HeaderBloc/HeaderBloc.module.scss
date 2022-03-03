@@ -13,14 +13,21 @@
 .avatarAndNameContainer {
   display: flex;
   flex : 1;
-  align-items: flex-start;
+  align-items: center;
+
   .avatarContainer {
-    position: relative;
-    width: 70px;
-    @include breakpoint(lg) {
+    img {
       width: 100px;
+      height : 100px;
+      object-fit: contain;
+      border-radius: 50%;
+      @include breakpoint(lg) {
+        width: 150px;
+        height : 150px;
+      }
     }
   }
+
   .nameContainer {
     margin-left: 30px;
     > * {

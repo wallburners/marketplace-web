@@ -44,7 +44,7 @@ function MarkerWithInfo({ work, visibleId, setVisibleId, activeWork }) {
       />
       {visibleId === work.id && (
         <InfoWindow position={{ lat: work.lat, lng: work.long }}>
-          <ArtworkBloc work={work} imgWidth={110} />
+          <ArtworkBloc work={work} imageSize={135} />
         </InfoWindow>
       )}
     </>
@@ -111,7 +111,7 @@ export default function Map({ works, activeWork }) {
         }}
         mapContainerStyle={containerStyle}
         center={center}
-        zoom={6}
+        zoom={9}
         onLoad={onLoad}
         onUnmount={onUnmount}
       >

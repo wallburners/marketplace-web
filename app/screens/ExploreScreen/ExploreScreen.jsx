@@ -1,24 +1,13 @@
-import { BackgroundWithOverlay, Button, Container, Header, Text } from "app/components";
+import { Button, Container, Header, Text } from "app/components";
 import style from "./ExploreScreen.module.scss";
 import { ArtworkBloc, Filter, HeaderBloc, Map, TagHeaderBloc } from "./components";
 import useTranslation from "i18n";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
-import Background from "app/assets/img/img_background.png";
 
 const DISPLAY = {
   LIST: "LIST",
   MAP: "MAP",
 };
-
-/*
-const ExploreContainer = ({ tag, children }) => {
-  /!* if (tag) {
-    return <BackgroundWithOverlay image={tag.img}>{children}</BackgroundWithOverlay>;
-  }*!/
-  return <>{children}</>;
-};
-*/
 
 export default function ExploreScreen({ artist, collector, curator, tag, tagName, _works, headless = false }) {
   const translation = useTranslation();
@@ -83,11 +72,7 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
           <div className={style.listWrapper}>
             <div className={style.titleAndFilterContainer}>
               <Text type="h3">
-                {translation.theArtworks}
-                <Text type="h3" color="grey">
-                  {" "}
-                  ({works.works?.length})
-                </Text>
+                {works.works?.length || "0"} {translation.artworks}
               </Text>
               <div className={style.filterContainer}>
                 <Filter onChange={onFilter} />
@@ -96,10 +81,10 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
             <div className={style.artworkListContainer}>
               {works.works?.map(work => (
                 <ArtworkBloc
+                  activeWork={activeWork}
                   key={"artworkbloc-" + work.id}
                   work={work}
-                  onClick={setActiveWork}
-                  activeWork={activeWork}
+                  onLocate={setActiveWork}
                 />
               ))}
             </div>

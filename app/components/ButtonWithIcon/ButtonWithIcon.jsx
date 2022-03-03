@@ -2,12 +2,20 @@ import style from "./ButtonWithIcon.module.scss";
 import PropTypes from "prop-types";
 import { Button, Icon } from "app/components";
 
-export default function ButtonWithIcon({ type, icon, iconSize = 24, responsive, onClick, children }) {
+export default function ButtonWithIcon({
+  type,
+  icon,
+  iconSize = 24,
+  responsive,
+  onClick,
+  linkTo,
+  targetBlank,
+  children,
+}) {
   return (
-    <Button type={type} onClick={onClick}>
+    <Button type={type} linkTo={linkTo} targetBlank={targetBlank} onClick={onClick}>
       <Icon size={iconSize} name={icon} />
-
-      <span className={`${style.text} ${responsive ? style.responsive : ""}`}>{children}</span>
+      {children && <span className={`${style.text} ${responsive ? style.responsive : ""}`}>{children}</span>}
     </Button>
   );
 }

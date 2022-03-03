@@ -13,9 +13,10 @@ export async function getServerSideProps(context) {
   try {
     let authorizationToken = context.req.cookies?.Authorization;
     let { slug } = context.params;
+    let language = context.locale;
     let collectorId = slug[0];
-    collector = await userService.getCollector(collectorId);
-    works = await userService.getCollectorWorks(collectorId, authorizationToken);
+    collector = await userService.getCollector(collectorId, language);
+    works = await userService.getCollectorWorks(collectorId, authorizationToken, language);
     let collectorCuratedName = curateName(collector.name);
 
     if (slug.length === 1 || collectorCuratedName !== curateName(slug[1])) {

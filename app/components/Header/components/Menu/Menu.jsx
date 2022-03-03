@@ -5,7 +5,6 @@ import { Icon, Loader, Text } from "app/components";
 import Link from "next/link";
 import useTranslation from "i18n";
 import { userService } from "app/services";
-import { useRouter } from "next/router";
 import { useMetaMask } from "app/hooks";
 import { Utils } from "app/utils";
 import { LanguageSwitch, ModalCreateCollector } from "../index";
@@ -19,24 +18,17 @@ export default function Menu({ onClose }) {
   const overlayRef = useRef();
   const { user, setUser } = useAuth();
   const translation = useTranslation();
-  const router = useRouter();
   const { isMetaMaskInstalled } = useMetaMask();
 
   useEffect(() => {
     setMenuStyle({ right: 0 });
     setOverlayStyle({ backgroundColor: "rgba(23, 23, 23, 0.5)" });
-    if (!document.body.classList.contains("modalOpened")) {
-      document.body.classList.add("modalOpened");
+    if (!document.body.classList.contains("menuOpened")) {
+      document.body.classList.add("menuOpened");
     }
-    /* if (!document.getElementById("wbkit")) {
-      let script = document.createElement("script");
-      script.id = "wbkit";
-      script.src = "/app/script/wbkit.min.js";
-      document.head.appendChild(script);
-    }*/
 
     return () => {
-      document.body.classList.remove("modalOpened");
+      document.body.classList.remove("menuOpened");
     };
   }, []);
 
@@ -67,11 +59,13 @@ export default function Menu({ onClose }) {
 
   async function handleLogin() {
     setLoading(true);
+
     try {
       await isMetaMaskInstalled();
       let login = await userService.login();
       setUser(login);
     } catch (error) {
+      console.error("error");
       if (error.message === userService.NO_COLLECTOR) {
         setShowModalCreateCollector(true);
       }
@@ -80,15 +74,20 @@ export default function Menu({ onClose }) {
   }
 
   function renderUserOrConnexion() {
-    console.log(user);
     if (user?.id) {
       return (
         <>
-          <div className={style.avatar}>
-            <img src={user.img} />
-          </div>
-          <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
-          <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
+          <Link href="/me">
+            <a className={style.userContainer} onClick={onClose}>
+              <div className={style.avatar}>
+                <img src={user.img} />
+              </div>
+              <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
+              <div>
+                <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
+              </div>
+            </a>
+          </Link>
           <div className={style.connexionContainer}>
             <div className={style.logout} onClick={handleLogout}>
               <Text type="bold">{translation.logout}</Text>
@@ -97,6 +96,7 @@ export default function Menu({ onClose }) {
         </>
       );
     }
+
     return (
       <>
         <div className={style.emptyAvatar}>

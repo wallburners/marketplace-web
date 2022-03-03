@@ -4,18 +4,19 @@ import { tagService } from "app/services";
 
 export async function getServerSideProps(context) {
   let { tagname } = context.params;
+  let language = context.locale;
   let headless = !!context.query?.headless;
   let works = {};
   let tag = null;
 
   try {
-    tag = await tagService.getTag(tagname);
+    tag = await tagService.getTag(tagname, language);
   } catch (error) {
     console.error("Can't fetch tag's informations", error.response);
   }
 
   try {
-    works = await tagService.getWorks(tagname);
+    works = await tagService.getWorks(tagname, language);
   } catch (error) {
     console.error("Can't fetch tag's works", error.response);
     return {

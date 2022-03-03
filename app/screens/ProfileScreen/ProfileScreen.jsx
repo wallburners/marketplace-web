@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { userService } from "app/services";
-import { ButtonWithIcon, Container, Description, Header, Text } from "app/components";
+import { ButtonWithIcon, Container, Description, Header, SocialButtons, Text } from "app/components";
 import style from "./ProfileScreen.module.scss";
 import { Utils } from "app/utils";
 import Avatar from "app/assets/img/avatar_big.png";
@@ -53,18 +53,11 @@ export default function ProfileScreen() {
   function renderDescriptionAndSocial() {
     return (
       <>
-        <Description>{me.description || ""}</Description>
+        <Description key={Utils.random(4)} truncHeight={150}>
+          {me.description || ""}
+        </Description>
         <div className={style.socialContainer}>
-          {me.social?.instagram && (
-            <ButtonWithIcon type="small-outlined-muted" icon="plus" iconSize={16}>
-              <Text type="small">{me.social?.instagram}</Text>
-            </ButtonWithIcon>
-          )}
-          {me.social?.twitter && (
-            <ButtonWithIcon type="small-outlined-muted" icon="twitter" iconSize={16}>
-              <Text type="small">{me.social?.twitter}</Text>
-            </ButtonWithIcon>
-          )}
+          <SocialButtons socials={me.social} />
         </div>
       </>
     );

@@ -1,13 +1,12 @@
-import { Routes } from "app/utils";
-import axios from "axios";
+import { Api, Routes } from "app/utils";
 
 class CuratorService {
-  async getCurator(id) {
-    let request = await axios.get(Routes.URL_GET_CURATOR(id));
+  async getCurator(id, language) {
+    let request = await Api({ language }).get(Routes.URL_GET_CURATOR(id));
     return request?.data;
   }
-  async getCuratorWorks(curatorId) {
-    let request = await axios.get(Routes.URL_GET_CURATOR_WORKS(curatorId));
+  async getCuratorWorks(curatorId, language) {
+    let request = await Api({ language }).get(Routes.URL_GET_CURATOR_WORKS(curatorId));
     return request?.data;
   }
 }

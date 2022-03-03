@@ -8,8 +8,8 @@ export async function getServerSideProps(context) {
 
   try {
     let { id } = context.params;
-
-    work = await editionService.getEdition(id);
+    let language = context.locale;
+    work = await editionService.getEdition(id, language);
     edition = work.editions[0];
   } catch (error) {
     console.error(error.response);

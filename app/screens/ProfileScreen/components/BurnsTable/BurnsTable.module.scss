@@ -94,12 +94,10 @@ $paddingHorizontal : 50px;
       }
     }
     .firstTdActions {
-
       @include breakpoint(lg) {
         display: none;
       }
     }
-
   }
 }
 

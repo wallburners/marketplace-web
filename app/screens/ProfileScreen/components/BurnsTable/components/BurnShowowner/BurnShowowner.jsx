@@ -1,5 +1,17 @@
 import { Icon } from "app/components";
+import { burnService } from "app/services";
+import { useState } from "react";
 
-export default function BurnShowowner({ burnId }) {
-  return <Icon name="eye" />;
+export default function BurnShowowner({ burn }) {
+  const [showOwner, setShowOwner] = useState(burn.showowner);
+
+  async function handleToggleShowOwner() {
+    try {
+      await burnService.toggleShowOwner(burn.id, !showOwner);
+    } catch (error) {
+      console.error("Can't toggle show owner", error);
+    }
+  }
+
+  return <Icon pointer onClick={handleToggleShowOwner} name={showOwner ? "eye" : "eyeoff"} />;
 }

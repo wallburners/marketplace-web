@@ -1,11 +1,10 @@
 import style from "./EditionScreen.module.scss";
-import { Description, Header, Icon, ImageWithVisualizer, Text } from "app/components";
+import { Description, EditionFlag, Header, Icon, ImageWithVisualizer, Text } from "app/components";
 import { BurnBloc, ModalBuyBurn, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
-import Link from "next/link";
 import { useMetaMask } from "app/hooks";
 
 const BREAKPOINT_LG = 900;
@@ -93,18 +92,19 @@ export default function EditionScreen({ work, edition }) {
           onSuccess={onBurnBought}
         />
       )}
-
       <Header />
-
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerInformations}>
+            <div className={style.rarenessContainer}>
+              <EditionFlag type={edition.rarenesscode} />
+            </div>
             <Text linkTo={`/work/${work.id}`} type="h1">
               {work.name}
             </Text>
 
             <div className={style.containerTextDescription}>
-              <Description>{edition.techdetails}</Description>
+              <Description truncHeight={200}>{edition.techdetails}</Description>
             </div>
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
@@ -112,36 +112,37 @@ export default function EditionScreen({ work, edition }) {
               <img className={style.image} ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
             </ImageWithVisualizer>
             <div ref={bottomRef}>
-              <div className={style.containerExclusiveContentTitle}>
-                <Icon size={20} name="lock" />
-                <Text type="h4">
-                  {translation.exclusiveContent}{" "}
-                  <Text type="h4" color="grey">
-                    ({edition.exclusivepreviews?.length})
-                  </Text>
-                </Text>
-              </div>
-              <Slider exclusivePreviews={edition.exclusivepreviews} />
+              {edition.exclusivepreviews?.length && (
+                <>
+                  <div className={style.containerExclusiveContentTitle}>
+                    <Icon size={20} name="lock" />
+                    <Text type="h4">
+                      {edition.exclusivepreviews?.length} {translation.exclusiveContent}
+                    </Text>
+                  </div>
+                  <Slider exclusivePreviews={edition.exclusivepreviews} />
+                </>
+              )}
             </div>
           </div>
         </div>
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerInformations}>
+              <div className={style.rarenessContainer}>
+                <EditionFlag type={edition.rarenesscode} />
+              </div>
               <Text linkTo={`/work/${work.id}`} type="h2">
                 {work.name}
               </Text>
 
               <div className={style.containerTextDescription}>
-                <Description>{edition.techdetails}</Description>
+                <Description truncHeight={200}>{edition.techdetails}</Description>
               </div>
             </div>
             <div className={style.containerTitleBurnList}>
               <Text type="h3">
-                {translation.burnsList}{" "}
-                <Text type="h3" color="grey">
-                  ({burnsList.length})
-                </Text>
+                {burnsList.length} {translation.burnsList}
               </Text>
             </div>
 

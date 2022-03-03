@@ -82,14 +82,7 @@ export default function WorkScreen({ work = {} }) {
                 </a>
               </Link>
             </div>
-            <div className={style.galleryContainer}>
-              <div>
-                <Text type="bold">{translation.gallery}</Text>
-              </div>
-              <div>
-                <Text type="small">-</Text>
-              </div>
-            </div>
+
             <div className={style.optionsContainer}>
               <ButtonLike likecount={work.likecount} workId={work.id} />
               <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
@@ -113,7 +106,7 @@ export default function WorkScreen({ work = {} }) {
           </div>
           <hr />
           <div className={style.descriptionContainer}>
-            <Description>{work.description}</Description>
+            <Description truncHeight={200}>{work.description}</Description>
           </div>
           <hr />
           <div className={style.editionsContainer}>
@@ -121,12 +114,7 @@ export default function WorkScreen({ work = {} }) {
               <div className={style.editionsWrapper}>
                 <div>
                   <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
-                    <Text type="h3">
-                      {translation.editions}{" "}
-                      <Text type="h3" color="grey">
-                        ({work.editions.length})
-                      </Text>
-                    </Text>
+                    <Text type="h3">{translation.editions}</Text>
                     {renderFirstEdition()}
                   </div>
                 </div>

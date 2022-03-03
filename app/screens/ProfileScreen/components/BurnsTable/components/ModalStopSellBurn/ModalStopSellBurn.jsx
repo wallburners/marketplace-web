@@ -1,4 +1,4 @@
-import { Button, Modal, Text } from "app/components";
+import { Button, Description, Modal } from "app/components";
 import style from "./ModalStopSellBurn.module.scss";
 import { burnService } from "app/services";
 import useTranslation from "i18n";
@@ -19,7 +19,7 @@ export default function ModalStopSellBurn({ edition, burn, reload, onClose }) {
   return (
     <Modal onClose={onClose} title={translation.modalStopSellBurn.title}>
       <div className={style.container}>
-        <Text>{translation.modalStopSellBurn.description}</Text>
+        <Description>{translation.modalStopSellBurn.description}</Description>
       </div>
 
       <div className={style.buttonContainer}>

@@ -55,8 +55,8 @@ class BurnService {
     return response.data.hostnonce + "-" + signed + "-" + burnId;
   }
 
-  async toggleVisibility(burnId, visibility) {
-    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), visibility);
+  async toggleShowOwner(burnId, visibility) {
+    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), visibility.toString());
     return response?.data;
   }
 }

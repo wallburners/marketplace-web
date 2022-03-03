@@ -33,9 +33,24 @@ export default function EditProfileForm({ initialState, onChange, onError }) {
         <div className={style.rowContainer}>
           <InputText type="textarea" label={translation.description} {...getInputProps("rawdescription")} />
         </div>
+
+        <div className={style.socialLabel}>
+          <Text>{translation.socials}</Text>
+        </div>
+
         <div className={style.colContainer}>
-          <InputText label={translation.socials} icon="instagram" {...getInputProps("social.instagram")} />
-          <InputText label="&nbsp;" icon="twitter" {...getInputProps("social.twitter")} />
+          <InputText icon="instagram" {...getInputProps("social.instagram")} />
+          <InputText icon="twitter" {...getInputProps("social.twitter")} />
+        </div>
+        <div className={style.colContainer}>
+          <InputText icon="facebook" {...getInputProps("social.facebook")} />
+          <InputText icon="linkedin" {...getInputProps("social.linkedin")} />
+        </div>
+        <div className={style.colContainer}>
+          <InputText icon="discord" {...getInputProps("social.discord")} />
+          <div style={{ visibility: "hidden" }}>
+            <InputText icon="discord" {...getInputProps("social.discord")} />
+          </div>
         </div>
       </div>
     </div>

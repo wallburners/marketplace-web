@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { userService } from "app/services";
+import { useRouter } from "next/router";
+import { Constants } from "app/utils";
 
 const authContext = createContext();
 
@@ -10,13 +12,16 @@ export function useAuth() {
 function useProvideAuth() {
   // The current user object
   const [user, setUser] = useState({});
+  const { locale } = useRouter();
 
   useEffect(() => {
+    localStorage.setItem(Constants.WB_LANGUAGE, locale);
     (async function () {
       try {
         let _user = userService.getStoredUser();
-        if (_user.ethAddr) {
+        if (_user?.ethAddr) {
           let ethAddr = await userService.getCurrentWalletAddress();
+
           if (ethAddr && _user.ethAddr?.toLowerCase() === ethAddr.toLowerCase()) {
             setUser(userService.getStoredUser());
           }

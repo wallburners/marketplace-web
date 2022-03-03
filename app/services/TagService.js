@@ -1,14 +1,13 @@
-import { Routes } from "app/utils";
-import axios from "axios";
+import { Api, Routes } from "app/utils";
 
 class TagService {
-  async getTag(tagName) {
-    let request = await axios.get(Routes.URL_GET_TAG(tagName));
+  async getTag(tagName, language) {
+    let request = await Api({ language }).get(Routes.URL_GET_TAG(tagName));
     return request?.data;
   }
 
-  async getWorks(tagName) {
-    let request = await axios.get(Routes.URL_GET_TAG_WORKS(tagName));
+  async getWorks(tagName, language) {
+    let request = await Api({ language }).get(Routes.URL_GET_TAG_WORKS(tagName));
     return request?.data;
   }
 }

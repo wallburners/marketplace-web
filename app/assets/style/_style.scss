@@ -4,6 +4,7 @@
 
 html, body {
   height : 100%;
+  background-color: #121212;
   margin : 0;
   padding : 0;
   *::-webkit-scrollbar {
@@ -25,7 +26,8 @@ a {
   height: 100%;
 }
 
-body.modalOpened {
+body.modalOpened,
+body.menuOpened {
   overflow: hidden;
    header  {
      z-index: 0;

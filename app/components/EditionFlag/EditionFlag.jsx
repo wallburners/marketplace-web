@@ -21,7 +21,7 @@ export default function EditionFlag({ type = "rare" }) {
   }
 
   function renderHyperRare() {
-    if (type === "hyper-rare") {
+    if (type === "hyperrare") {
       return (
         <>
           <div className={style.containerImage}>

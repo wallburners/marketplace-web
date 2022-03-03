@@ -35,11 +35,16 @@ instance.interceptors.response.use(
   }
 );
 
-export default function getInstance(token) {
-  if (token) {
-    instance.defaults.headers.common["Authorization"] = token;
-  } else if (typeof window !== "undefined") {
+export default function getInstance({ authorizationToken, language } = {}) {
+  if (authorizationToken) {
+    instance.defaults.headers.common["Authorization"] = authorizationToken;
+  }
+  if (language) {
+    instance.defaults.headers.common["Accept-Language"] = language;
+  }
+  if (typeof window !== "undefined") {
     instance.defaults.headers.common["Authorization"] = localStorage.getItem(Constants.WB_AUTH_TOKEN);
+    instance.defaults.headers.common["Language"] = localStorage.getItem(Constants.WB_LANGUAGE);
   }
   return instance;
 }

@@ -3,6 +3,7 @@ import { Button, MineLabel, Text, UserWithIcon } from "app/components";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 import { burnService } from "app/services";
+import Link from "next/link";
 
 export default function BurnBloc({ burn, onClickBuy }) {
   const { user } = useAuth();
@@ -18,9 +19,11 @@ export default function BurnBloc({ burn, onClickBuy }) {
   function renderBurnAction() {
     if (isBurnOwner()) {
       return (
-        <Button linkTo="/me" stretch type="small-outlined-orange">
-          {translation.see}
-        </Button>
+        <Link href="/me">
+          <a>
+            <MineLabel />
+          </a>
+        </Link>
       );
     }
     if (burn.status === burnService.BURN_STATUS.forSale) {
@@ -34,8 +37,12 @@ export default function BurnBloc({ burn, onClickBuy }) {
   }
 
   function renderBurnPrice() {
-    if (isBurnOwner()) {
-      return <MineLabel />;
+    if (burn.status === burnService.BURN_STATUS.notForSale) {
+      return (
+        <Text type="small" color="grey">
+          {translation.notForSale}
+        </Text>
+      );
     }
     if (burn.price) {
       return <Text type="bold">{burn.pricetag}</Text>;

@@ -6,14 +6,12 @@
   display: flex;
   border-radius: 4px;
   box-sizing: border-box;
-  cursor: pointer;
   &.selected {
     border-right : solid 5px $fire;
   }
-
-  img {
-    height: auto;
+  .image {
     object-fit: cover;
+
   }
   .informationContainer {
     width: 100%;
@@ -22,20 +20,40 @@
     padding : 20px;
 
     .linkAndLikeContainer {
+      .likeContainer {
+        display: flex;
+      }
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+
+      .locate {
+        display: none;
+        @include breakpoint( lg ) {
+          display: flex;
+        }
+        align-items: center;
+        margin-left: 5px;
+        cursor: pointer;
+      }
+    }
+  }
+  .bottomContainer {
+    padding : 5px 15px;
+
+    .likeAndPriceContainer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       .like {
         display: flex;
-        align-items: center;
         > *:not(:first-child) {
           margin-left: 5px;
         }
       }
     }
-  }
-  .bottomContainer {
-    text-align: right;
-    padding : 5px 15px;
+    .burningInContainer {
+      text-align: right;
+    }
   }
 }

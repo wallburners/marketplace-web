@@ -1,6 +1,5 @@
 const app = {
   artworks: "oeuvre(s)",
-  theArtworks: "Les oeuvres",
   gettingStarted: "Getting started",
   login: "Se connecter",
   logout: "Se déconnecter",
@@ -125,6 +124,9 @@ const app = {
   },
   copy: "Copier",
   copied: "Copié",
+  notForSale: "Pas en vente",
+  seeMore: "Voir plus ▼",
+  seeLess: "Voir Moins ▲",
 };
 
 export default app;

@@ -1,31 +1,16 @@
 import style from "./ArtworkBloc.module.scss";
 import { Icon, Text } from "app/components";
-import Link from "next/link";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
-import { useEffect, useState } from "react";
-import { ButtonLike } from "../../../WorkScreen/components";
+import Link from "next/link";
 
-export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, activeWork }) {
+export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLocate = false, onLocate = () => {} }) {
   const translation = useTranslation();
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    let interval;
-
-    if (work.droptimestamp) {
-      interval = setInterval(() => {
-        setSeconds(seconds => seconds + 1);
-      }, 60000);
-    }
-
-    return () => clearInterval(interval);
-  }, []);
 
   function renderBottom() {
     if (work.droptimestamp) {
       return (
-        <div>
+        <div className={style.burningInContainer}>
           <div>
             <Text type="h5" color="orange">
               {translation.burningIn}
@@ -35,24 +20,38 @@ export default function ArtworkBloc({ work, imgWidth = 150, onClick = () => {}, 
         </div>
       );
     }
-    return <Text type="h4">{work.pricetag}</Text>;
+    return (
+      <div className={style.likeAndPriceContainer}>
+        <div className={style.like}>
+          <Icon size={20} name="heart_inactive" />
+          <Text>{work.likecount || 0}</Text>
+        </div>
+        <Text type="h4">{work.pricetag}</Text>
+      </div>
+    );
   }
 
   return (
-    <div
-      className={`${style.container} ${activeWork && activeWork.id === work.id ? style.selected : ""}`}
-      onClick={() => onClick(work)}
-    >
-      <img alt={work.name} width={imgWidth} src={work.img} />
+    <div className={`${style.container} ${activeWork && activeWork.id === work.id ? style.selected : ""}`}>
+      <div>
+        <Link href={`/work/${work.id}`}>
+          <a>
+            <img className={style.image} height={imageSize} width={imageSize} alt={work.name} src={work.img} />
+          </a>
+        </Link>
+      </div>
       <div className={style.informationContainer}>
         <div className={style.descriptionContainer}>
           <div onClick={e => e.stopPropagation()} className={style.linkAndLikeContainer}>
             <Text linkTo={`/work/${work.id}`} type="h4">
               {work.name}
             </Text>
-            <div className={style.like}>
-              <Icon size={20} name="heart_inactive" />
-              <Text>{work.likecount || 0}</Text>
+            <div className={style.likeContainer}>
+              {!hideLocate && (
+                <div className={style.locate} onClick={() => onLocate(work)}>
+                  <Icon size={24} name="map-pin" />
+                </div>
+              )}
             </div>
           </div>
 

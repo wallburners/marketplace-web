@@ -1,12 +1,17 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+
 .container {
   margin-top: 40px;
 
+.socialLabel {
+  margin-left : 8px;
+}
   .colContainer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    input {
-      max-width: 325px;
+    @include breakpoint(lg) {
+      display: flex;
+      justify-content: space-between;
     }
   }
 

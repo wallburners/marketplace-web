@@ -1,9 +1,10 @@
-import { Button, Modal, Text } from "app/components";
+import { Button, Description, Modal, Text } from "app/components";
 import { SellBurnForm } from "app/forms";
 import { useState } from "react";
 import style from "./ModalSellBurn.module.scss";
 import { burnService } from "app/services";
 import useTranslation from "i18n";
+import { Web3 } from "../../../../../../utils";
 
 export default function ModalSellBurn({ edition, burn, reload, onClose }) {
   const [data, setData] = useState({});
@@ -24,17 +25,21 @@ export default function ModalSellBurn({ edition, burn, reload, onClose }) {
   function computeFormDisabled() {
     return !data.amount || data.amount === "" || data.amount === 0 || formIsOnError;
   }
-
+  console.log(burn);
   return (
     <Modal onClose={onClose} title={translation.modalSellBurn.title}>
       <form onSubmit={handleOnPutOnSale}>
         <div className={style.container}>
           <div>
-            <Text>{translation.modalSellBurn.description}</Text>
+            <Description>{translation.modalSellBurn.description}</Description>
           </div>
           <div>
             <div className={style.sellFormContainer}>
-              <SellBurnForm onChange={setData} onError={setFormIsOnError} />
+              <SellBurnForm
+                initialState={{ amount: Web3.utils.fromWei(burn.price?.toString() || "", "ether") }}
+                onChange={setData}
+                onError={setFormIsOnError}
+              />
               <div className={style.sellFormFooter}>
                 <Text type="mute">{translation.total}</Text>
                 <Text type="h3">{data.amount} ETH</Text>

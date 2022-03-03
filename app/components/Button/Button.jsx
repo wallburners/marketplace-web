@@ -4,7 +4,10 @@ import { Loader } from "app/components";
 import React from "react";
 
 export default React.forwardRef(
-  ({ type = "small-outlined", stretch = false, onClick, linkTo, disabled, loading = false, children }, ref) => {
+  (
+    { type = "small-outlined", stretch = false, onClick, linkTo, targetBlank, disabled, loading = false, children },
+    ref
+  ) => {
     if (loading) {
       disabled = loading;
     }
@@ -12,7 +15,12 @@ export default React.forwardRef(
     if (linkTo) {
       return (
         <Link ref={ref} href={linkTo}>
-          <a className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}>{children}</a>
+          <a
+            {...(targetBlank ? { target: "_blank" } : "")}
+            className={`${style.button} ${stretch && style.stretch} ${type && style[type]}`}
+          >
+            {children}
+          </a>
         </Link>
       );
     }
