@@ -12,7 +12,7 @@ const app = {
   sell: "Vendre",
   burnAvailable: "disponibles",
   burnNotAvailable: "Indisponible",
-  burnsList: "Burns",
+  burnsList: "Burn(s)",
   seeBurnsList: "Voir les burns",
   mine: "Mine",
   onSale: "EN VENTE",
@@ -41,7 +41,7 @@ const app = {
     title: "Vendre un burn",
     amountLabel: "Saisir le montant de la vente",
     description:
-      "Le prix saisi n'inclut pas les gas fees qui seront à la charge de l'acheteur. Toute offre correspondant au prix de vente sera immédiatment acceptée. Wall Burners prend une transaction de 5% dont une partie revient à l'artiste original. Ainsi vous ne recevrez que 95% du montant indiqué ici.",
+      "<p>Le prix saisi n'inclut pas les gas fees qui seront à la charge de l'acheteur.</p><p>Toute offre correspondant au prix de vente sera immédiatment acceptée.</p><p>Wall Burners prend une transaction de 5% dont une partie revient à l'artiste original. Ainsi vous ne recevrez que 95% du montant indiqué ici.</p>",
   },
   modalTransferBurn: {
     title: "Transférer sur un device",
