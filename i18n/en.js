@@ -13,7 +13,7 @@ const app = {
   sell: "Sell",
   burnAvailable: "available",
   burnNotAvailable: "Not available",
-  burnsList: "Burns",
+  burnsList: "Burn(s)",
   seeBurnsList: "See the burns",
   mine: "Mine",
   onSale: "FOR SALE",
@@ -42,7 +42,7 @@ const app = {
     title: "Sell a burn",
     amountLabel: "Set a sell price",
     description:
-      "You set price in ETH without the gas fees. Once you put your Burn on sale any offer matching your price will be accepted. Wall Burners will take a 5% transaction fee that will be split with the Artist. You will thus only receive 95% of the sales price on your wallet.",
+      "<p>You set price in ETH without the gas fees. Once you put your Burn on sale any offer matching your price will be accepted.</p><p>Wall Burners will take a 5% transaction fee that will be split with the Artist. You will thus only receive 95% of the sales price on your wallet.</p>",
   },
   modalTransferBurn: {
     title: "Transfer to a device",
