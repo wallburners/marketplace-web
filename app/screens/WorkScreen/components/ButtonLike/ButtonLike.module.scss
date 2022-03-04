@@ -1,0 +1,9 @@
+.likeButton {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  > *:not(:first-child) {
+    margin-left: 5px;
+  }
+}

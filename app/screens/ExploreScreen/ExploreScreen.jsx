@@ -52,7 +52,6 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
 
   useEffect(() => {
     if (display.type === DISPLAY.LIST) {
-      console.log(display);
       window.scrollTo(0, display.scroll);
     }
   }, [display]);

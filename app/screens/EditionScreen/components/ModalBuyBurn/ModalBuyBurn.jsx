@@ -71,7 +71,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
         <>
           <div className={style.containerBurn}>
             <div className={style.containerImage}>
-              <Image src={edition.img} layout="responsive" width={200} height={200} />
+              <Image src={edition.img} layout="responsive" width={200} height={200} objectFit={"contain"} />
             </div>
             <div className={style.containerText}>
               <Text type="h3">{work.name}</Text>
@@ -193,7 +193,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
         <div className={style.containerStatus}>
           {/*<Lottie loop animationData={lottieJson} play className={style.lottie} />*/}
           <div className={style.containerImage}>
-            <Image src={edition.img} layout="responsive" width={200} height={200} />
+            <Image src={edition.img} layout="responsive" width={200} height={200} objectFit="contain" />
           </div>
           {renderStatus()}
         </div>

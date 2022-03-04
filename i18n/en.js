@@ -73,7 +73,7 @@ const app = {
   },
   modalShare: {
     title: "Share",
-    emailSubject: "Wall Burners - own the street - ARTWORK by ARTIST",
+    emailSubject: artwork => `Wall Burners - own the street - ${artwork.name}`,
     emailBody: "Hello, I ran into this artwork at Wall Burners and thought you might be interested.",
   },
   button: {
@@ -125,6 +125,9 @@ const app = {
   },
   copy: "Copy",
   copied: "Copied",
+  notForSale: "Not for sale",
+  seeMore: "See more ▼",
+  seeLess: "See less ▲",
 };
 
 export default app;

@@ -25,7 +25,7 @@ export default function ModalSellBurn({ edition, burn, reload, onClose }) {
   function computeFormDisabled() {
     return !data.amount || data.amount === "" || data.amount === 0 || formIsOnError;
   }
-  console.log(burn);
+
   return (
     <Modal onClose={onClose} title={translation.modalSellBurn.title}>
       <form onSubmit={handleOnPutOnSale}>

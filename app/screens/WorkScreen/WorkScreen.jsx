@@ -54,7 +54,7 @@ export default function WorkScreen({ work = {} }) {
 
   return (
     <>
-      {showModalShare && <ModalShare onClose={() => setShowModalShare(false)} />}
+      {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
       <BackgroundWithOverlay image={work.img}>
         <Header fade />
         <Container>
@@ -84,7 +84,9 @@ export default function WorkScreen({ work = {} }) {
             </div>
 
             <div className={style.optionsContainer}>
-              <ButtonLike likecount={work.likecount} workId={work.id} />
+              <button className={style.buttonLike}>
+                <ButtonLike likecount={work.likecount} workId={work.id} />
+              </button>
               <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
                 {translation.share}
               </ButtonWithIcon>
@@ -106,7 +108,9 @@ export default function WorkScreen({ work = {} }) {
           </div>
           <hr />
           <div className={style.descriptionContainer}>
-            <Description truncHeight={200}>{work.description}</Description>
+            <Description truncHeight={200} overlayColor="#121212">
+              {work.description}
+            </Description>
           </div>
           <hr />
           <div className={style.editionsContainer}>

@@ -27,62 +27,12 @@ export async function getServerSideProps(context) {
         },
       };
     }
-
-    function getRandomPrice() {
-      let price = parseFloat(Utils.randomFloatRange(0, 0.5));
-      let pricewei = web3.utils.toWei(price.toString(), "ether");
-      let re = {
-        pricetag: price + " ETH",
-        minprice: pricewei,
-        maxprice: pricewei,
-      };
-      return re;
-    }
-
-    Array(10)
-      .fill()
-      .map((value, index) => {
-        works.works.push({
-          id: Utils.random(20),
-          img: "http://int.wallburners.art/img/artwork/1.jpg",
-          name: "Girl with Balloon " + index,
-          lat: parseFloat(Utils.randomFloatRange(40.0021, 59.2331)),
-          long: parseFloat(Utils.randomFloatRange(0, 10.9876)),
-          timestamp: Utils.randomFloatRange(1000000000, 1034208000),
-          likeCount: 1,
-          artists: [
-            {
-              id: 1,
-              name: "Banksy",
-              worksCount: 2,
-              tags: ["anonymous", "england"],
-            },
-          ],
-          curators: [
-            {
-              id: 1,
-              name: "Pest control",
-              tags: [],
-            },
-          ],
-          tags: ["balloon", "red"],
-          collectors: [
-            {
-              id: 1,
-              name: "Antoine",
-              tags: ["corsica", "founder", "geek"],
-            },
-          ],
-          ...getRandomPrice(),
-        });
-      });
   } catch (error) {
     console.error(error.response);
     return {
       notFound: true,
     };
   }
-
   return {
     props: { artist, works },
   };

@@ -3,7 +3,7 @@ import style from "./Description.module.scss";
 import { useEffect, useRef, useState } from "react";
 import useTranslation from "../../../i18n";
 
-export default function Description({ children, truncHeight }) {
+export default function Description({ truncHeight, overlayColor = "#242525", children }) {
   const [trunc, setTrunc] = useState(!!truncHeight);
   const [truncable, setTruncable] = useState(!!truncHeight);
 
@@ -13,8 +13,19 @@ export default function Description({ children, truncHeight }) {
   function renderTrunc() {
     if (trunc) {
       return (
-        <div className={style.container} style={{ height: truncHeight }}>
-          <div className={style.overlay} style={{ height: truncHeight }} />
+        <div
+          className={style.container}
+          style={{
+            height: truncHeight,
+          }}
+        >
+          <div
+            className={style.overlay}
+            style={{
+              height: truncHeight,
+              background: `linear-gradient(to bottom, rgba(255,255,255, 0) 0%, ${overlayColor} 87%)`,
+            }}
+          />
           <Text>
             <div dangerouslySetInnerHTML={{ __html: children }} />
           </Text>

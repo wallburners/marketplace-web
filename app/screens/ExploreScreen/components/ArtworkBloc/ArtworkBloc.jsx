@@ -3,6 +3,7 @@ import { Icon, Text } from "app/components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import Link from "next/link";
+import { ButtonLike } from "../../../WorkScreen/components";
 
 export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLocate = false, onLocate = () => {} }) {
   const translation = useTranslation();
@@ -23,8 +24,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
     return (
       <div className={style.likeAndPriceContainer}>
         <div className={style.like}>
-          <Icon size={20} name="heart_inactive" />
-          <Text>{work.likecount || 0}</Text>
+          <ButtonLike workId={work.id} likecount={work.likecount || 0} border={false} />
         </div>
         <Text type="h4">{work.pricetag}</Text>
       </div>
@@ -42,11 +42,11 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
       </div>
       <div className={style.informationContainer}>
         <div className={style.descriptionContainer}>
-          <div onClick={e => e.stopPropagation()} className={style.linkAndLikeContainer}>
+          <div onClick={e => e.stopPropagation()} className={style.linkAndLocateContainer}>
             <Text linkTo={`/work/${work.id}`} type="h4">
               {work.name}
             </Text>
-            <div className={style.likeContainer}>
+            <div className={style.locateContainer}>
               {!hideLocate && (
                 <div className={style.locate} onClick={() => onLocate(work)}>
                   <Icon size={24} name="map-pin" />

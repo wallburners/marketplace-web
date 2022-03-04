@@ -2,11 +2,12 @@ import style from "./ModalShare.module.scss";
 import { Icon, InputWithCta, Modal, Text } from "app/components";
 import useTranslation from "i18n";
 import { useState } from "react";
+import Link from "next/link";
 
 const FACEBOOK_SHARE_URL = "https://www.facebook.com/sharer/sharer.php?u=";
 const TWITTER_SHARE_URL = "https://twitter.com/intent/tweet?url=";
 
-export default function ModalShare({ onClose }) {
+export default function ModalShare({ work, onClose }) {
   const translation = useTranslation();
   const [copied, setCopied] = useState(false);
   const pageLink = window.location;
@@ -27,10 +28,6 @@ export default function ModalShare({ onClose }) {
     window.open(TWITTER_SHARE_URL + encodeURI(pageLink), "ModalPopUp", "width=400," + "height=300");
   }
 
-  async function handleOnShareByMail() {
-    location.href = `mailto:?subject=${translation.modalShare.emailSubject}&body=${translation.modalShare.emailBody}`;
-  }
-
   return (
     <Modal onClose={onClose} title={translation.modalShare.title}>
       <div className={style.shareContainer}>
@@ -47,8 +44,16 @@ export default function ModalShare({ onClose }) {
           <Text type="small">Facebook</Text>
         </div>
         <div className={style.share}>
-          <div className={style.shareButton} onClick={handleOnShareByMail}>
-            <Icon name="email" size={32} />
+          <div className={style.shareButton}>
+            <Link
+              href={`mailto:?subject=${encodeURIComponent(
+                translation.modalShare.emailSubject(work)
+              )}&body=${encodeURIComponent(translation.modalShare.emailBody)}`}
+            >
+              <a>
+                <Icon name="email" size={32} />
+              </a>
+            </Link>
           </div>
           <Text type="small">Email</Text>
         </div>

@@ -1,10 +1,11 @@
+@import "app/assets/style/variables";
 
 .containerStatus {
   text-align: center;
   position: relative;
 
   .containerImage {
-    width: 200px;
+    width: 300px;
     text-align: center;
     margin: auto;
     padding: 40px
@@ -34,6 +35,8 @@
   }
 }
 .containerPrice {
+  border-top: solid 1px $carbon-70;
+  padding-top: 15px;
   display: flex;
   justify-content: space-between;
 }

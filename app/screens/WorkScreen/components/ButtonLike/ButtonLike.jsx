@@ -1,7 +1,8 @@
-import { ButtonWithIcon } from "app/components";
+import { Icon, Text } from "app/components";
 import { useEffect, useState } from "react";
 import { workService } from "app/services";
 import { useAuth } from "app/context";
+import style from "./ButtonLike.module.scss";
 
 export default function ButtonLike({ likecount, workId }) {
   const initialState = {
@@ -43,8 +44,9 @@ export default function ButtonLike({ likecount, workId }) {
   }
 
   return (
-    <ButtonWithIcon onClick={handleOnLike} responsive icon={like.userliked ? "heart_active" : "heart_inactive"}>
-      {like.likecount || 0}
-    </ButtonWithIcon>
+    <div onClick={handleOnLike} className={style.likeButton}>
+      <Icon name={like.userliked ? "heart_active" : "heart_inactive"} />
+      <Text>{like.likecount || 0}</Text>
+    </div>
   );
 }

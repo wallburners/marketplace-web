@@ -29,7 +29,7 @@ export default function HeaderBloc({ artist, collector, curator }) {
       return translation.explorer.curator;
     }
   }
-  console.log(data);
+
   function renderNbOfWorks() {
     return `${data.workscount || 0} ${translation.artworks}`;
   }

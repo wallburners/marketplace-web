@@ -28,9 +28,23 @@
   }
 
   .optionsContainer  {
-   text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
     > button {
       margin-left: 20px;
+    }
+    .buttonLike {
+      background-color: transparent;
+      padding: 8px 12px;
+      border: solid 1px #FFF;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+
+      &:active {
+        transform: scale(0.96);
+      }
     }
   }
 }
