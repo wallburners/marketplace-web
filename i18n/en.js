@@ -125,7 +125,7 @@ const app = {
   },
   copy: "Copy",
   copied: "Copied",
-  notForSale: "Not for sale",
+  notForSale: "Unavail.",
   seeMore: "See more ▼",
   seeLess: "See less ▲",
 };
