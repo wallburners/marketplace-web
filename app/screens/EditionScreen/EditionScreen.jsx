@@ -45,7 +45,7 @@ export default function EditionScreen({ work, edition }) {
   function onBurnBought(burn) {
     setBurnsList(
       burnsList?.map(b => {
-        if (b.id === burn.id) {
+        if (b.rank === burn.rank) {
           b.status = burnService.BURN_STATUS.notForSale;
           b.collector = user;
         }
