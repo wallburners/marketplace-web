@@ -21,14 +21,14 @@ export default function EditionFlag({ type = "rare" }) {
   }
 
   function renderHyperRare() {
-    if (type === "hyperrare") {
+    if (type === "ultrarare") {
       return (
         <>
           <div className={style.containerImage}>
-            <Image src={Burn} layout="fill" />
+            <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <div className={style.containerImage}>
-            <Image src={Burn} layout="fill" />
+            <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <span>{translation.hyperRare}</span>
         </>
@@ -40,13 +40,13 @@ export default function EditionFlag({ type = "rare" }) {
       return (
         <>
           <div className={style.containerImage}>
-            <Image src={Burn} layout="fill" />
+            <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <div className={style.containerImage}>
-            <Image src={Burn} layout="fill" />
+            <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <div className={style.containerImage}>
-            <Image src={Burn} layout="fill" />
+            <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <span>{translation.unique}</span>
         </>
