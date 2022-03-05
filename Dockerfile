@@ -11,7 +11,6 @@ COPY pagesComponents/ /marketplace-web/pagesComponents/
 COPY public/ /marketplace-web/public/
 RUN find /marketplace-web/ -type f -exec chmod a-x {} \; 
 RUN apk add yarn
-ENV APP_ENV=dev
 RUN yarn install && yarn run build
 
 ENTRYPOINT ["yarn", "start"]

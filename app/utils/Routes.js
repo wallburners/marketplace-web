@@ -1,6 +1,8 @@
-import config from "./Config";
+import getConfig from "next/config";
 
-const API_URL = config.apiURL;
+const { publicRuntimeConfig } = getConfig();
+
+const API_URL = publicRuntimeConfig.apiURL;
 
 export default {
   API_URL,
