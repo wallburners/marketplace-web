@@ -12,3 +12,5 @@ export default function me() {
     </>
   );
 }
+
+me.getInitialProps = async () => { return {}; }
