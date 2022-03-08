@@ -1,5 +1,5 @@
-const LOGIN_URL = "https://int.wallburners.art/api/v2/login";
-const GET_ME_URL = "https://int.wallburners.art/api/v2/collector/";
+const LOGIN_URL = "/api/v2/login";
+const GET_ME_URL = "/api/v2/collector/";
 
 function loadWeb3(callback) {
   const existingScript = document.getElementById("web3script");
