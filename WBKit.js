@@ -38,7 +38,9 @@ function getCurrentUser(successCb, errorCb) {
     let user = {};
     let userString = localStorage.getItem("WB_USER");
     if (!userString) {
-      return throwError(errorCb, "Current user is empty");
+      const msg = 'Current user is empty';
+      console.log(msg)
+      errorCb({ message, error: ''});
     }
     try {
       user = JSON.parse(userString);
@@ -78,6 +80,7 @@ function signin(successCb, errorCb) {
             try {
               let responseSign = await web3Instance.eth.personal.sign(challenge, accounts[0], "");
               const token = `Bearer wbr.${challenge}.${responseSign}`;
+              localStorage.setItem('WB_AUTH_TOKEN', token);
               const options = {
                 headers: new Headers({ Authorization: token }),
               };
@@ -86,6 +89,7 @@ function signin(successCb, errorCb) {
                   let loginJson2 = await loginResponse2.json();
                   let getMeResponse = await fetch(GET_ME_URL + loginJson2.collectorId, options);
                   let getMeJson = await getMeResponse.json();
+                  localStorage.setItem("WB_USER", JSON.stringify(getMeJson));
                   return successCb(getMeJson);
                 }
               });
@@ -103,8 +107,14 @@ function signin(successCb, errorCb) {
   });
 }
 
+function signout() {
+  localStorage.removeItem('WB_USER');
+  localStorage.removeItem('WB_AUTH_TOKEN');
+}
+
 const WBkit = {
   signin,
+  signout,
   getCurrentUser,
 };
 
