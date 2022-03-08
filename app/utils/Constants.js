@@ -12,6 +12,6 @@ export default {
   WB_CONTRACT_ADDRESS: WB_address,
   MIN_CONFIRMATION_NODES: 3,
   GOOGLE_MAP_API_KEY: "AIzaSyApqWXqcArnkula0Z_zrjNjF5T65aSokqs",
-  CGV_URL: "http://int.wallburners.art/",
-  DAPP_URL: "int.wallburners.art",
+  CGV_URL: "https://wallburners.art/cgu_fr",
+  DAPP_URL: "wallburners.art",
 };
