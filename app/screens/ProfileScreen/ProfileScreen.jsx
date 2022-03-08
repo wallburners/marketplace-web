@@ -79,7 +79,7 @@ export default function ProfileScreen() {
               <div className={style.headerWrapper}>
                 <div className={style.avatarAndNameContainer}>
                   <div className={style.avatarContainer}>
-                    <Image layout="responsive" src={Avatar} />
+                    <img src={me.img} />
                   </div>
                   <div className={style.nameContainer}>
                     <Text type="h4">{Utils.truncate(me.name, 30)}</Text>
