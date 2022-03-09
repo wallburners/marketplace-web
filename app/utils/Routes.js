@@ -12,6 +12,7 @@ export default {
   URL_BURN_STOP_SALE: (editionId, burnRank) => API_URL + `/burn/${editionId}/${burnRank}/stopsale`,
   URL_LOGIN: API_URL + `/login`,
   URL_CREATE_COLLECTOR: API_URL + `/collector`,
+  URL_EMAIL: API_URL + `/email`,
   URL_GET_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR: collectorId => API_URL + `/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR_SM: (collectorId, media) => API_URL + `/collector/${collectorId}/social/${media}`,

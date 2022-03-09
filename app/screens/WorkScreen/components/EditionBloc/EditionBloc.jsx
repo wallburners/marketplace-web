@@ -42,14 +42,14 @@ export default function EditionBloc({ right = false, work, edition }) {
       </Button>
     );
   }
-
-  return (
-    <div className={`${right && style.containerRight}`}>
-      <div className={style.imageContainer}>
-        <ImageWithVisualizer src={edition.img}>
-          <img src={edition.img} />
-        </ImageWithVisualizer>
-      </div>
+  
+  function renderInfo() {
+    if (work.droptimestamp) {
+      return (<div className={style.infoContainer}>
+        <Text type="h3">PRIX A VENIR</Text>
+      </div>);
+    }
+    return (
       <div className={style.infoContainer}>
         <Link href={`/edition/${edition.id}`}>
           <a>
@@ -61,7 +61,17 @@ export default function EditionBloc({ right = false, work, edition }) {
           </a>
         </Link>
         <div className={style.button}>{renderCTA()}</div>
+      </div>);
+  }
+
+  return (
+    <div className={`${right && style.containerRight}`}>
+      <div className={style.imageContainer}>
+        <ImageWithVisualizer src={edition.img}>
+          <img src={edition.img} />
+        </ImageWithVisualizer>
       </div>
+      {renderInfo()}
     </div>
   );
 }
