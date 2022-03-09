@@ -41,6 +41,7 @@ function getCurrentUser(successCb, errorCb) {
       const msg = 'Current user is empty';
       console.log(msg)
       errorCb({ message: msg, error: ''});
+      return;
     }
     try {
       user = JSON.parse(userString);
