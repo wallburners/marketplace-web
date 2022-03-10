@@ -48,9 +48,11 @@ export default function ModalShare({ work, onClose }) {
             <Link
               href={`mailto:?subject=${encodeURIComponent(
                 translation.modalShare.emailSubject(work)
-              )}&body=${encodeURIComponent(translation.modalShare.emailBody)}`}
+              )}&body=${encodeURIComponent(
+                translation.modalShare.emailBody(work)
+              )}`}
             >
-              <a>
+              <a target="_blank">
                 <Icon name="email" size={32} />
               </a>
             </Link>

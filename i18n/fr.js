@@ -81,7 +81,11 @@ const app = {
   modalShare: {
     title: "Partager",
     emailSubject: artwork => `Wall Burners - own the street - ${artwork.name}`,
-    emailBody: "Bonjour, j'ai trouvé cette oeuvre sur Wall Burners et je me suis dit que ça pourrait t'intéresser.",
+    emailBody: work => `Bonjour,
+
+J'ai trouvé cette oeuvre de ${work.artists[0].name} sur Wall Burners et me suis dit que ça pourrait t'intéresser.
+
+A bientôt,`,
   },
   button: {
     editProfile: "Editer le profil",
