@@ -1,13 +1,14 @@
 import style from "./Header.module.scss";
 import Image from "next/image";
 import Logo from "app/assets/img/logo_wallburner.png";
+import LogoMobile from "app/assets/img/logo_wallburner_unowned.png";
 import Link from "next/link";
 import { Icon, Text } from "app/components";
 import { useEffect, useState } from "react";
 import { LanguageSwitch, Menu } from "./components";
 import useTranslation from "i18n";
 
-const BG_COLOR = "rgba(36, 37, 37, 1)";
+const BG_COLOR = "rgba(0, 0, 0, 0)";
 
 export default function Header({ fade = false }) {
   const [showMenu, setShowMenu] = useState(false);
@@ -36,7 +37,12 @@ export default function Header({ fade = false }) {
         <div className={style.inner}>
           <Link href="/">
             <a className={style.containerLogo}>
-              <Image src={Logo} layout="fill" objectFit="contain" />
+              <div className={style.logoDesktop}>
+                <Image src={Logo} layout="fill" objectFit="contain" objectPosition="bottom" />
+              </div>
+              <div className={style.logoMobile}>
+                <Image src={LogoMobile} layout="fill" objectFit="contain" objectPosition="bottom" />
+              </div>
             </a>
           </Link>
           <div className={style.containerRight}>

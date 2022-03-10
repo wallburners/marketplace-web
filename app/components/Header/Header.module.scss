@@ -24,9 +24,23 @@
   }
 }
 
+.logoMobile {
+  display: block;
+  @include breakpoint(md) {
+    display: none;
+  }
+} 
+
+.logoDesktop {
+  display: none;
+  @include breakpoint(md) {
+    display: block;
+  }
+} 
+
 .containerLogo {
   position: relative;
-  height:$headerHeightPx;
+  height: 80px;
   width: 196px;
   @include breakpoint(md) {
     width: 235px;

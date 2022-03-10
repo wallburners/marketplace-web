@@ -1,6 +1,6 @@
 const app = {
   artworks: "oeuvre(s)",
-  gettingStarted: "Getting started",
+  gettingStarted: "",
   login: "Se connecter",
   logout: "Se déconnecter",
   gallery: "Gallerie",

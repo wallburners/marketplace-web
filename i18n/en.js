@@ -1,7 +1,7 @@
 const app = {
   artworks: "artwork(s)",
   theArtworks: "Artworks",
-  gettingStarted: "Getting started",
+  gettingStarted: "",
   login: "Sign in",
   logout: "Sign out",
   gallery: "Gallery",
