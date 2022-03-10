@@ -34,7 +34,7 @@ function ButtonWithDropdown({ icon, label, children }) {
   });
 
   return (
-    <Dropdown align="start">
+    <Dropdown drop="start" >
       <Dropdown.Toggle as={CustomToggle} id={Utils.random(8)} />
       {children}
     </Dropdown>
