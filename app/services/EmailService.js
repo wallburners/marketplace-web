@@ -1,8 +1,14 @@
 import { Api, Routes } from "app/utils";
 
 class EmailService {
-  async setWorkEmail(workid, email) {
-    let request = await Api().put(Routes.URL_EMAIL, {workid, email});
+  async setEmail(type, id, email) {
+    const reqBody = { email };
+    if (type === 'work') {
+      reqBody.workid = id;
+    } else {
+      reqBody.tag = id;
+    }
+    let request = await Api().put(Routes.URL_EMAIL, reqBody);
     return request?.data;
   }
 }

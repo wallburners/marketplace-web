@@ -19,3 +19,4 @@ export { default as EditionFlag } from "./EditionFlag/EditionFlag";
 export { default as UserWithIcon } from "./UserWithIcon/UserWithIcon";
 export { default as SocialButtons } from "./SocialButtons/SocialButtons";
 export { default as Visualizer } from "./Visualizer/Visualizer";
+export { default as BurningIn } from "./BurningIn/BurningIn";

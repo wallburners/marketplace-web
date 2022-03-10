@@ -3,8 +3,9 @@ import Image from "next/image";
 import style from "./WorkScreen.module.scss";
 import Link from "next/link";
 import Avatar from "app/assets/img/avatar.png";
-import { BackgroundWithOverlay, ButtonWithIcon, Container, Description, Header, Tag, Text } from "app/components";
-import { BurningIn, ButtonLike, EditionBloc, ModalShare } from "./components";
+import { BackgroundWithOverlay, ButtonWithIcon, Container,
+         BurningIn, Description, Header, Tag, Text } from "app/components";
+import { ButtonLike, EditionBloc, ModalShare } from "./components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 
@@ -47,7 +48,8 @@ export default function WorkScreen({ work = {} }) {
 
   function renderFirstEdition() {
     if (work.droptimestamp) {
-      return <BurningIn work={work} />;
+      return <BurningIn type="work" id={work.id}
+                        timestamp={work.droptimestamp} />;
     }
     return <EditionBloc work={work} edition={work.editions[0]} />;
   }

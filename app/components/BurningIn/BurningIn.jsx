@@ -5,9 +5,9 @@ import { useState } from "react";
 import { emailService } from "app/services";
 import useTranslation from "i18n";
 
-export default function BurningIn({ work }) {
+export default function BurningIn({ timestamp, type, id }) {
   const translation = useTranslation();
-  const date = Utils.countdownFromNowToDate(work.droptimestamp);
+  const date = Utils.countdownFromNowToDate(timestamp);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
@@ -16,7 +16,7 @@ export default function BurningIn({ work }) {
     e.preventDefault();
     setLoading(true);
     try {
-      await emailService.setWorkEmail(work.id, data);
+      await emailService.setEmail(type, id, data);
       Toast.success(translation.burningIn.emailSaved)
     } catch (error) {
       console.error("Can't set email", error);
@@ -55,9 +55,11 @@ export default function BurningIn({ work }) {
           </div>
         </div>
       )}
-      <div className={style.descriptionContainer}>
-        <Description>{translation.burningIn.description}</Description>
-      </div>
+      {type === 'work' && (
+        <div className={style.descriptionContainer}>
+          <Description>{translation.burningIn.description}</Description>
+        </div>
+      )}
       <InputWithCta onClick={handleSendMail} inputType="email" buttonLabel={translation.burningIn.warn} inputPlaceHolder="Email" />
       {error && <Error>{error}</Error>}
     </div>
