@@ -29,10 +29,11 @@ const app = {
     days: "days",
     hours: "hours",
     minutes: "minutes",
-    description: `Burns in this collection are not yet on sale.
-      Quantities & prices will be announced at the drop.  Get early
+    description: `<p>Burns in this collection are not yet on sale.
+      Quantities & prices will be announced at the drop.</p>
+      <p>Get early
       whitelist access on our
-      <a href='https://discord.com/invite/RAEHxrVAz6'>Discord</a> channel.`,
+      <a href='https://discord.gg/wallburners'>Discord</a> channel.</p>`,
     emailSaved: "Thank you for providing your email.",
     badEmail: "Your email does not seem correct.",
     warn: "Alert me",

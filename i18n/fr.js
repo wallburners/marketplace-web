@@ -28,10 +28,10 @@ const app = {
     days: "jours",
     hours: "heures",
     minutes: "minutes",
-    description: `Ces Burns ne sont pas encore en vente.  Les prix et quantités
-      seront affichés lors du drop. Obtenez un accès prioritaire en whitelist
-      sur notre
-      <a href='https://discord.com/invite/RAEHxrVAz6'>Discord</a> channel.`,
+    description: `<p>Ces Burns ne sont pas encore en vente.  Les prix et quantités
+      seront affichés lors du drop.</p>
+      <p>Obtenez un accès prioritaire en whitelist sur notre
+      <a href=' https://discord.gg/wallburners'>Discord</a>.</p>`,
     emailSaved: "Votre mail a bien été enregistré. Merci",
     badEmail: "Votre mail semble incorrect.",
     warn: "m'avertir du drop",

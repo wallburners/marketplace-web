@@ -134,7 +134,7 @@ export default function Menu({ onClose }) {
                   <Icon name="instagram" size={18} pointer />
                 </a>
               </Link>
-              <Link href="https://discord.com/invite/RAEHxrVAz6">
+              <Link href="https://discord.gg/wallburners">
                 <a target="_blank" rel="noreferrer">
                   <Icon name="discord" size={18} pointer />
                 </a>

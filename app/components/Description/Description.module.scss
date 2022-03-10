@@ -1,3 +1,5 @@
+@import "app/assets/style/variables";
+
 .relative {
   position: relative;
   .ghost {
@@ -8,11 +10,11 @@
 .container {
   overflow: hidden;
   position: relative;
-   .overlay {
-     position: absolute;
-     z-index: 2;
-     width: 100%;
-   }
+  .overlay {
+    position: absolute;
+    z-index: 2;
+    width: 100%;
+  }
   .moreButton {
     z-index: 4;
     position: absolute;
@@ -22,6 +24,9 @@
   }
   .lessButton {
     text-align: right;
+  }
+  a, a:hover {
+    color: $burn-50;
   }
   .moreButton,
   .lessButton {
