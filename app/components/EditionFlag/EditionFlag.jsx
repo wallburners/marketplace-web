@@ -64,5 +64,5 @@ export default function EditionFlag({ type = "rare" }) {
 }
 
 EditionFlag.propTypes = {
-  type: PropTypes.oneOf(["unique", "rare", "hyper-rare"]),
+  type: PropTypes.oneOf(["unique", "rare", "ultrarare"]),
 };
