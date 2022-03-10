@@ -24,14 +24,17 @@ const app = {
   actions: "Actions",
   total: "Total",
   burningIn: {
-    text: "burning in",
+    text: "drop dans",
     days: "jours",
     hours: "heures",
     minutes: "minutes",
-    description: "Merci de laisser votre email pour être tenu au courant.",
+    description: `Ces Burns ne sont pas encore en vente.  Les prix et quantités
+      seront affichés lors du drop. Obtenez un accès prioritaire en whitelist
+      sur notre
+      <a href='https://discord.com/invite/RAEHxrVAz6'>Discord</a> channel.`,
     emailSaved: "Votre mail a bien été enregistré. Merci",
     badEmail: "Votre mail semble incorrect.",
-    warn: "m'avertir",
+    warn: "m'avertir du drop",
   },
   message: {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",

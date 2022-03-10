@@ -25,14 +25,17 @@ const app = {
   actions: "Actions",
   total: "Total",
   burningIn: {
-    text: "burning in",
+    text: "dropping in",
     days: "days",
     hours: "hours",
     minutes: "minutes",
-    description: "Gimme your email and I'll spam you",
+    description: `Burns in this collection are not yet on sale.
+      Quantities & prices will be announced at the drop.  Get early
+      whitelist access on our
+      <a href='https://discord.com/invite/RAEHxrVAz6'>Discord</a> channel.`,
     emailSaved: "Thank you for providing your email.",
     badEmail: "Your email does not seem correct.",
-    warn: "Warn me",
+    warn: "Alert me",
   },
   message: {
     noMetaMask: "You must install Metamask to use Wall Burners",
