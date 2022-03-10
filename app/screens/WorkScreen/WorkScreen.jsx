@@ -53,6 +53,13 @@ export default function WorkScreen({ work = {} }) {
     }
     return <EditionBloc work={work} edition={work.editions[0]} />;
   }
+  function renderCoordinates() {
+    const lat = Math.abs(work.lat).toFixed(4) + '° ' +
+      (work.lat > 0 ? 'N' : 'S');
+    const lg = Math.abs(work.long).toFixed(4) + '° ' +
+      (work.long > 0 ? 'E' : 'W');
+    return <Text>{lat + ", " + lg}</Text>
+  }
 
   return (
     <>
@@ -100,7 +107,7 @@ export default function WorkScreen({ work = {} }) {
               <Text>{Utils.toFancyDate(work.timestamp)}</Text>
             </div>
             <div>
-              <Text>{work.lat + ", " + work.long}</Text>
+              {renderCoordinates()}
             </div>
             <div className={style.tagsContainer}>
               {work.tags?.map((tag, index) => (
