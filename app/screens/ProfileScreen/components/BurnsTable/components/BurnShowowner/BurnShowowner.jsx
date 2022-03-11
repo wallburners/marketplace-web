@@ -7,7 +7,8 @@ export default function BurnShowowner({ burn }) {
 
   async function handleToggleShowOwner() {
     try {
-      await burnService.toggleShowOwner(burn.id, !showOwner);
+      const newValue = await burnService.toggleShowOwner(burn.id, !showOwner);
+      setShowOwner(newValue);
     } catch (error) {
       console.error("Can't toggle show owner", error);
     }

@@ -56,7 +56,10 @@ class BurnService {
   }
 
   async toggleShowOwner(burnId, visibility) {
-    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), visibility.toString());
+    let response = await Api().put(
+      Routes.URL_SHOWOWNER_BURN(burnId),
+      { showowner: visibility },
+    );
     return response?.data;
   }
 }
