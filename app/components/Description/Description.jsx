@@ -23,7 +23,7 @@ export default function Description({ truncHeight, overlayColor = "#242525", chi
             className={style.overlay}
             style={{
               height: truncHeight,
-              background: `linear-gradient(to bottom, rgba(255,255,255, 0) 0%, ${overlayColor} 87%)`,
+              background: `linear-gradient(to bottom, ${overlayColor}00 0%, ${overlayColor}ff 87%)`,
             }}
           />
           <Text>

@@ -21,5 +21,8 @@ export default function ButtonWithIcon({
 }
 
 ButtonWithIcon.propTypes = {
-  icon: PropTypes.oneOf(["share", "heart_inactive", "user"]),
+  icon: PropTypes.oneOf([
+    "share", "heart_inactive", "user", "facebook", "instagram", "twitter",
+    "linkedin", "discord", "website",
+  ]),
 };
