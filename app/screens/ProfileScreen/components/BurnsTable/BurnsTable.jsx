@@ -228,6 +228,9 @@ export default function BurnsTable() {
     return (
       <ButtonWithDropdown icon="more-vertical">
         <ButtonWithDropdown.Menu>
+          <ButtonWithDropdown.Item onClick={() => setModalTransferBurnData(burn)}>
+            {translation.transfer}
+          </ButtonWithDropdown.Item>
           <ButtonWithDropdown.Item onClick={() => setModalSellBurnData({ work, edition, burn })}>
             {translation.profileBurnTable.modifyPrice}
           </ButtonWithDropdown.Item>
