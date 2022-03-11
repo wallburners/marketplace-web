@@ -24,11 +24,20 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
     let scroll = display.type === DISPLAY.LIST ? window.scrollY : display.scroll;
     setDisplay({ type, scroll });
   }
+  
+  function sortBy(fieldName, order) {
+    if (fieldName === 'timestamp') {
+      return (a, b) => (a[fieldName] < b[fieldName] ? -order : order);
+    } else {
+      // Cannot use Integer because wei can overflow it
+      return (a, b) => (a[fieldName].padStart(30, '0') < b[fieldName].padStart(30, '0') ? -order : order);
+    }
+  }
 
   function onFilter(filter) {
     setWorks({
       ...works,
-      works: works.works.sort((a, b) => (a[filter.value] < b[filter.value] ? filter.order : filter.order * -1)),
+      works: works.works.sort(sortBy(filter.value, filter.order)),
     });
   }
 
@@ -51,6 +60,7 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
   }
 
   useEffect(() => {
+    onFilter({value: 'timestamp', order: -1});
     if (display.type === DISPLAY.LIST) {
       window.scrollTo(0, display.scroll);
     }
