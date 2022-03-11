@@ -83,7 +83,7 @@ const app = {
     emailSubject: artwork => `Wall Burners - own the street - ${artwork.name}`,
     emailBody: work => `Bonjour,
 
-J'ai trouvé cette oeuvre de ${work.artists[0].name} sur Wall Burners et me suis dit que ça pourrait t'intéresser.
+J'ai trouvé cette oeuvre de ${work.artists[0].name} sur Wall Burners (https://wallburners.art/work/${work.id}) et me suis dit que ça pourrait t'intéresser.
 
 A bientôt,`,
   },
