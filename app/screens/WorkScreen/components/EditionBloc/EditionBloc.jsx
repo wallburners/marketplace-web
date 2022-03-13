@@ -45,9 +45,10 @@ export default function EditionBloc({ right = false, work, edition }) {
   
   function renderInfo() {
     if (work.droptimestamp) {
-      return (<div className={style.infoContainer}>
-        <Text type="h3">PRIX A VENIR</Text>
-      </div>);
+      return (
+        <div className={style.infoContainer}>
+          <div className={style.button}>{renderCTA()}</div>
+        </div>);
     }
     return (
       <div className={style.infoContainer}>
@@ -67,7 +68,7 @@ export default function EditionBloc({ right = false, work, edition }) {
   return (
     <div className={`${right && style.containerRight}`}>
       <div className={style.imageContainer}>
-        <ImageWithVisualizer src={edition.img}>
+        <ImageWithVisualizer src={edition.img} border="true">
           <img src={edition.img} />
         </ImageWithVisualizer>
       </div>

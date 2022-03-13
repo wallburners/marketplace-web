@@ -4,7 +4,12 @@ import Image from "next/image";
 import style from "./ImageWithVisualizer.module.scss";
 import useTranslation from "i18n";
 
-export default function ImageWithVisualizer({ src, type = "image", children }) {
+export default function ImageWithVisualizer({
+  src,
+  type = "image",
+  children,
+  border,
+}) {
   const translation = useTranslation();
   const [showVisualizer, setShowVisualizer] = useState(false);
 
@@ -24,6 +29,7 @@ export default function ImageWithVisualizer({ src, type = "image", children }) {
     }
   }
 
+  const containerClasses = `${style.container} ${border ? style.wbrder : ''}`;
   return (
     <>
       {showVisualizer && (
@@ -32,7 +38,7 @@ export default function ImageWithVisualizer({ src, type = "image", children }) {
           {renderVideo()}
         </Visualizer>
       )}
-      <div className={style.container} onClick={() => setShowVisualizer(true)}>
+      <div className={containerClasses} onClick={() => setShowVisualizer(true)}>
         <div className={style.overlayTitle}>
           <Icon name="eye" />
           <Text>{translation.see}</Text>

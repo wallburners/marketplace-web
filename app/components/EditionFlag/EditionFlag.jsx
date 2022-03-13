@@ -4,7 +4,7 @@ import Burn from "app/assets/img/icon/burn.svg";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 
-export default function EditionFlag({ type = "rare" }) {
+export default function EditionFlag({ type }) {
   const translation = useTranslation();
 
   function renderRare() {

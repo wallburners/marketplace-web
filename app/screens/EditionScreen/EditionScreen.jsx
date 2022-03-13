@@ -108,7 +108,7 @@ export default function EditionScreen({ work, edition }) {
             </div>
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
-            <ImageWithVisualizer src={edition.img}>
+            <ImageWithVisualizer src={edition.img} border="true">
               <img className={style.image} ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
             </ImageWithVisualizer>
             <div ref={bottomRef}>
@@ -140,11 +140,13 @@ export default function EditionScreen({ work, edition }) {
                 <Description truncHeight={200}>{edition.techdetails}</Description>
               </div>
             </div>
-            <div className={style.containerTitleBurnList}>
-              <Text type="h3">
-                {burnsList.length} {translation.burnsList}
-              </Text>
-            </div>
+            { burnsList.length > 0 && (
+              <div className={style.containerTitleBurnList}>
+                <Text type="h3">
+                  {burnsList.length} {translation.burnsList}
+                </Text>
+              </div>
+            )}
 
             <div className={style.containerBurnsList}>
               {burnsList.map((burn, index) => {
