@@ -7,7 +7,7 @@ const app = {
   share: "Partager",
   editions: "Burns exclusifs",
   buy: "Acheter",
-  editionBuy: "Voir les burns - Acheter",
+  editionBuy: "Voir tout le contenu - Acheter",
   transfer: "Transférer",
   sell: "Vendre",
   burnAvailable: "disponibles",
@@ -62,7 +62,7 @@ const app = {
   modalStopSellBurn: {
     title: "Souhaitez vous Retirer votre burn de la vente ? ",
     description:
-      "Votre burn ne sera plus en vente dès que vous aurez confirmé. Vous pourrez le remettre en vente par la suite à tout moment.",
+      "Votre burn sera retiré de la vente dès que vous aurez confirmé. Vous pourrez le remettre en vente à tout moment.",
   },
   modalBuyBurn: {
     title: "Compléter l'achat",
@@ -96,7 +96,7 @@ A bientôt,`,
     confirmSell: "Confirmer la mise en vente",
   },
   profileBurnTable: {
-    noBurns: "Vous ne possédez aucun burn pour le moment !",
+    noBurns: "Vous ne possédez aucun burn pour le moment",
     noBurnsButton: "Acheter un burn",
     myBurns: "Mes burns",
     myBurnsOnSale: "Mes burns en vente",
