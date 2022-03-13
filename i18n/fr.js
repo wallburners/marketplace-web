@@ -5,7 +5,7 @@ const app = {
   logout: "Se déconnecter",
   gallery: "Gallerie",
   share: "Partager",
-  editions: "Burns exclusifs",
+  editions: "",
   buy: "Acheter",
   editionBuy: "Voir tout le contenu - Acheter",
   transfer: "Transférer",
@@ -28,13 +28,12 @@ const app = {
     days: "jours",
     hours: "heures",
     minutes: "minutes",
-    description: `<p>Ces Burns ne sont pas encore en vente.  Les prix et quantités
-      seront affichés lors du drop.</p>
+    description: `<p>Ces Burns ne sont pas encore en vente.  Les prix, les quantités et les contenus exclusifs seront affichés lors du drop.</p>
       <p>Obtenez un accès prioritaire en whitelist sur notre
       <a href=' https://discord.gg/wallburners'>Discord</a>.</p>`,
     emailSaved: "Votre mail a bien été enregistré. Merci",
     badEmail: "Votre mail semble incorrect.",
-    warn: "m'avertir du drop",
+    warn: "m'avertir",
   },
   message: {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",

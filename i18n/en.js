@@ -6,7 +6,7 @@ const app = {
   logout: "Sign out",
   gallery: "Gallery",
   share: "Share",
-  editions: "Exclusive burns",
+  editions: "",
   buy: "Buy",
   editionBuy: "View full content - Buy",
   transfer: "Transfer",
@@ -30,7 +30,7 @@ const app = {
     hours: "hours",
     minutes: "minutes",
     description: `<p>Burns in this collection are not yet on sale.
-      Quantities & prices will be announced at the drop.</p>
+      Quantities, exclusive content & prices will be announced at the drop.</p>
       <p>Get early
       whitelist access on our
       <a href='https://discord.gg/wallburners'>Discord</a> channel.</p>`,
