@@ -8,11 +8,6 @@ export default function TagHeaderBloc({ tag }) {
         <Text type="h1">{tag.name}</Text>
         <Description truncHeight={150}>{tag.description}</Description>
       </div>
-      {( tag.droptimestamp &&
-        <div className={style.burningContainer}>
-          <BurningIn type="tag" id={tag.tag} timestamp={tag.droptimestamp} />
-        </div>
-      )}
     </Container>
   );
 }
