@@ -18,8 +18,11 @@ export default function Description({
   function renderTrunc() {
     if (trunc) {
       const divStyle = {height: truncHeight};
+      const seeMoreStyle = {};
       if (overlay) {
         divStyle.background = `linear-gradient(to bottom, ${overlayColor}00 0%, ${overlayColor}ff 87%)`;
+      } else {
+        seeMoreStyle['background-color'] = overlayColor;
       }
       return (
         <div
@@ -36,7 +39,8 @@ export default function Description({
             <div dangerouslySetInnerHTML={{ __html: children }} />
           </Text>
 
-          <div className={style.moreButton} onClick={() => setTrunc(false)}>
+          <div className={style.moreButton} style={seeMoreStyle}
+               onClick={() => setTrunc(false)}>
             <Text type="bold">{translation.seeMore}</Text>
           </div>
         </div>
