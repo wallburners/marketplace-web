@@ -35,6 +35,14 @@ const app = {
     badEmail: "Votre mail semble incorrect.",
     warn: "m'avertir",
   },
+  menu: [
+    {url: '/about_fr/', label: 'A propos'},
+    {url: '/collections_fr/', label: 'collections'},
+    {url: '/backtothestreet_fr/', label: 'give back to the street'},
+    {url: '/burnparis22_fr/', label: '#burnparis22'},
+    {url: '/team_fr/', label: 'equipe et roadmap'},
+    {url: '/contact_fr/', label: 'contactez-nous'},
+  ],
   message: {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
     formEthInput: "La saisie doit être numérique, séparée par des points",

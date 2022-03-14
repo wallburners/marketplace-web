@@ -38,6 +38,14 @@ const app = {
     badEmail: "Your email does not seem correct.",
     warn: "Alert me",
   },
+  menu: [
+    {url: '/about_en/', label: 'About Wall Burners'},
+    {url: '/collections_en/', label: 'collections'},
+    {url: '/backtothestreet_en/', label: 'give back to the street'},
+    {url: '/burnparis22_en/', label: '#burnparis22'},
+    {url: '/team_en/', label: 'team and roadmap'},
+    {url: '/contact_en/', label: 'contact'},
+  ],
   message: {
     noMetaMask: "You must install Metamask to use Wall Burners",
     formEthInput: "Digits only, decimal separator is dot",
