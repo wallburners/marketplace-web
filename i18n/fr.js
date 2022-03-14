@@ -36,11 +36,11 @@ const app = {
     warn: "m'avertir",
   },
   menu: [
-    {url: '/about_fr/', label: 'A propos'},
     {url: '/collections_fr/', label: 'collections'},
     {url: '/backtothestreet_fr/', label: 'give back to the street'},
     {url: '/burnparis22_fr/', label: '#burnparis22'},
     {url: '/team_fr/', label: 'equipe et roadmap'},
+    {url: '/about_fr/', label: 'A propos'},
     {url: '/contact_fr/', label: 'contactez-nous'},
   ],
   message: {
