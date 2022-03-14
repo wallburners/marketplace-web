@@ -130,11 +130,9 @@ export default function Menu({ onClose }) {
           <div className={style.midContainer}>
             {translation.menu.map((menuItem) => 
               <div>
-                <Link href={menuItem.url}>
-                  <a>
-                    <Text type="h4">{menuItem.label}</Text>
-                  </a>
-                </Link>
+                <a href={menuItem.url}>
+                  <Text type="h4">{menuItem.label}</Text>
+                </a>
               </div>
             )}
           </div>
