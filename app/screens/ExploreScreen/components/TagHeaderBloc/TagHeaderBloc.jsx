@@ -6,7 +6,7 @@ export default function TagHeaderBloc({ tag }) {
     <Container className={style.container}>
       <div className={style.informationsContainer}>
         <Text type="h1">{tag.name}</Text>
-        <Description truncHeight={150}>{tag.description}</Description>
+        <Description truncHeight={150} overlay={false}>{tag.description}</Description>
       </div>
     </Container>
   );
