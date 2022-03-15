@@ -35,16 +35,14 @@ export default function Header({ fade = false }) {
       {showMenu && <Menu onClose={() => setShowMenu(false)} />}
       <header className={`${style.container} ${fade && style.noFade}`} style={{ backgroundColor }}>
         <div className={style.inner}>
-          <Link href="/">
-            <a className={style.containerLogo}>
-              <div className={style.logoDesktop}>
-                <Image src={Logo} layout="fill" objectFit="contain" objectPosition="bottom" />
-              </div>
-              <div className={style.logoMobile}>
-                <Image src={LogoMobile} layout="fill" objectFit="contain" objectPosition="bottom" />
-              </div>
-            </a>
-          </Link>
+          <a className={style.containerLogo} href="/">
+            <div className={style.logoDesktop}>
+              <Image src={Logo} layout="fill" objectFit="contain" objectPosition="bottom" />
+            </div>
+            <div className={style.logoMobile}>
+              <Image src={LogoMobile} layout="fill" objectFit="contain" objectPosition="bottom" />
+            </div>
+          </a>
           <div className={style.containerRight}>
             <div className={style.options}>
               <Text type="bold">{translation.gettingStarted}</Text>
