@@ -18,7 +18,7 @@ const app = {
   mine: "Mine",
   onSale: "FOR SALE",
   rare: "Rare",
-  hyperRare: "Hyper-rare",
+  ultrarare: "Hyper-rare",
   unique: "Unique",
   exclusiveContent: "Exclusive content",
   see: "See",
@@ -39,12 +39,12 @@ const app = {
     warn: "Alert me",
   },
   menu: [
-    {url: '/collections_en/', label: 'collections'},
-    {url: '/backtothestreet_en/', label: 'give back to the street'},
-    {url: '/burnparis22_en/', label: '#burnparis22'},
-    {url: '/team_en/', label: 'team and roadmap'},
-    {url: '/about_en/', label: 'About Wall Burners'},
-    {url: '/contact_en/', label: 'contact'},
+    { url: "/collections_en/", label: "collections" },
+    { url: "/backtothestreet_en/", label: "give back to the street" },
+    { url: "/burnparis22_en/", label: "#burnparis22" },
+    { url: "/team_en/", label: "team and roadmap" },
+    { url: "/about_en/", label: "About Wall Burners" },
+    { url: "/contact_en/", label: "contact" },
   ],
   message: {
     noMetaMask: "You must install Metamask to use Wall Burners",
@@ -149,6 +149,39 @@ Cheers,`,
   notForSale: "Locked",
   seeMore: "See more ▼",
   seeLess: "See less ▲",
+  seo: {
+    artwork: {
+      title: (artwork, artist) => `Wall Burners - street-art NFTs - burn ${artwork} by ${artist}`,
+      description: (artwork, artist, creationDate, gpsCoordinates) =>
+        `This burn (official street-art NFT) of ${artwork} by ${artist} (location: ${gpsCoordinates}) was created on ${creationDate} and is available for sale on Wall Burners only. Buy it now !`,
+    },
+    artist: {
+      title: artist => `Wall Burners - street-art NFTs - ${artist}'s artworks`,
+      description: artist =>
+        `Discover all burns (official street-art NFTs) by ${artist} available for sale only at Wall Burners. Buy one now !`,
+    },
+    collector: {
+      title: collector => `Wall Burners - street-art NFTs - ${collector}'s burns`,
+      description: collector =>
+        `Discover all the burns (official street-art NFTs) bought by ${collector} on Wall Burners. Buy one now !`,
+    },
+    curator: {
+      title: curator => `Wall Burners - street-art NFTs - burns presented by ${curator}`,
+      description: curator =>
+        `Discover all the burns (official street-art NFTs) presented by ${curator} and available only at Wall Burners. Buy one now !`,
+    },
+    edition: {
+      title: (artwork, rarenessCommaSeparated) =>
+        `Wall Burners - street-art NFTs - burns ${artwork} - ${rarenessCommaSeparated}`,
+      description: (artwork, rarenessCommaSeparated, artist) =>
+        `The ${rarenessCommaSeparated} burns of ${artwork} by ${artist} are for sale exclusively at Wall Burners. Buy one now !`,
+    },
+    tag: {
+      title: tagname => `Wall Burners - street-art NFTs - burns ${tagname}`,
+      description: tagname =>
+        `${tagname} - burns (official street-art NFTs) for sale exclusively at Wall Burners. Buy one now !`,
+    },
+  },
 };
 
 export default app;

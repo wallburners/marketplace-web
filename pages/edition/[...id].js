@@ -1,6 +1,7 @@
 import { Header } from "pagesComponents";
 import { EditionScreen } from "app/screens";
 import { editionService } from "../../app/services";
+import useTranslation from "../../i18n";
 
 export async function getServerSideProps(context) {
   let work = {};
@@ -21,11 +22,28 @@ export async function getServerSideProps(context) {
 }
 
 export default function Edition({ work, edition }) {
+  const translation = useTranslation();
+
+  // TODO fetch edition's work to get multiple rareness codes.
+  let rarenessCommaSeparated = work.editions.map(edition => {
+    if (edition.rarenesscode === "rare") {
+      return translation.rare;
+    } else if (edition.rarenesscode === "ultrarare") {
+      return translation.ultrarare;
+    } else if (edition.rarenesscode === "unique") {
+      return translation.unique;
+    }
+  });
+
+  rarenessCommaSeparated = rarenessCommaSeparated.join(",");
+
   return (
     <>
-      <Header>
-        <title>Edition page </title>
-      </Header>
+      <Header
+        title={translation.seo.edition.title(work.name, rarenessCommaSeparated)}
+        description={translation.seo.edition.description(work.name, rarenessCommaSeparated, work.artists[0].name)}
+        imageUrl={work.img}
+      />
       <EditionScreen edition={edition} work={work} />
     </>
   );

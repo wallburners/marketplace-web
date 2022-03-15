@@ -1,6 +1,7 @@
 import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { curatorService } from "app/services";
+import useTranslation from "../../i18n";
 
 export async function getServerSideProps(context) {
   let curator = {};
@@ -21,7 +22,7 @@ export async function getServerSideProps(context) {
     if (slug.length === 1 || curatorCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
-          destination: `/curator/${curatorId}/${curatorCuratedName}`,
+          destination: `/${language}/curator/${curatorId}/${curatorCuratedName}`,
           permanent: false,
         },
       };
@@ -39,11 +40,14 @@ export async function getServerSideProps(context) {
 }
 
 export default function Curator({ curator, works }) {
+  const translation = useTranslation();
   return (
     <>
-      <Header>
-        <title>Curator page </title>
-      </Header>
+      <Header
+        title={translation.seo.curator.title(curator.name)}
+        description={translation.seo.curator.description(curator.name)}
+        imageUrl={curator.img}
+      />
       <ExploreScreen curator={curator} _works={works} />
     </>
   );

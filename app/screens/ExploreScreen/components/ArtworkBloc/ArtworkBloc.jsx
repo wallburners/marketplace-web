@@ -44,7 +44,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
         <div className={style.descriptionContainer}>
           <div onClick={e => e.stopPropagation()} className={style.linkAndLocateContainer}>
             <Text linkTo={`/work/${work.id}`} type="h4">
-              {work.name}
+              <h3>{work.name}</h3>
             </Text>
             <div className={style.locateContainer}>
               {!hideLocate && (

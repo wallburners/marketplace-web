@@ -3,8 +3,16 @@ import Image from "next/image";
 import style from "./WorkScreen.module.scss";
 import Link from "next/link";
 import Avatar from "app/assets/img/avatar.png";
-import { BackgroundWithOverlay, ButtonWithIcon, Container,
-         BurningIn, Description, Header, Tag, Text } from "app/components";
+import {
+  BackgroundWithOverlay,
+  ButtonWithIcon,
+  Container,
+  BurningIn,
+  Description,
+  Header,
+  Tag,
+  Text,
+} from "app/components";
 import { ButtonLike, EditionBloc, ModalShare } from "./components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
@@ -48,17 +56,19 @@ export default function WorkScreen({ work = {} }) {
 
   function renderFirstEdition() {
     if (work.droptimestamp) {
-      return <BurningIn type="work" id={work.id}
-                        timestamp={work.droptimestamp} />;
+      return <BurningIn type="work" id={work.id} timestamp={work.droptimestamp} />;
     }
     return <EditionBloc work={work} edition={work.editions[0]} />;
   }
+
   function renderCoordinates() {
-    const lat = Math.abs(work.lat).toFixed(4) + '° ' +
-      (work.lat > 0 ? 'N' : 'S');
-    const lg = Math.abs(work.long).toFixed(4) + '° ' +
-      (work.long > 0 ? 'E' : 'W');
-    return <Text>{lat + ", " + lg}</Text>
+    const lat = Math.abs(work.lat).toFixed(4) + "° " + (work.lat > 0 ? "N" : "S");
+    const lg = Math.abs(work.long).toFixed(4) + "° " + (work.long > 0 ? "E" : "W");
+    return (
+      <Text>
+        <h2>{lat + ", " + lg}</h2>
+      </Text>
+    );
   }
 
   return (
@@ -68,7 +78,9 @@ export default function WorkScreen({ work = {} }) {
         <Header fade />
         <Container>
           <div className={style.titleContainer}>
-            <Text type="h1">{work.name}</Text>
+            <Text type="h1">
+              <h1>{work.name}</h1>
+            </Text>
           </div>
 
           <div className={style.artistAndOptionsContainer}>
@@ -79,7 +91,9 @@ export default function WorkScreen({ work = {} }) {
                     <Image src={Avatar} objectFit="contain" />
                     <div className={style.info}>
                       <div>
-                        <Text type="bold">{work.artists[0].name}</Text>
+                        <Text type="bold">
+                          <h2>{work.artists[0].name}</h2>
+                        </Text>
                       </div>
                       <div>
                         <Text type="small">
@@ -104,11 +118,11 @@ export default function WorkScreen({ work = {} }) {
           <hr />
           <div className={style.informationsContainer}>
             <div>
-              <Text>{Utils.toFancyDate(work.timestamp)}</Text>
+              <Text>
+                <h2>{Utils.toFancyDate(work.timestamp)}</h2>
+              </Text>
             </div>
-            <div>
-              {renderCoordinates()}
-            </div>
+            <div>{renderCoordinates()}</div>
             <div className={style.tagsContainer}>
               {work.tags?.map((tag, index) => (
                 <Tag key={"tag-work-" + tag + "-" + index} name={tag} />

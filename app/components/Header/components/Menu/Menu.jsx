@@ -115,7 +115,6 @@ export default function Menu({ onClose }) {
     );
   }
 
-  console.log(translation.menu);
   return (
     <>
       {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
@@ -128,13 +127,13 @@ export default function Menu({ onClose }) {
             <div className={style.userContainer}>{renderUserOrConnexion()}</div>
           </div>
           <div className={style.midContainer}>
-            {translation.menu.map((menuItem) => 
+            {translation.menu.map(menuItem => (
               <div>
                 <a href={menuItem.url}>
                   <Text type="h4">{menuItem.label}</Text>
                 </a>
               </div>
-            )}
+            ))}
           </div>
           <div className={style.bottomContainer}>
             <LanguageSwitch />

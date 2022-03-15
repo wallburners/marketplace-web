@@ -1,6 +1,7 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
+
 .link {
   &:hover span {
     text-decoration: underline;
@@ -11,7 +12,7 @@
   }
 }
 
-.h1 {
+.h1, .h1 * {
   font-family: 'Bebas Neue', cursive;
   font-size: 58px;
   line-height: 58px;
@@ -22,7 +23,7 @@
   color : $white;
 }
 
-.h2 {
+.h2, .h2 * {
   font-family: 'Bebas Neue', cursive;
   font-size: 42px;
   line-height: 42px;
@@ -35,13 +36,13 @@
 
 }
 
-.h3 {
+.h3, .h3 * {
   font-family: 'Bebas Neue', cursive;
   color : $white;
   font-size: 36px;
 }
 
-.h4 {
+.h4, .h4 * {
   font-family: 'Bebas Neue', cursive;
   color : $white;
   font-size: 22px;
@@ -49,32 +50,32 @@
     font-size: 24px;
   }
 }
-.h5 {
+.h5, .h5 * {
   font-family: 'Bebas Neue', cursive;
   color : $white;
   font-size: 18px;
 }
 
-.small {
+.small, .small * {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
   color : $white;
 }
 
-.normal {
+.normal, .normal * {
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
   color : $white;
 }
 
-.bold {
+.bold, .bold * {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 16px;
   color : $white;
 }
 
-.mute {
+.mute, .mute * {
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
   color : $carbon-60;

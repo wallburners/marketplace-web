@@ -44,7 +44,7 @@ function MarkerWithInfo({ work, visibleId, setVisibleId, activeWork }) {
       />
       {visibleId === work.id && (
         <InfoWindow position={{ lat: work.lat, lng: work.long }}>
-          <ArtworkBloc work={work} imageSize={135} />
+          <ArtworkBloc work={work} imageSize={135} hideLocate />
         </InfoWindow>
       )}
     </>

@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { Api, Routes, Web3 } from "../../app/utils";
 import { useAuth } from "app/context";
 

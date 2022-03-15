@@ -1,6 +1,8 @@
 import { workService } from "app/services";
 import { WorkScreen } from "app/screens";
 import { Header } from "pagesComponents";
+import useTranslation from "../../i18n";
+import { Utils } from "../../app/utils";
 
 export async function getServerSideProps(context) {
   let work = {};
@@ -18,12 +20,21 @@ export async function getServerSideProps(context) {
   };
 }
 
-export default function Work({ work, edition }) {
+export default function Work({ work }) {
+  const translation = useTranslation();
+
   return (
     <>
-      <Header>
-        <title>Work page</title>
-      </Header>
+      <Header
+        title={translation.seo.artwork.title(work.name, work.artists[0].name)}
+        description={translation.seo.artwork.description(
+          work.name,
+          work.artists[0].name,
+          Utils.toFancyDate(work.timestamp),
+          work.lat + ", " + work.long
+        )}
+        imageUrl={work.img}
+      />
       <WorkScreen work={work} />
     </>
   );

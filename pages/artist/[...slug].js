@@ -1,8 +1,7 @@
 import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
-import { Utils } from "../../app/utils";
-import web3 from "../../app/utils/Web3";
+import useTranslation from "../../i18n";
 
 export async function getServerSideProps(context) {
   let artist = {};
@@ -22,7 +21,7 @@ export async function getServerSideProps(context) {
     if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
-          destination: `/artist/${artistId}/${artistCuratedName}`,
+          destination: `/${language}/artist/${artistId}/${artistCuratedName}`,
           permanent: false,
         },
       };
@@ -39,11 +38,15 @@ export async function getServerSideProps(context) {
 }
 
 export default function Artist({ artist, works }) {
+  const translation = useTranslation();
+
   return (
     <>
-      <Header>
-        <title>Artist page </title>
-      </Header>
+      <Header
+        title={translation.seo.artist.title(artist.name)}
+        description={translation.seo.artist.description(artist.name)}
+        imageUrl={artist.img}
+      />
       <ExploreScreen artist={artist} _works={works} />
     </>
   );

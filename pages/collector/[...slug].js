@@ -1,6 +1,7 @@
 import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { userService } from "app/services";
+import useTranslation from "../../i18n";
 
 export async function getServerSideProps(context) {
   let collector = {};
@@ -22,7 +23,7 @@ export async function getServerSideProps(context) {
     if (slug.length === 1 || collectorCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
-          destination: `/collector/${collectorId}/${collectorCuratedName}`,
+          destination: `/${language}/collector/${collectorId}/${collectorCuratedName}`,
           permanent: false,
         },
       };
@@ -40,11 +41,14 @@ export async function getServerSideProps(context) {
 }
 
 export default function Collector({ collector, works }) {
+  const translation = useTranslation();
   return (
     <>
-      <Header>
-        <title>Collector page </title>
-      </Header>
+      <Header
+        title={translation.seo.collector.title(collector.name)}
+        description={translation.seo.collector.description(collector.name)}
+        imageUrl={collector.img}
+      />
       <ExploreScreen collector={collector} _works={works} />
     </>
   );

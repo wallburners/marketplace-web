@@ -44,7 +44,9 @@ export default function HeaderBloc({ artist, collector, curator }) {
           <div className={style.typeTag}>
             <Text type="h5">{computeType()}</Text>
           </div>
-          <Text type="h3">{Utils.truncate(data?.name, 30)}</Text>
+          <Text type="h3">
+            <h1>{Utils.truncate(data?.name, 30)}</h1>
+          </Text>
           <Text type="mute">{renderNbOfWorks()}</Text>
         </div>
       </div>

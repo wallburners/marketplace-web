@@ -14,7 +14,9 @@ export default function EditionFlag({ type }) {
           <div className={style.containerImage}>
             <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
-          <span>{translation.rare}</span>
+          <span>
+            <h3>{translation.rare}</h3>
+          </span>
         </>
       );
     }
@@ -30,7 +32,9 @@ export default function EditionFlag({ type }) {
           <div className={style.containerImage}>
             <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
-          <span>{translation.hyperRare}</span>
+          <span>
+            <h3>{translation.ultrarare}</h3>
+          </span>
         </>
       );
     }
@@ -48,7 +52,9 @@ export default function EditionFlag({ type }) {
           <div className={style.containerImage}>
             <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
-          <span>{translation.unique}</span>
+          <span>
+            <h3>{translation.unique}</h3>
+          </span>
         </>
       );
     }
