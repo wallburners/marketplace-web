@@ -28,7 +28,7 @@ export default function EditionBloc({ right = false, work, edition }) {
   }
 
   function renderCTA() {
-    if (!edition.left) {
+    if (work.droptimestamp || edition.left === 0) {
       return (
         <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
           {translation.seeBurnsList}

@@ -13,7 +13,7 @@ const app = {
   burnAvailable: "disponibles",
   burnNotAvailable: "Indisponible",
   burnsList: "Burn(s)",
-  seeBurnsList: "Voir les burns",
+  seeBurnsList: "Voir le contenu du burn",
   mine: "Mine",
   onSale: "EN VENTE",
   rare: "Rare",
