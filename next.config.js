@@ -4,8 +4,8 @@ module.exports = {
   },
   publicRuntimeConfig: {
     APP_ENV: process.env.APP_ENV,
-    WB_address: process.env.WB_ADDRESS ?? '0x104aEB2137c49ABD70fBed82F614DCF5AeFD6480',
-    apiURL: process.env.API_URL ?? 'https://int.wallburners.art/api/v2',
+    WB_address: process.env.WB_ADDRESS ?? "0x104aEB2137c49ABD70fBed82F614DCF5AeFD6480",
+    apiURL: process.env.API_URL ?? "https://int.wallburners.art/api/v2",
   },
   i18n: {
     locales: ["en", "fr"],

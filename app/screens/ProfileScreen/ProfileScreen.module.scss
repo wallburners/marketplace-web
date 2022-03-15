@@ -23,13 +23,12 @@
     align-items: center;
     .avatarContainer {
       position: relative;
-      width: 50px;
-      @include breakpoint(lg) {
-        width: 80px;
-      }
       img {
-        width: 100px;
-        height : 100px;
+        width: 50px;
+        @include breakpoint(lg) {
+          width: 80px;
+        }
+        height : 100%;
         object-fit: contain;
         border-radius: 50%;
       }

@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { userService } from "app/services";
 import { ButtonWithIcon, Container, Description, Header, SocialButtons, Text } from "app/components";
 import style from "./ProfileScreen.module.scss";
 import { Utils } from "app/utils";
-import Avatar from "app/assets/img/avatar_big.png";
 import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
 import { useRouter } from "next/router";

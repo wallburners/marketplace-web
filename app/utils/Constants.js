@@ -1,7 +1,6 @@
 import getConfig from "next/config";
 
 const { publicRuntimeConfig } = getConfig();
-
 const WB_address = publicRuntimeConfig.WB_address;
 
 export default {
