@@ -1,4 +1,4 @@
-import { Button, Container, Header, Text } from "app/components";
+import { BackgroundWithOverlay, Button, Container, Header, Text } from "app/components";
 import style from "./ExploreScreen.module.scss";
 import { ArtworkBloc, Filter, HeaderBloc, Map, TagHeaderBloc } from "./components";
 import useTranslation from "i18n";
@@ -69,8 +69,12 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
   return (
     <div
       className={`${style.container} ${display.type === DISPLAY.LIST && style.responsiveList} ${tag && style.tag}`}
-      style={tag && { backgroundImage: `url(${tag.img})` }}
     >
+      {tag?.img && (
+        <div>
+          <BackgroundWithOverlay image={tag.img} />
+        </div>
+      )}
       {!headless && <Header fade={!!tag} />}
 
       <div className={`${style.headerContainer} ${headless && style.headless} ${tag && style.tag}`}>

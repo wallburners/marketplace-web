@@ -26,6 +26,7 @@
 .headerContainer {
   background-color: $carbon-90;
   border-top: solid 1px $carbon-70;
+  z-index: 1;
   &:not(.headless) {
     padding : 50px 0;
   }
