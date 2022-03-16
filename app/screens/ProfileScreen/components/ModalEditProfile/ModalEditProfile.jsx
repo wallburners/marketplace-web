@@ -1,4 +1,4 @@
-import { Button, Error, Modal } from "app/components";
+import { Button, Error, InputImage, Modal, Text } from "app/components";
 import { EditProfileForm } from "app/forms";
 import { useState } from "react";
 import useTranslation from "i18n";
@@ -7,8 +7,8 @@ import style from "./ModalEditProfile.module.scss";
 
 export default function ModalEditProfile({ user, onSuccess, onClose }) {
   const [data, setData] = useState();
+  const [avatar, setAvatar] = useState();
   const [formIsOnError, setFormIsOnError] = useState(false);
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
 
@@ -18,6 +18,9 @@ export default function ModalEditProfile({ user, onSuccess, onClose }) {
     e.preventDefault();
     setLoading(true);
     try {
+      if (avatar) {
+        await userService.updateCollectorProfilePicture(user.id, avatar);
+      }
       await userService.updateCollector(user.id, data);
       await updateSocialMedia();
       // Toast.success(translation.modalEditProfile.informationSaved)
@@ -43,7 +46,9 @@ export default function ModalEditProfile({ user, onSuccess, onClose }) {
 
   return (
     <Modal onClose={onClose} title={translation.modalEditProfile.title}>
-      <form onSubmit={handleOnEditProfile}>
+      <form className={style.formContainer} onSubmit={handleOnEditProfile}>
+        <Text type="h4">{translation.userInformations}</Text>
+        <InputImage label={translation.profilePicture} initialImage={user.img} onLoad={setAvatar} />
         <EditProfileForm initialState={user} onChange={data => setData(data)} onError={setFormIsOnError} />
         <div className={style.buttonContainer}>
           {error && <Error>{error}</Error>}

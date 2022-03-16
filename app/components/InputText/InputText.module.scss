@@ -2,6 +2,7 @@
 
 .container {
   margin : 8px;
+
   .inputContainer {
     position: relative;
   }
@@ -25,7 +26,6 @@
       content : " *";
       color : red;
     }
-
   }
   input, textarea {
     width: 100%;

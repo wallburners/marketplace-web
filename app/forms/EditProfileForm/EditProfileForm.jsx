@@ -1,4 +1,4 @@
-import { InputText, Text } from "app/components";
+import { InputFile, InputText, Text } from "app/components";
 import style from "./EditProfileForm.module.scss";
 import { useEffect } from "react";
 import useTranslation from "i18n";
@@ -16,7 +16,6 @@ export default function EditProfileForm({ initialState, onChange, onError }) {
   return (
     <div>
       <div className={style.container}>
-        <Text type="h4">{translation.userInformations}</Text>
         <div className={style.rowContainer}>
           <InputText label={translation.lastname} {...getInputProps("name")} />
         </div>
@@ -33,11 +32,9 @@ export default function EditProfileForm({ initialState, onChange, onError }) {
         <div className={style.rowContainer}>
           <InputText type="textarea" label={translation.description} {...getInputProps("rawdescription")} />
         </div>
-
         <div className={style.socialLabel}>
           <Text>{translation.socials}</Text>
         </div>
-
         <div className={style.colContainer}>
           <InputText icon="instagram" {...getInputProps("social.instagram")} />
           <InputText icon="twitter" {...getInputProps("social.twitter")} />

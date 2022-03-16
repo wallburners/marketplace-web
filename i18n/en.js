@@ -135,6 +135,7 @@ Cheers,`,
     curator: "Gallery",
   },
   userInformations: "Your information",
+  profilePicture: "Profile picture",
   firstname: "Firstname",
   lastname: "Name",
   email: "Email",
@@ -182,6 +183,7 @@ Cheers,`,
         `${tagname} - burns (official street-art NFTs) for sale exclusively at Wall Burners. Buy one now !`,
     },
   },
+  fileIsNotAnImage: "The selected file is not an image",
 };
 
 export default app;

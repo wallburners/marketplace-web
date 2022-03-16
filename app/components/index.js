@@ -13,6 +13,7 @@ export { default as Icon } from "./Icon/Icon";
 export { default as MineLabel } from "./MineLabel/MineLabel";
 export { default as InputWithCta } from "./InputWithCta/InputWithCta";
 export { default as InputText } from "./InputText/InputText";
+export { default as InputImage } from "./InputImage/InputImage";
 export { default as ImageWithVisualizer } from "./ImageWithVisualizer/ImageWithVisualizer";
 export { default as Tag } from "./Tag/Tag";
 export { default as EditionFlag } from "./EditionFlag/EditionFlag";

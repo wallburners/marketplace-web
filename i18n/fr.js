@@ -132,6 +132,7 @@ A bientôt,`,
     curator: "Gallerie",
   },
   userInformations: "Vos coordonnées",
+  profilePicture: "Photo de profil",
   firstname: "Prénom",
   lastname: "Nom",
   email: "Email",
@@ -179,6 +180,7 @@ A bientôt,`,
         `${tagname} - des burns (NFT street-art officiels) à la vente exclusivement sur Wall Burners. Achetez-en un maintenant !`,
     },
   },
+  fileIsNotAnImage: "Le fichier choisi n'est pas une image",
 };
 
 export default app;

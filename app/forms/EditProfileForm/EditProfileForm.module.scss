@@ -3,11 +3,11 @@
 
 
 .container {
-  margin-top: 40px;
 
-.socialLabel {
-  margin-left : 8px;
-}
+
+  .socialLabel {
+    margin-left : 8px;
+  }
   .colContainer {
     @include breakpoint(lg) {
       display: flex;
