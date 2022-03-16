@@ -19,6 +19,7 @@ $paddingHorizontal : 50px;
   }
 }
 
+
 .emptyContainer {
   display: flex;
   flex-direction: column;
@@ -132,3 +133,11 @@ $paddingHorizontal : 50px;
 .visibilityContainer {
   text-align: center;
 }
+.associatedDeviceContainer {
+  display: flex;
+  align-items: center;
+  > *:not(:first-child) {
+    margin-left: 5px;
+  }
+}
+

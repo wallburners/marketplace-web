@@ -1,4 +1,4 @@
-import { Button, ButtonWithDropdown, Container, Loader, Text } from "app/components";
+import { Button, ButtonWithDropdown, Container, Icon, Loader, Text } from "app/components";
 import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
@@ -59,6 +59,15 @@ export default function BurnsTable() {
     await load();
   }
 
+  async function handleOnRemoveAssociatedDevice(burn) {
+    try {
+      await burnService.removeAssociatedDevice(burn.id);
+      await load();
+    } catch (error) {
+      console.error("Can't remove associated device", error);
+    }
+  }
+
   function renderLoading() {
     if (loading) {
       return (
@@ -113,6 +122,18 @@ export default function BurnsTable() {
     }
   }
 
+  function renderAssociatedDevice(burn) {
+    if (!burn.devicename) {
+      return <Text> - </Text>;
+    }
+    return (
+      <div className={style.associatedDeviceContainer}>
+        <Text>{burn.devicename}</Text>
+        <Icon pointer name="redclose" onClick={() => handleOnRemoveAssociatedDevice(burn)} />
+      </div>
+    );
+  }
+
   function renderFirstTdDescription({ work, burn }) {
     if (mode === MODE.ALL) {
       return (
@@ -133,7 +154,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.device}
             </Text>
-            <Text>{burn.devicename || "-"}</Text>
+            {renderAssociatedDevice(burn)}
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -273,9 +294,7 @@ export default function BurnsTable() {
                   return (
                     <tr key={`w-${work.id}-e-${edition.id}-b-${burn.rank}`}>
                       {renderCommonColumns({ work, edition, burn })}
-                      <td className={style.td}>
-                        <Text>{burn.devicename || "-"}</Text>
-                      </td>
+                      <td className={style.td}>{renderAssociatedDevice(burn)}</td>
                       <td className={style.td}>
                         <div className={style.center}>
                           <BurnShowowner burn={burn} />

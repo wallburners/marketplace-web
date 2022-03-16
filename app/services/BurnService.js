@@ -55,6 +55,11 @@ class BurnService {
     return response.data.hostnonce + "-" + signed + "-" + burnId;
   }
 
+  async removeAssociatedDevice(burnId) {
+    let response = await Api().delete(Routes.URL_TRANSFER_BURN(burnId));
+    return response?.data;
+  }
+
   async toggleShowOwner(burnId, visibility) {
     let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), { showowner: visibility });
     return response?.data;
