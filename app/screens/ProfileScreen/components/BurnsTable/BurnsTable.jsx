@@ -1,10 +1,10 @@
-import { Button, ButtonWithDropdown, Container, Icon, Loader, Text } from "app/components";
+import { Button, ButtonWithDropdown, Container, Icon, Loader, Text, ModalTransferBurn } from "app/components";
 import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
 import { Utils, Web3 } from "app/utils";
-import { BurnShowowner, ModalSellBurn, ModalStopSellBurn, ModalTransferBurn } from "./components";
+import { BurnShowowner, ModalSellBurn, ModalStopSellBurn } from "./components";
 import useTranslation from "i18n";
 
 const MODE = {

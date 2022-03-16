@@ -1,42 +1,42 @@
-import { Loader, Modal, Text } from "app/components";
+import { Loader, Modal, Text } from "app/components/index";
 import style from "./ModalTransferBurn.module.scss";
 import { useEffect, useState } from "react";
 import { burnService } from "app/services";
 import useTranslation from "i18n";
 
-/*const APP_ID = 1606913976;*/
-
-export default function ModalTransferBurn({ burn, onClose }) {
-  const [qrCodeData, setQrCodeData] = useState();
+export default function ModalTransferBurn({ burn, transferPage = false, payload, onClose }) {
+  const [qrCodeData, setQrCodeData] = useState(payload);
   const [error, setError] = useState();
   const translation = useTranslation();
 
   useEffect(() => {
-    (async function () {
-      try {
-        let qrCode = await burnService.transfer(burn.id);
-        console.debug(qrCode);
-        setQrCodeData(qrCode);
-        /*removeMeta();
-        let meta = document.createElement("meta");
-        meta.id = "smartBanner";
-        meta.name = "apple-itunes-app";
-        meta.content = `app-id=${APP_ID}, app-argument=${encodeURIComponent(qrCode)}`;
-        document.getElementsByTagName("head")[0].appendChild(meta);*/
-      } catch (error) {
-        console.error("Can't transfer burn", error);
-        setError(translation.modalTransferBurn.error);
-      }
-    })();
-    /*return () => removeMeta();*/
+    if (!qrCodeData) {
+      (async function () {
+        try {
+          let qrCode = await burnService.transfer(burn.id);
+          console.debug(qrCode);
+          let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+          if (isIOS) {
+            return (window.location = "/transfer/" + qrCode);
+          }
+          return setQrCodeData(qrCode);
+        } catch (error) {
+          console.error("Can't transfer burn", error);
+          setError(translation.modalTransferBurn.error);
+        }
+      })();
+    }
   }, []);
 
-  /*function removeMeta() {
-    (document.querySelector("[name='apple-itunes-app']") || { remove: () => 0 }).remove();
+  function handleOnClose() {
+    if (transferPage) {
+      return (window.location = "/me");
+    }
+    return onClose();
   }
-*/
+
   return (
-    <Modal onClose={onClose} title={translation.modalTransferBurn.title}>
+    <Modal onClose={handleOnClose} title={translation.modalTransferBurn.title}>
       <div className={style.container}>
         <div className={style.containerLeft}>
           <div>
