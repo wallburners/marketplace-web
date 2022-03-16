@@ -3,14 +3,13 @@ import style from "./ModalStopSellBurn.module.scss";
 import { burnService } from "app/services";
 import useTranslation from "i18n";
 
-export default function ModalStopSellBurn({ edition, burn, reload, onClose }) {
+export default function ModalStopSellBurn({ edition, burn, onSuccess, onClose }) {
   const translation = useTranslation();
 
   async function handleOnClickStopSale() {
     try {
       await burnService.stopSale(edition.id, burn.rank);
-      reload();
-      onClose();
+      onSuccess();
     } catch (error) {
       console.error("Can't put burn out of sale", error.response);
     }

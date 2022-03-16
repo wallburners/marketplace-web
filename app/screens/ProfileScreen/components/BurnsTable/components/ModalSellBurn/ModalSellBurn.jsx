@@ -4,9 +4,9 @@ import { useState } from "react";
 import style from "./ModalSellBurn.module.scss";
 import { burnService } from "app/services";
 import useTranslation from "i18n";
-import { Web3 } from "../../../../../../utils";
+import { Web3 } from "app/utils";
 
-export default function ModalSellBurn({ edition, burn, reload, onClose }) {
+export default function ModalSellBurn({ edition, burn, onSuccess, onClose }) {
   const [data, setData] = useState({});
   const [formIsOnError, setFormIsOnError] = useState(false);
   const translation = useTranslation();
@@ -14,9 +14,8 @@ export default function ModalSellBurn({ edition, burn, reload, onClose }) {
   async function handleOnPutOnSale(event) {
     event.preventDefault();
     try {
-      await burnService.putOnSale(edition.id, burn.rank, data.amount);
-      reload();
-      onClose();
+      let burnPrice = await burnService.putOnSale(edition.id, burn.rank, data.amount);
+      onSuccess(burnPrice);
     } catch (error) {
       console.error("Can't put burn on sale", error.response);
     }

@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import style from "./WorkScreen.module.scss";
 import Link from "next/link";
-import Avatar from "app/assets/img/avatar.png";
 import {
   BackgroundWithOverlay,
+  BurningIn,
   ButtonWithIcon,
   Container,
-  BurningIn,
   Description,
   Header,
   Tag,
@@ -88,7 +86,7 @@ export default function WorkScreen({ work = {} }) {
               <Link href={`/artist/${work.artists[0].id}`}>
                 <a className={style.artistLink}>
                   <div className={style.artistContainer}>
-                    <Image src={Avatar} objectFit="contain" />
+                    <img src={work.artists[0].img} alt={work.artists[0].name} />
                     <div className={style.info}>
                       <div>
                         <Text type="bold">

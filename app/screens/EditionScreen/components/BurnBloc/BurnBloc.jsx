@@ -33,7 +33,8 @@ export default function BurnBloc({ burn, onClickBuy }) {
         </Button>
       );
     }
-    return <UserWithIcon name={burn.collector?.name} />;
+
+    return <UserWithIcon name={burn.collector?.name} image={burn.collector?.img} />;
   }
 
   function renderBurnPrice() {

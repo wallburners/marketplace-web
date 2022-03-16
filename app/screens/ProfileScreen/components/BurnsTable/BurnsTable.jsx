@@ -1,4 +1,4 @@
-import { Button, ButtonWithDropdown, Container, Icon, Loader, Text } from "app/components";
+import { Button, ButtonWithDropdown, Container, Loader, Text } from "app/components";
 import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
@@ -45,6 +45,18 @@ export default function BurnsTable() {
       console.error("Can't fetch current collector burn list", error);
     }
     setLoading(false);
+  }
+
+  async function handleOnBurnPutOnSale() {
+    setModalSellBurnData();
+    setMode(MODE.ON_SALE);
+    await load();
+  }
+
+  async function handleOnBurnStopSell() {
+    setModalStopSellBurnData();
+    setMode(MODE.ALL);
+    await load();
   }
 
   function renderLoading() {
@@ -202,7 +214,7 @@ export default function BurnsTable() {
           <Image layout="fill" objectFit="cover" src={edition.img} />
         </div>
         <div className={style.infoContainer}>
-          <Text linkTo={`/work/${work.id}`}>{work.name}</Text>
+          <Text linkTo={`/edition/${edition.id}`}>{work.name}</Text>
           <Text type="mute">N° {burn.rank}</Text>
         </div>
       </div>
@@ -330,16 +342,23 @@ export default function BurnsTable() {
         <ModalTransferBurn burn={modalTransferBurnData} onClose={() => setModalTransferBurnData()} />
       )}
       {modalSellBurnData && (
-        <ModalSellBurn {...modalSellBurnData} onClose={() => setModalSellBurnData()} reload={load} />
+        <ModalSellBurn
+          {...modalSellBurnData}
+          onClose={() => setModalSellBurnData()}
+          onSuccess={handleOnBurnPutOnSale}
+        />
       )}
       {modalStopSellBurnData && (
-        <ModalStopSellBurn {...modalStopSellBurnData} onClose={() => setModalStopSellBurnData()} reload={load} />
+        <ModalStopSellBurn
+          {...modalStopSellBurnData}
+          onClose={() => setModalStopSellBurnData()}
+          onSuccess={handleOnBurnStopSell}
+        />
       )}
       {renderLoading()}
       {renderEmpty()}
       <Container>
         {renderHeader()}
-
         {renderAllTable()}
         {renderOnSaleTable()}
       </Container>

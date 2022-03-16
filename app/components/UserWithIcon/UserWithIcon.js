@@ -6,9 +6,7 @@ import Avatar from "app/assets/img/avatar.png";
 export default function UserWithIcon({ image, name }) {
   return (
     <div className={style.container}>
-      <div className={style.containerImage}>
-        <Image layout="fixed" src={image || Avatar} width={24} height={24} />
-      </div>
+      {image && <img src={image} alt={name} />}
       <Text type="small">{name}</Text>
     </div>
   );

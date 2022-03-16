@@ -3,7 +3,12 @@
 .container {
   display: flex;
   align-items: center;
-  gap: 10px;
+ img {
+   width: 24px;
+   height: 24px;
+   border-radius: 50%;
+   margin-right: 10px;
+ }
   span {
     text-overflow: ellipsis;
     overflow: hidden;

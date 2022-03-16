@@ -11,6 +11,7 @@ export async function getServerSideProps(context) {
     let { id } = context.params;
     let language = context.locale;
     work = await workService.getWork(id, language);
+    console.log(work);
   } catch (error) {
     console.error(error.response);
   }
