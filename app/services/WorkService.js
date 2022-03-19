@@ -1,8 +1,11 @@
 import { Api, Routes } from "app/utils";
 
 class WorkService {
-  async getWork(id, language) {
-    let request = await Api({ language }).get(Routes.URL_GET_WORK(id));
+  async getWork(id, language, authorization) {
+    let request = await Api({
+      language,
+      authorizationToken: authorization,
+    }).get(Routes.URL_GET_WORK(id));
     return request?.data;
   }
   async getLike(workId) {
