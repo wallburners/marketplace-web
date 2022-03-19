@@ -63,7 +63,7 @@ function getCurrentUser(successCb, errorCb) {
   });
 }
 
-function signin(successCb, errorCb) {
+function signin(successCb, errorCb, meURL = '/me') {
   if (!window.ethereum) {
     return throwError(errorCb, "MetaMask is not installed");
   }
@@ -92,6 +92,8 @@ function signin(successCb, errorCb) {
                   let getMeJson = await getMeResponse.json();
                   localStorage.setItem("WB_USER", JSON.stringify(getMeJson));
                   return successCb(getMeJson);
+                } else if (loginResponse2.status === 403) {
+                  window.location.href = meURL;
                 }
               });
             } catch (error) {
