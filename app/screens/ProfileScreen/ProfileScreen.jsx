@@ -5,8 +5,10 @@ import style from "./ProfileScreen.module.scss";
 import { Utils } from "app/utils";
 import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
+import { useMetaMask } from "app/hooks";
 import { useRouter } from "next/router";
 import { useAuth } from "app/context";
+import { ModalCreateCollector } from "app/components/Header/components";
 
 export default function ProfileScreen() {
   const [me, setMe] = useState();
@@ -14,12 +16,22 @@ export default function ProfileScreen() {
   const router = useRouter();
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
+  const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
+  const { isMetaMaskInstalled } = useMetaMask();
 
   async function load() {
     try {
       let me = await userService.getMe();
       if (!me) {
-        await router.push("/");
+        try {
+          await isMetaMaskInstalled();
+          me = await userService.login();
+        } catch (error) {
+          console.error("error");
+          if (error.message === userService.NO_COLLECTOR) {
+            setShowModalCreateCollector(true);
+          }
+        }
       }
       setMe(me);
       setUser(me);
@@ -31,7 +43,7 @@ export default function ProfileScreen() {
   useEffect(() => {
     if (window.ethereum) {
       window.ethereum.on("accountsChanged", function () {
-        router.replace("/");
+        window.location.href = '/';
       });
     }
     load();
@@ -42,9 +54,20 @@ export default function ProfileScreen() {
     await load();
   }
 
+  async function handleCollectorSaved() {
+    setShowModalCreateCollector(false);
+    await load();
+  }
+
   function renderEmpty() {
     if (!me) {
-      return <></>;
+      return (
+        <>
+          {showModalCreateCollector
+            && <ModalCreateCollector
+                 onClose={handleCollectorSaved} />}
+        </>
+      );
     }
   }
 
@@ -110,10 +133,11 @@ export default function ProfileScreen() {
   }
 
   return (
-    <div className={style.container}>
-      <Header />
-      {renderEmpty()}
-      {renderProfile()}
-    </div>
+      <div className={style.container}>
+        <Header />
+        {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
+        {renderEmpty()}
+        {renderProfile()}
+      </div>
   );
 }
