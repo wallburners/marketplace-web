@@ -10,7 +10,7 @@ export async function getServerSideProps(context) {
   try {
     let { id } = context.params;
     let language = context.locale;
-    work = await workService.getWork(id, language, context?.req?.cookies?.Authorization);
+    work = await workService.getWork(id, language, context?.req?.cookies?.Authorization || "no-auth");
   } catch (error) {
     console.error(error.response);
   }

@@ -6,11 +6,11 @@ import useTranslation from "../../i18n";
 export async function getServerSideProps(context) {
   let work = {};
   let edition = {};
-
   try {
     let { id } = context.params;
     let language = context.locale;
-    work = await editionService.getEdition(id, language, context?.req?.cookies?.Authorization);
+
+    work = await editionService.getEdition(id, language, context?.req?.cookies?.Authorization || "no-auth");
     edition = work.editions[0];
   } catch (error) {
     console.error(error.response);
@@ -22,6 +22,7 @@ export async function getServerSideProps(context) {
 }
 
 export default function Edition({ work, edition }) {
+  console.log("ici");
   const translation = useTranslation();
 
   // TODO fetch edition's work to get multiple rareness codes.

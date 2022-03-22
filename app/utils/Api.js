@@ -37,6 +37,9 @@ instance.interceptors.response.use(
 
 export default function getInstance({ authorizationToken, language } = {}) {
   if (authorizationToken) {
+    if (authorizationToken === "no-auth") {
+      delete instance.defaults.headers.common["Authorization"];
+    }
     instance.defaults.headers.common["Authorization"] = authorizationToken;
   }
   if (language) {
