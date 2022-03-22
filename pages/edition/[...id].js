@@ -10,7 +10,7 @@ export async function getServerSideProps(context) {
     let { id } = context.params;
     let language = context.locale;
 
-    work = await editionService.getEdition(id, language, context?.req?.cookies?.Authorization || "no-auth");
+    work = await editionService.getEdition(id, language, context?.req?.cookies?.Authorization);
     edition = work.editions[0];
   } catch (error) {
     console.error(error.response);
