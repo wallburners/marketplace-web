@@ -37,6 +37,7 @@ instance.interceptors.response.use(
 
 export default function getInstance({ authorizationToken, language } = {}) {
   delete instance.defaults.headers.common["Authorization"];
+  delete instance.defaults.headers.common["Accept-Language"];
   if (authorizationToken) {
     instance.defaults.headers.common["Authorization"] = authorizationToken;
   }
@@ -45,7 +46,7 @@ export default function getInstance({ authorizationToken, language } = {}) {
   }
   if (typeof window !== "undefined") {
     instance.defaults.headers.common["Authorization"] = localStorage.getItem(Constants.WB_AUTH_TOKEN);
-    instance.defaults.headers.common["Language"] = localStorage.getItem(Constants.WB_LANGUAGE);
+    instance.defaults.headers.common["Accept-Language"] = localStorage.getItem(Constants.WB_LANGUAGE);
   }
   return instance;
 }
