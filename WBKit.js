@@ -82,6 +82,7 @@ function signin(successCb, errorCb, meURL = '/me') {
               let responseSign = await web3Instance.eth.personal.sign(challenge, accounts[0], "");
               const token = `Bearer wbr.${challenge}.${responseSign}`;
               localStorage.setItem('WB_AUTH_TOKEN', token);
+              document.cookie = `Authorization=${token}; path=/`;
               const options = {
                 headers: new Headers({ Authorization: token }),
               };
