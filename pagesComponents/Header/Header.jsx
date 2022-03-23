@@ -12,6 +12,8 @@ export default function Header({ title, description, imageUrl, pageUrl }) {
       <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:description" content={description} />
       <meta property="og:site_name" content="Wallburners" />
+      <link rel="shortcut icon" href="https://wallburners.art/wp-content/uploads/2021/10/favicon.png" type="image/x-icon" />
+      <link rel="apple-touch-icon" sizes="152x152" href="https://wallburners.art/wp-content/uploads/2021/10/apple-touch-icon.png" />
     </Head>
   );
 }
