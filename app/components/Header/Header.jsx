@@ -1,5 +1,6 @@
 import style from "./Header.module.scss";
 import Image from "next/image";
+import { Constants } from "app/utils";
 import Logo from "app/assets/img/logo_wallburner.png";
 import LogoMobile from "app/assets/img/logo_wallburner_unowned.png";
 import Link from "next/link";
@@ -17,6 +18,10 @@ export default function Header({ fade = false }) {
   const translation = useTranslation();
 
   useEffect(() => {
+    const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
+    if (token !== undefined) {
+      document.cookie = `Authorization=${token};Path=/`;
+    }
     if (fade) {
       function onScroll() {
         let opacity = Math.min(window.scrollY / 100, 1);

@@ -47,8 +47,6 @@ export default function getInstance({ authorizationToken, language } = {}) {
   if (typeof window !== "undefined") {
     const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
     instance.defaults.headers.common["Authorization"] = token;
-    const cookies = new Cookies();
-    cookies.set("Authorization", token, { path: "/" });
     instance.defaults.headers.common["Accept-Language"] = localStorage.getItem(Constants.WB_LANGUAGE);
   }
   return instance;
