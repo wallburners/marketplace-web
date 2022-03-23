@@ -80,6 +80,7 @@ export default function EditionScreen({ work, edition }) {
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
 
+  console.log(work.droptimestamp);
   return (
     <>
       {modalBuyBurnData && (
@@ -140,19 +141,18 @@ export default function EditionScreen({ work, edition }) {
                 <Description truncHeight={200}>{edition.techdetails}</Description>
               </div>
             </div>
-            { burnsList.length > 0 && (
+            { work.droptimestamp === undefined && burnsList.length > 0 && (<>
               <div className={style.containerTitleBurnList}>
                 <Text type="h3">
                   {burnsList.length} {translation.burnsList}
                 </Text>
               </div>
-            )}
-
-            <div className={style.containerBurnsList}>
-              {burnsList.map((burn, index) => {
-                return <BurnBloc key={"burnbloc-" + burn.id + "-" + index} burn={burn} onClickBuy={handleOnClickBuy} />;
-              })}
-            </div>
+              <div className={style.containerBurnsList}>
+                {burnsList.map((burn, index) => {
+                  return <BurnBloc key={"burnbloc-" + burn.id + "-" + index} burn={burn} onClickBuy={handleOnClickBuy} />;
+                })}
+              </div>
+            </>)}
           </div>
         </div>
       </div>
