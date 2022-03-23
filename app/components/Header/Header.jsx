@@ -20,7 +20,7 @@ export default function Header({ fade = false }) {
   useEffect(() => {
     const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
     if (token !== undefined) {
-      document.cookie = `Authorization=${token};Path=/`;
+      document.cookie = `Authorization=${encodeURIComponent(token)};Path=/`;
     }
     if (fade) {
       function onScroll() {
