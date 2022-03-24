@@ -21,16 +21,9 @@ function loadWeb3(callback) {
   }
 }
 
-function isMetaMaskInstalledOrForce() {
-  if (
-    typeof window.ethereum === "undefined"
-    || window.ethereum.isMetaMask !== true
-  ) {
-    console.log('MetaMask not installed => sending to dlink');
-    window.location = `https://metamask.app.link/dapp/wallburners.art${window.location.pathname}`;
-    return false;
-  }
-  return true;
+function isMetaMaskInstalled() {
+  return typeof window.ethereum !== "undefined"
+    && window.ethereum.isMetaMask === true;
 }
 
 function throwError(callback, message, error = "") {
@@ -39,7 +32,7 @@ function throwError(callback, message, error = "") {
 }
 
 function getCurrentUser(successCb, errorCb) {
-  if (!isMetaMaskInstalledOrForce()) {
+  if (!isMetaMaskInstalled()) {
     return throwError(errorCb, "MetaMask is not installed");
   }
   loadWeb3(async function () {
@@ -72,8 +65,9 @@ function getCurrentUser(successCb, errorCb) {
 }
 
 function signin(successCb, errorCb, meURL = '/me') {
-  if (!isMetaMaskInstalledOrForce()) {
-    return throwError(errorCb, "MetaMask is not installed");
+  if (!isMetaMaskInstalled()) {
+    window.location = `https://metamask.app.link/dapp/wallburners.art${window.location.pathname}`;
+    return throwError(errorCb, "MetaMask not installed => sending to dlink");
   }
   loadWeb3(async function () {
     try {
