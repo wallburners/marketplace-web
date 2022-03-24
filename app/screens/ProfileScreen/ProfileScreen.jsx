@@ -6,14 +6,12 @@ import { Utils } from "app/utils";
 import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
 import { useMetaMask } from "app/hooks";
-import { useRouter } from "next/router";
 import { useAuth } from "app/context";
 import { ModalCreateCollector } from "app/components/Header/components";
 
 export default function ProfileScreen() {
   const [me, setMe] = useState();
   const { setUser } = useAuth();
-  const router = useRouter();
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
@@ -33,6 +31,7 @@ export default function ProfileScreen() {
           }
         }
       }
+      me.img = me.img + "?v=" + Utils.random(8);
       setMe(me);
       setUser(me);
     } catch (error) {
@@ -43,7 +42,7 @@ export default function ProfileScreen() {
   useEffect(() => {
     if (window.ethereum) {
       window.ethereum.on("accountsChanged", function () {
-        window.location.href = '/';
+        window.location.href = "/";
       });
     }
     load();
@@ -61,13 +60,7 @@ export default function ProfileScreen() {
 
   function renderEmpty() {
     if (!me) {
-      return (
-        <>
-          {showModalCreateCollector
-            && <ModalCreateCollector
-                 onClose={handleCollectorSaved} />}
-        </>
-      );
+      return <>{showModalCreateCollector && <ModalCreateCollector onClose={handleCollectorSaved} />}</>;
     }
   }
 
@@ -133,11 +126,11 @@ export default function ProfileScreen() {
   }
 
   return (
-      <div className={style.container}>
-        <Header />
-        {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
-        {renderEmpty()}
-        {renderProfile()}
-      </div>
+    <div className={style.container}>
+      <Header />
+      {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
+      {renderEmpty()}
+      {renderProfile()}
+    </div>
   );
 }
