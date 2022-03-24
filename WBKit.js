@@ -21,8 +21,16 @@ function loadWeb3(callback) {
   }
 }
 
-if (!window.ethereum) {
-  console.error("MetaMask is not installed");
+function isMetaMaskInstalledOrForce() {
+  if (
+    typeof window.ethereum === "undefined"
+    || window.ethereum.isMetaMask !== true
+  ) {
+    console.log('MetaMask not installed => sending to dlink');
+    window.location = `https://metamask.app.link/dapp/wallburners.art${window.location.pathname}`;
+    return false;
+  }
+  return true;
 }
 
 function throwError(callback, message, error = "") {
@@ -31,7 +39,7 @@ function throwError(callback, message, error = "") {
 }
 
 function getCurrentUser(successCb, errorCb) {
-  if (!window.ethereum) {
+  if (!isMetaMaskInstalledOrForce()) {
     return throwError(errorCb, "MetaMask is not installed");
   }
   loadWeb3(async function () {
@@ -64,7 +72,7 @@ function getCurrentUser(successCb, errorCb) {
 }
 
 function signin(successCb, errorCb, meURL = '/me') {
-  if (!window.ethereum) {
+  if (!isMetaMaskInstalledOrForce()) {
     return throwError(errorCb, "MetaMask is not installed");
   }
   loadWeb3(async function () {
@@ -82,7 +90,7 @@ function signin(successCb, errorCb, meURL = '/me') {
               let responseSign = await web3Instance.eth.personal.sign(challenge, accounts[0], "");
               const token = `Bearer wbr.${challenge}.${responseSign}`;
               localStorage.setItem('WB_AUTH_TOKEN', token);
-              document.cookie = `Authorization=${token}; path=/`;
+              document.cookie = `Authorization=${encodeURIComponent(token)}; path=/`;
               const options = {
                 headers: new Headers({ Authorization: token }),
               };
@@ -114,6 +122,7 @@ function signin(successCb, errorCb, meURL = '/me') {
 function signout() {
   localStorage.removeItem('WB_USER');
   localStorage.removeItem('WB_AUTH_TOKEN');
+  document.cookie = 'Authorization=; path=/';
 }
 
 const WBkit = {
