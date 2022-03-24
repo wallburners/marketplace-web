@@ -18,16 +18,16 @@ export default function ModalEditProfile({ user, onSuccess, onClose }) {
     e.preventDefault();
     setLoading(true);
     try {
-      if (avatar) {
-        await userService.updateCollectorProfilePicture(user.id, avatar);
-      }
+      data.avatarb64 = avatar;
       await userService.updateCollector(user.id, data);
       await updateSocialMedia();
       // Toast.success(translation.modalEditProfile.informationSaved)
       onSuccess();
     } catch (error) {
       console.error("Can't update collector", error);
-      setError(error.message);
+      if (error.response?.data?.length) {
+        setError(error.response.data[0].message);
+      }
     }
     setLoading(false);
   }
