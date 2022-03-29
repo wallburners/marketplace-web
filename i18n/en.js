@@ -6,7 +6,7 @@ const app = {
   logout: "Sign out",
   gallery: "Gallery",
   share: "Share",
-  editions: "",
+  editions: "Burns from this artwork",
   buy: "Buy",
   editionBuy: "View full content - Buy",
   transfer: "Transfer",

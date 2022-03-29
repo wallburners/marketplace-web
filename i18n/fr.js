@@ -5,7 +5,7 @@ const app = {
   logout: "Se déconnecter",
   gallery: "Gallerie",
   share: "Partager",
-  editions: "",
+  editions: "Les burns de cette oeuvre",
   buy: "Acheter",
   editionBuy: "Voir tout le contenu - Acheter",
   transfer: "Transférer",
