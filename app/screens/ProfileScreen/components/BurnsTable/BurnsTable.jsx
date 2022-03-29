@@ -215,7 +215,7 @@ export default function BurnsTable() {
           <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
         </td>
         <td className={style.td}>
-          <Text type="bold">{computePrice(burn.purchasePrice)}</Text>
+          <Text type="bold">{computePrice(burn.purchaseprice)}</Text>
         </td>
       </>
     );
