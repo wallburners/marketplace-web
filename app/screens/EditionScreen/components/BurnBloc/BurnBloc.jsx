@@ -10,7 +10,7 @@ export default function BurnBloc({ burn, onClickBuy }) {
   const translation = useTranslation();
 
   function isBurnOwner() {
-    if (burn.collector) {
+    if (burn.collector?.id) {
       return burn.collector?.id === user?.id;
     }
     return false;
