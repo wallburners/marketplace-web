@@ -5,8 +5,8 @@ class ArtistService {
     let request = await Api({ language }).get(Routes.URL_GET_ARTIST(id));
     return request?.data;
   }
-  async getWorks(artistId, language) {
-    let request = await Api({ language }).get(Routes.URL_GET_ARTIST_WORKS(artistId));
+  async getWorks(artistId, language, authorizationToken) {
+    let request = await Api({ language, authorizationToken }).get(Routes.URL_GET_ARTIST_WORKS(artistId));
     return request?.data;
   }
 }

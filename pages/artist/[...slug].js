@@ -16,7 +16,7 @@ export async function getServerSideProps(context) {
     let language = context.locale;
     let artistId = slug[0];
     artist = await artistService.getArtist(artistId, language);
-    works = await artistService.getWorks(artistId, language);
+    works = await artistService.getWorks(artistId, language, context?.req?.cookies?.Authorization);
     let artistCuratedName = curateName(artist.name);
     if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
       return {

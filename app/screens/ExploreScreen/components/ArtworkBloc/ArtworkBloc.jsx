@@ -24,7 +24,8 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
     return (
       <div className={style.likeAndPriceContainer}>
         <div className={style.like}>
-          <ButtonLike workId={work.id} likecount={work.likecount || 0} border={false} />
+          <ButtonLike workId={work.id} likecount={work.likecount || 0}
+                      userliked={work.userliked} border={false} />
         </div>
         <Text type="h4">{work.pricetag}</Text>
       </div>

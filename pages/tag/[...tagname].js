@@ -17,7 +17,7 @@ export async function getServerSideProps(context) {
   }
 
   try {
-    works = await tagService.getWorks(tagname, language);
+    works = await tagService.getWorks(tagname, language, context?.req?.cookies?.Authorization);
   } catch (error) {
     console.error("Can't fetch tag's works", error.response);
     return {

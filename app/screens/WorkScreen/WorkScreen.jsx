@@ -106,7 +106,8 @@ export default function WorkScreen({ work = {} }) {
 
             <div className={style.optionsContainer}>
               <button className={style.buttonLike}>
-                <ButtonLike likecount={work.likecount} workId={work.id} />
+                <ButtonLike likecount={work.likecount} workId={work.id}
+                            userliked={work.userliked} />
               </button>
               <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
                 {translation.share}

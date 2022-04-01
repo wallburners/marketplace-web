@@ -4,30 +4,16 @@ import { workService } from "app/services";
 import { useAuth } from "app/context";
 import style from "./ButtonLike.module.scss";
 
-export default function ButtonLike({ likecount, workId }) {
+export default function ButtonLike({ likecount, workId, userliked=false }) {
   const initialState = {
     likecount,
-    userliked: false,
+    userliked,
   };
   const { user } = useAuth();
   const [like, setLike] = useState(initialState);
 
   useEffect(() => {
-    load();
   }, [user]);
-
-  async function load() {
-    if (user?.id) {
-      try {
-        let liked = await workService.getLike(workId);
-        setLike(liked);
-      } catch (error) {
-        console.error("Can't fetch like information", error);
-      }
-    } else {
-      setLike(initialState);
-    }
-  }
 
   async function handleOnLike() {
     if (user?.id) {

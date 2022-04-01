@@ -6,8 +6,8 @@ class TagService {
     return request?.data;
   }
 
-  async getWorks(tagName, language) {
-    let request = await Api({ language }).get(Routes.URL_GET_TAG_WORKS(tagName));
+  async getWorks(tagName, language, authorizationToken) {
+    let request = await Api({ language, authorizationToken }).get(Routes.URL_GET_TAG_WORKS(tagName));
     return request?.data;
   }
 }

@@ -5,8 +5,8 @@ class CuratorService {
     let request = await Api({ language }).get(Routes.URL_GET_CURATOR(id));
     return request?.data;
   }
-  async getCuratorWorks(curatorId, language) {
-    let request = await Api({ language }).get(Routes.URL_GET_CURATOR_WORKS(curatorId));
+  async getCuratorWorks(curatorId, language, authorizationToken) {
+    let request = await Api({ language, authorizationToken }).get(Routes.URL_GET_CURATOR_WORKS(curatorId));
     return request?.data;
   }
 }
