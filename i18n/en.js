@@ -38,6 +38,7 @@ const app = {
     badEmail: "Your email does not seem correct.",
     warn: "Alert me",
   },
+  whitelisted: "in whitelist",
   menu: [
     { url: "/collections_en/", label: "collections" },
     { url: "/backtothestreet_en/", label: "give back to the street" },

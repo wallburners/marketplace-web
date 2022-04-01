@@ -9,7 +9,17 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
   const translation = useTranslation();
 
   function renderBottom() {
-    if (work.droptimestamp) {
+    if (work.whitelisted === true) {
+      return (
+        <div className={style.likeAndPriceContainer}>
+          <div className={style.like}>
+            <ButtonLike workId={work.id} likecount={work.likecount || 0}
+                        userliked={work.userliked} border={false} />
+          </div>
+          <Text type="h4">{translation.whitelisted}</Text>
+        </div>
+      );
+    } else if (work.droptimestamp) {
       return (
         <div className={style.burningInContainer}>
           <div>
