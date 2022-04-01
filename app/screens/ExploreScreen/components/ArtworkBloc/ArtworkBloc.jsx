@@ -54,10 +54,16 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
               )}
             </div>
           </div>
-
-          <Text type="mute">
-            {work.artists[0].name} - {Utils.toFullYear(work.timestamp)}
-          </Text>
+          <div>
+            <Text type="mute">
+              {work.artists[0].name} - {Utils.toFullYear(work.timestamp)}
+            </Text>
+          </div>
+          {work.left >0 && (
+            <Text type="mute">
+              {work.left}/{work.total} {translation.burnAvailable} 
+            </Text>
+          )}
         </div>
         <div className={style.bottomContainer}>{renderBottom()}</div>
       </div>

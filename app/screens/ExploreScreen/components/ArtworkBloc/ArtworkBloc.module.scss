@@ -48,17 +48,15 @@
   .bottomContainer {
     padding : 5px 10px;
     @include breakpoint( md ) {
-      padding: 20px;
+      padding: 5px 20px;
     }
 
     .likeAndPriceContainer {
       display: flex;
-      flex-direction: row-reverse;
       justify-content: space-between;
       .like {
-        display: none;
+        display: flex;
         @include breakpoint( md ) {
-          display: flex;
           > *:not(:first-child) {
             margin-left: 5px;
           }
