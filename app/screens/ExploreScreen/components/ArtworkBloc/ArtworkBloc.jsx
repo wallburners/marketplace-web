@@ -56,7 +56,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
           </div>
 
           <Text type="mute">
-            {work.artists[0].name} - {Utils.toFancyDate(work.timestamp)}
+            {work.artists[0].name} - {Utils.toFullYear(work.timestamp)}
           </Text>
         </div>
         <div className={style.bottomContainer}>{renderBottom()}</div>

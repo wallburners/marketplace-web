@@ -4,6 +4,13 @@ function isNumber(str) {
   return /^\+?\d+$/.test(str);
 }
 
+function toFullYear(timestamp) {
+  if (!timestamp) {
+    return "-";
+  }
+  return (new Date(timestamp * 1000)).getFullYear();
+}
+
 function toFancyDate(timestamp) {
   if (!timestamp) {
     return "-";
@@ -72,6 +79,7 @@ export default {
   isNumber,
   countdownFromNowToDate,
   toFancyDate,
+  toFullYear,
   random,
   randomFloatRange,
   truncate,
