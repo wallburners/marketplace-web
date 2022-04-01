@@ -16,9 +16,15 @@
   }
   .informationContainer {
     width: 100%;
+    flex-direction: column;
+    display: flex;
+    justify-content: space-between;
   }
   .descriptionContainer {
-    padding : 20px;
+    padding : 5px 10px;
+    @include breakpoint( md ) {
+      padding: 20px;
+    }
 
     .linkAndLocateContainer {
       .locateContainer {
@@ -40,16 +46,22 @@
     }
   }
   .bottomContainer {
-    padding : 5px 15px;
+    padding : 5px 10px;
+    @include breakpoint( md ) {
+      padding: 20px;
+    }
 
     .likeAndPriceContainer {
       display: flex;
-      align-items: center;
+      flex-direction: row-reverse;
       justify-content: space-between;
       .like {
-        display: flex;
-        > *:not(:first-child) {
-          margin-left: 5px;
+        display: none;
+        @include breakpoint( md ) {
+          display: flex;
+          > *:not(:first-child) {
+            margin-left: 5px;
+          }
         }
       }
     }
