@@ -11,9 +11,9 @@ import useTranslation from "i18n";
 
 const BG_COLOR = "rgba(0, 0, 0, 0)";
 
-export default function Header({ fade = false }) {
+export default function Header({ fade = false, background = BG_COLOR }) {
   const [showMenu, setShowMenu] = useState(false);
-  const [backgroundColor, setBackgroundColor] = useState(fade ? "" : BG_COLOR);
+  const [backgroundColor, setBackgroundColor] = useState(fade ? "" : background);
 
   const translation = useTranslation();
 
