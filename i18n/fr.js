@@ -14,6 +14,7 @@ const app = {
   burnNotAvailable: "Indisponible",
   burnsList: "Burn(s)",
   burnCount: (c) => "burn" + (c > 1 ? 's' : ''),
+  backToWork: "Retourner à l'oeuvre",
   seeBurnsList: "Voir le contenu du burn",
   mine: "Mine",
   onSale: "EN VENTE",

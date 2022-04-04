@@ -15,6 +15,7 @@ const app = {
   burnNotAvailable: "Not available",
   burnsList: "Burn(s)",
   burnCount: (c) => "burn" + (c > 1 ? 's' : ''),
+  backToWork: "Back to work",
   seeBurnsList: "See the burns",
   mine: "Mine",
   onSale: "FOR SALE",

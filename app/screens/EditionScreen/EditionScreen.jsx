@@ -172,6 +172,11 @@ export default function EditionScreen({ work, edition }) {
               <Text linkTo={`/work/${work.id}`} type="h2">
                 {work.name}
               </Text>
+              <div>
+                <Text linkTo={`/work/${work.id}`}>
+                  {translation.backToWork}
+                </Text>
+              </div>
             </div>
             <div className={style.scrollable}>
               <div className={style.containerTextDescription}>
