@@ -22,7 +22,6 @@ export async function getServerSideProps(context) {
 }
 
 export default function Edition({ work, edition }) {
-  console.log("ici");
   const translation = useTranslation();
 
   // TODO fetch edition's work to get multiple rareness codes.
