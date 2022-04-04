@@ -127,7 +127,7 @@ export default function ProfileScreen() {
 
   return (
     <div className={style.container}>
-      <Header background="#2A2A2A" />
+      <Header mode="grey" />
       {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
       {renderEmpty()}
       {renderProfile()}

@@ -129,7 +129,7 @@ export default function EditionScreen({ work, edition }) {
           onSuccess={onBurnBought}
         />
       )}
-      <Header background="#2A2A2A" />
+      <Header mode="greyOnComputer" />
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerTitle}>

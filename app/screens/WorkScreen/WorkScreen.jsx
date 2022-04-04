@@ -73,7 +73,7 @@ export default function WorkScreen({ work = {} }) {
     <>
       {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
       <BackgroundWithOverlay image={work.img}>
-        <Header fade />
+        <Header mode="fade" />
         <Container>
           <div className={style.titleContainer}>
             <Text type="h1">

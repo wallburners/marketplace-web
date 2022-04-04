@@ -75,7 +75,7 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
           <BackgroundWithOverlay image={tag.img} />
         </div>
       )}
-      {!headless && <Header fade={!!tag} />}
+      {!headless && <Header mode={tag ? "fade" : "grey"} />}
 
       <div className={`${style.headerContainer} ${headless && style.headless} ${tag && style.tag}`}>
         {renderHeader()}

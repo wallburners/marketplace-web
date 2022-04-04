@@ -24,6 +24,16 @@
   }
 }
 
+.greyOnComputer {
+  background-color: RGBA(0, 0, 0, 0);
+  @include breakpoint(md) {
+    background-color: #2A2A2A;
+  }
+}
+.grey {
+  background-color: #2A2A2A;
+}
+
 .logoMobile {
   display: block;
   @include breakpoint(md) {
