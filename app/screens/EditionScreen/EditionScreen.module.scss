@@ -33,7 +33,13 @@
       padding-bottom: 0;
     }
   }
-  .containerInformations {
+  .containerTitle {
+    padding: 30px 0;
+    @include breakpoint(lg) {
+     display: none;
+    }
+  }
+  .containerTextDescription {
     padding: 30px 0;
     @include breakpoint(lg) {
      display: none;
@@ -51,6 +57,18 @@
 .rarenessContainer {
   margin-bottom: 20px;
 }
+.purchaseSummary {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  .available {
+    display: flex;
+    flex-direction: column;
+    span:first-child {
+      font-weight: 600;
+    }
+  }
+}
 .containerRight {
   display: flex;
   background-color: $carbon-80;
@@ -64,34 +82,44 @@
     flex-direction: column;
     width: 100%;
 
-    .containerInformations {
+    .containerTitle {
       padding: $rightContainerPadding;
       display: none;
       @include breakpoint(lg) {
        display: initial;
       }
     }
-    .containerTitleBurnList {
-      background-color: $carbon-70;
-      padding : 15px $rightContainerPadding;
-      box-shadow: 0px 7px 14px rgba(0, 0, 0, 0.2);
-    }
-    .containerTextDescription {
-      margin: 20px 0 50px;
-    }
-
-    .containerBurnsList {
+    .scrollable {
       overflow-y: auto;
-      flex-grow: 1;
-      &::-webkit-scrollbar {
-        width: 8px;
-        background-color: $carbon-70; /* or add it to the track */
+      .containerTitleBurnList {
+        padding: 10px $rightContainerPadding;
+        box-shadow: 0px 7px 14px rgba(0, 0, 0, 0.2);
       }
-      &::-webkit-scrollbar-thumb {
-        background: $burn-40;
+      .containerTextDescription {
+        display: none;
+        @include breakpoint(lg) {
+          padding: 10px $rightContainerPadding;
+          display: flex;
+        }
+      }
+      .purchaseSummary {
+        display: none;
+        @include breakpoint(lg) {
+          padding: 10px $rightContainerPadding;
+          display: flex;
+          border-bottom: solid 1px #3F3F3F;
+        }
+      }
+      .containerBurnsList {
+        flex-grow: 1;
+        &::-webkit-scrollbar {
+          width: 8px;
+          background-color: $carbon-70; /* or add it to the track */
+        }
+        &::-webkit-scrollbar-thumb {
+          background: $burn-40;
+        }
       }
     }
   }
-
-
 }

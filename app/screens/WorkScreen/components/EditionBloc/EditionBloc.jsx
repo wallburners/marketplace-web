@@ -22,7 +22,7 @@ export default function EditionBloc({ right = false, work, edition }) {
       <div>
         <Text type="bold">{available}</Text>
         <Text>/{total} </Text>
-        <Text>{translation.burnAvailable}</Text>
+        <Text>{translation.burnAvailable(available)}</Text>
       </div>
     );
   }

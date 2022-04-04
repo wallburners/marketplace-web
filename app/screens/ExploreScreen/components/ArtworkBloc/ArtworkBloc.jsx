@@ -72,7 +72,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
           </div>
           {work.left >0 && (
             <Text type="mute">
-              {work.left}/{work.total} {translation.burnAvailable} 
+              {work.left}/{work.total} {translation.burnAvailable(work.left)} 
             </Text>
           )}
         </div>

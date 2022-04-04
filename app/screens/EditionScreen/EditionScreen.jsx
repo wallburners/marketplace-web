@@ -1,11 +1,13 @@
 import style from "./EditionScreen.module.scss";
-import { Description, EditionFlag, Header, Icon, ImageWithVisualizer, Text } from "app/components";
+import { Button, Description, EditionFlag, Header, Icon,
+         ImageWithVisualizer, Text } from "app/components";
 import { BurnBloc, ModalBuyBurn, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 import { useMetaMask } from "app/hooks";
+import { Web3 } from "app/utils";
 
 const BREAKPOINT_LG = 900;
 
@@ -55,6 +57,41 @@ export default function EditionScreen({ work, edition }) {
     setModalBuyBurnData();
   }
 
+  function mine(b) {
+    if (user && b.collector) {
+      return user.id === b.collector.id;
+    }
+    return false;
+  }
+  function renderPurchaseSummary() {
+    const onSaleBurns = burnsList.filter(
+      (b) => b.status === burnService.BURN_STATUS.forSale && ! mine(b),
+    );
+    const [sellBurn] = onSaleBurns.sort(
+      (a, b) => Web3.utils.toBN(a.price).sub(Web3.utils.toBN(b.price)),
+    );
+    if (edition.left > 0 && sellBurn) {
+      return (<div className={style.purchaseSummary}>
+        <div className={style.available}>
+          <Text>
+            {edition.left} {translation.burnCount(edition.left)}
+          </Text>
+          <Text>
+            {translation.burnAvailable(edition.left)}
+          </Text>
+        </div>
+        <div>
+          <Button stretch type="small"
+                  onClick={() => handleOnClickBuy(sellBurn)}>
+            {translation.buy} - N°{sellBurn.rank} - {sellBurn.pricetag}
+          </Button>
+        </div>
+      </div>);
+    } else {
+      return <></>;
+    }
+  }
+
   function onWindowResize() {
     if (window.innerWidth > BREAKPOINT_LG) {
       let containerLeftHeight = containerLeftRef.current.clientHeight;
@@ -80,7 +117,6 @@ export default function EditionScreen({ work, edition }) {
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
 
-  console.log(work.droptimestamp);
   return (
     <>
       {modalBuyBurnData && (
@@ -96,17 +132,17 @@ export default function EditionScreen({ work, edition }) {
       <Header />
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
-          <div className={style.containerInformations}>
+          <div className={style.containerTitle}>
             <div className={style.rarenessContainer}>
               <EditionFlag type={edition.rarenesscode} />
             </div>
             <Text linkTo={`/work/${work.id}`} type="h1">
               {work.name}
             </Text>
-
-            <div className={style.containerTextDescription}>
-              <Description truncHeight={200}>{edition.techdetails}</Description>
-            </div>
+          </div>
+          <div className={style.containerTextDescription}>
+            <Description truncHeight={200}>{edition.techdetails}</Description>
+            { renderPurchaseSummary() }
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
             <ImageWithVisualizer src={edition.img} border="true">
@@ -129,30 +165,36 @@ export default function EditionScreen({ work, edition }) {
         </div>
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
-            <div className={style.containerInformations}>
+            <div className={style.containerTitle}>
               <div className={style.rarenessContainer}>
                 <EditionFlag type={edition.rarenesscode} />
               </div>
               <Text linkTo={`/work/${work.id}`} type="h2">
                 {work.name}
               </Text>
-
-              <div className={style.containerTextDescription}>
-                <Description truncHeight={200}>{edition.techdetails}</Description>
-              </div>
             </div>
-            { work.droptimestamp === undefined && burnsList.length > 0 && (<>
-              <div className={style.containerTitleBurnList}>
-                <Text type="h3">
-                  {burnsList.length} {translation.burnsList}
-                </Text>
+            <div className={style.scrollable}>
+              <div className={style.containerTextDescription}>
+                <Description truncHeight={200}>
+                  {edition.techdetails}
+                </Description>
               </div>
-              <div className={style.containerBurnsList}>
-                {burnsList.map((burn, index) => {
-                  return <BurnBloc key={"burnbloc-" + burn.id + "-" + index} burn={burn} onClickBuy={handleOnClickBuy} />;
-                })}
-              </div>
-            </>)}
+              { renderPurchaseSummary() }
+              { work.droptimestamp === undefined && burnsList.length > 0 && (<>
+                <div className={style.containerTitleBurnList}>
+                  <Text type="h3">
+                    {burnsList.length} {translation.burnsList}
+                  </Text>
+                </div>
+                <div className={style.containerBurnsList}>
+                  {burnsList.map((burn, index) => {
+                    return <BurnBloc key={"burnbloc-" + burn.id + "-" + index}
+                                     burn={burn}
+                                     onClickBuy={handleOnClickBuy} />;
+                  })}
+                </div>
+              </>)}
+            </div>
           </div>
         </div>
       </div>
