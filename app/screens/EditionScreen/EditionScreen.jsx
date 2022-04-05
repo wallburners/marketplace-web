@@ -63,6 +63,7 @@ export default function EditionScreen({ work, edition }) {
     }
     return false;
   }
+
   function renderPurchaseSummary() {
     const onSaleBurns = burnsList.filter(
       (b) => b.status === burnService.BURN_STATUS.forSale && ! mine(b),
@@ -83,7 +84,7 @@ export default function EditionScreen({ work, edition }) {
         <div>
           <Button stretch type="small"
                   onClick={() => handleOnClickBuy(sellBurn)}>
-            {translation.buy} - N°{sellBurn.rank} - {sellBurn.pricetag}
+            {translation.buy} - {sellBurn.pricetag}
           </Button>
         </div>
       </div>);
