@@ -1,5 +1,5 @@
 import style from "./EditionScreen.module.scss";
-import { Button, Description, EditionFlag, Header, Icon,
+import { Button, BurningIn, Description, EditionFlag, Header, Icon,
          ImageWithVisualizer, Text } from "app/components";
 import { BurnBloc, ModalBuyBurn, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
@@ -200,6 +200,7 @@ export default function EditionScreen({ work, edition }) {
                   })}
                 </div>
               </>)}
+              { work.droptimestamp && <BurningIn type="work" id={work.id} timestamp={work.droptimestamp} /> }
             </div>
           </div>
         </div>
