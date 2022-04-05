@@ -82,7 +82,7 @@ export default function WorkScreen({ work = {} }) {
           </div>
 
           <div className={style.artistAndOptionsContainer}>
-            <div>
+            { work.artists && work.artists.length > 0 && (<div>
               <Link href={`/artist/${work.artists[0].id}`}>
                 <a className={style.artistLink}>
                   <div className={style.artistContainer}>
@@ -102,7 +102,7 @@ export default function WorkScreen({ work = {} }) {
                   </div>
                 </a>
               </Link>
-            </div>
+            </div>)}
 
             <div className={style.optionsContainer}>
               <button className={style.buttonLike}>

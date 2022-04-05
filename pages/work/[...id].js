@@ -11,7 +11,11 @@ export async function getServerSideProps(context) {
     let language = context.locale;
     work = await workService.getWork(id, language, context?.req?.cookies?.Authorization);
   } catch (error) {
+    if (error.response.status === 404) {
+      return {notFound: true};
+    }
     console.error(error.response);
+    throw error;
   }
 
   return {
@@ -25,10 +29,13 @@ export default function Work({ work }) {
   return (
     <>
       <Header
-        title={translation.seo.artwork.title(work.name, work.artists[0].name)}
+        title={translation.seo.artwork.title(
+          work.name,
+          work.artists?.[0]?.name ?? ''
+        )}
         description={translation.seo.artwork.description(
           work.name,
-          work.artists[0].name,
+          work.artists?.[0]?.name ?? '',
           Utils.toFancyDate(work.timestamp),
           work.lat + ", " + work.long
         )}
