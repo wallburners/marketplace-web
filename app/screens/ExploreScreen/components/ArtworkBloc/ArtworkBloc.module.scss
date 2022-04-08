@@ -22,6 +22,9 @@
   }
   .descriptionContainer {
     padding : 5px 10px;
+    h3 {
+      cursor: pointer;
+    }
     @include breakpoint( md ) {
       padding: 20px;
     }
