@@ -49,7 +49,7 @@ export default function ModalEditProfile({ user, onSuccess, onClose }) {
       <form className={style.formContainer} onSubmit={handleOnEditProfile}>
         <Text type="h4">{translation.userInformations}</Text>
         <InputImage label={translation.profilePicture} initialImage={user.img} onLoad={setAvatar} />
-        <EditProfileForm initialState={user} onChange={data => setData(data)} onError={setFormIsOnError} />
+        <EditProfileForm initialState={user} onChange={setData} onError={setFormIsOnError} />
         <div className={style.buttonContainer}>
           {error && <Error>{error}</Error>}
           <Button type="large" loading={loading} disabled={formIsOnError}>

@@ -1,0 +1,25 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+.container {
+
+  .colContainer {
+
+    @include breakpoint(lg) {
+      > div {
+        width: 100%;
+      }
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+
+  .rowContainer {
+    margin-top: 10px;
+  }
+}
+.buttonContainer {
+  margin-top: 40px;
+  text-align: center;
+}

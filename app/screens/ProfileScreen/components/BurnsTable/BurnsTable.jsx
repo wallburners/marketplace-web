@@ -4,7 +4,7 @@ import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
 import { Utils, Web3 } from "app/utils";
-import { BurnShowowner, ModalSellBurn, ModalStopSellBurn } from "./components";
+import { BurnShowowner, ModalPrintBurn, ModalSellBurn, ModalStopSellBurn } from "./components";
 import useTranslation from "i18n";
 
 const MODE = {
@@ -20,6 +20,7 @@ export default function BurnsTable() {
   const [mode, setMode] = useState(MODE.ALL);
   const [modalTransferBurnData, setModalTransferBurnData] = useState();
   const [modalSellBurnData, setModalSellBurnData] = useState();
+  const [modalPrintBurnData, setModalPrintBurnData] = useState();
   const [modalStopSellBurnData, setModalStopSellBurnData] = useState();
 
   useEffect(() => {
@@ -107,7 +108,7 @@ export default function BurnsTable() {
               {translation.profileBurnTable.myBurns} ({worksList.length})
             </Text>
           </div>
-          {numberOfWorksOnSale && (
+          {numberOfWorksOnSale !== 0 && (
             <div
               className={`${style.title} ${mode === MODE.ON_SALE && style.active}`}
               onClick={() => setMode(MODE.ON_SALE)}
@@ -252,6 +253,9 @@ export default function BurnsTable() {
           <ButtonWithDropdown.Item onClick={() => setModalSellBurnData({ work, edition, burn })}>
             {translation.sell}
           </ButtonWithDropdown.Item>
+          <ButtonWithDropdown.Item onClick={() => setModalPrintBurnData({ work, edition, burn })}>
+            {translation.print}
+          </ButtonWithDropdown.Item>
         </ButtonWithDropdown.Menu>
       </ButtonWithDropdown>
     );
@@ -359,6 +363,9 @@ export default function BurnsTable() {
     <>
       {modalTransferBurnData && (
         <ModalTransferBurn burn={modalTransferBurnData} onClose={() => setModalTransferBurnData()} />
+      )}
+      {modalPrintBurnData && (
+        <ModalPrintBurn {...modalPrintBurnData} onClose={() => setModalPrintBurnData()} />
       )}
       {modalSellBurnData && (
         <ModalSellBurn

@@ -1,0 +1,70 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+.containerBurn {
+  display: flex;
+  align-items: center;
+  margin-top: 40px;
+  padding-bottom: 30px;
+  margin-bottom: 15px;
+  border-bottom: solid 1px $carbon-70;
+
+  .containerImage {
+    width: 150px;
+  }
+  .containerText {
+    margin-left: 20px;
+    align-self: flex-start;
+    flex-grow: 1;
+    span {
+      display: block;
+    }
+  }
+}
+.containerFormat {
+  margin-bottom: 15px;
+  padding-bottom: 30px;
+  border-bottom: solid 1px $carbon-70;
+  select {
+    width: 250px !important;
+  }
+}
+.containerAddress {
+  margin-bottom: 15px;
+  padding-bottom: 30px;
+  border-bottom: solid 1px $carbon-70;
+}
+.buttonContainer {
+  > *:not(:first-child) {
+    margin-left: 10px;
+  }
+  margin-top: 30px;
+  text-align: center;
+}
+.summaryTextBloc {
+  margin-top: 10px;
+}
+
+.containerStatus {
+  text-align: center;
+  position: relative;
+
+  .containerImage {
+    width: 300px;
+    text-align: center;
+    margin: auto;
+    padding: 40px
+  }
+
+  .containerTextAndLoader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    > *:not(:first-child) {
+      margin-left: 10px;
+    }
+  }
+}
+.orderStatusHeader {
+  margin-bottom: 20px;
+}

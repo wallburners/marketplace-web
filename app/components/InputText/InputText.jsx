@@ -21,7 +21,7 @@ export default function InputText({
     onError(isOnError);
   }, [isOnError]);
 
-  function handleOnChange(name, value) {
+  function handleOnChange(value) {
     setIsOnError(false);
     if (regexp) {
       if (!value.match(regexp) && value !== "") {
@@ -50,7 +50,7 @@ export default function InputText({
             required={required}
             className={`${icon && style.icon} ${isOnError && style.error}`}
             type="text"
-            onChange={({ target }) => handleOnChange(name, target.value)}
+            onChange={({ target }) => handleOnChange(target.value)}
             {...rest}
           />
         </div>

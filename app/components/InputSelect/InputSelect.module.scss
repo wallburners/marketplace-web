@@ -1,0 +1,31 @@
+@import "app/assets/style/variables";
+@import "app/assets/style/breakpoints";
+
+.container {
+  margin : 8px;
+
+  .select {
+    width: 100%;
+    background : $black;
+
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 4px;
+    font-weight: 400;
+    color : #FFF;
+    border : solid 1px $black;
+    padding : 6px 20px;
+  }
+  label {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color : $white;
+    &.required::after {
+      content : " *";
+      color : red;
+    }
+  }
+}
+

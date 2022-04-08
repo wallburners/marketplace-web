@@ -16,6 +16,7 @@
     border-bottom-left-radius: 4px;
     padding : 0 10px;
   }
+
   label {
     display: block;
     font-family: 'Poppins', sans-serif;
@@ -27,6 +28,7 @@
       color : red;
     }
   }
+
   input, textarea {
     width: 100%;
     background-color: $input-background;

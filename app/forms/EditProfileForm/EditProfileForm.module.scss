@@ -4,14 +4,18 @@
 
 .container {
 
-
   .socialLabel {
     margin-left : 8px;
   }
   .colContainer {
+
     @include breakpoint(lg) {
+      > div {
+        width: 100%;
+      }
       display: flex;
       justify-content: space-between;
+      width: 100%;
     }
   }
 

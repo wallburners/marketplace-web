@@ -131,7 +131,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     return (
       <div className={style.containerTextAndLoader}>
         <Loader size={24} />
-        <Text>{translation.modalBuyBurn.status.pending}</Text>
+        <Text>{translation.transactionStatus.pending}</Text>
       </div>
     );
   }
@@ -139,7 +139,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     return (
       <div className={style.containerTextAndLoader}>
         <Loader size={24} />
-        <Text>{translation.modalBuyBurn.status.running}</Text>
+        <Text>{translation.transactionStatus.running}</Text>
       </div>
     );
   }
@@ -153,12 +153,12 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
         <div className={style.containerTextAndLoader}>
           <Loader size={24} />
           <Text>
-            {translation.modalBuyBurn.status.confirm(`${confirmationNumber}/${Constants.MIN_CONFIRMATION_NODES}`)}
+            {translation.transactionStatus.confirm(`${confirmationNumber}/${Constants.MIN_CONFIRMATION_NODES}`)}
           </Text>
         </div>
         {receipt && (
           <div>
-            <Text>{translation.modalBuyBurn.status.receipt}</Text>
+            <Text>{translation.transactionStatus.receipt}</Text>
           </div>
         )}
       </div>
@@ -168,7 +168,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   function renderSuccess() {
     return (
       <div>
-        <Text>{translation.modalBuyBurn.status.success}</Text>
+        <Text>{translation.modalBuyBurn.success}</Text>
         <div className={style.containerButtonSuccess}>
           <Button type="small" onClick={() => onSuccess(burn)}>
             {translation.button.close}

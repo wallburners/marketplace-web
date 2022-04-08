@@ -60,8 +60,23 @@ class BurnService {
     return response?.data;
   }
 
+  async getPrintFormats(burnId) {
+    let response = await Api().get(Routes.URL_PRINT_FORMATS(burnId));
+    return response?.data;
+  }
+
   async toggleShowOwner(burnId, visibility) {
     let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), { showowner: visibility });
+    return response?.data;
+  }
+
+  async orderSignedCopy(data, hash) {
+    let response = await Api().put(Routes.URL_PRINT_ORDER(hash), data);
+    return response?.data;
+  }
+
+  async getOrderStatus(hash) {
+    let response = await Api().get(Routes.URL_PRINT_ORDER(hash));
     return response?.data;
   }
 }

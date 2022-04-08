@@ -29,4 +29,6 @@ export default {
   URL_TRANSFER_BURN: id => API_URL + `/burntransfer/${id}`,
   URL_SHOWOWNER_BURN: id => API_URL + `/burnshowowner/${id}`,
   URL_LIKE_WORK: workId => API_URL + `/work/${workId}/like`,
+  URL_PRINT_FORMATS: burnId => API_URL + `/signedcopy/${burnId}`,
+  URL_PRINT_ORDER: txHash => API_URL + `/signedcopy/order/${txHash}`,
 };
