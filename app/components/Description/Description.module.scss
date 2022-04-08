@@ -13,11 +13,11 @@
   position: relative;
   .overlay {
     position: absolute;
-    z-index: 2;
+    z-index: 1;
     width: 100%;
   }
   .moreButton {
-    z-index: 4;
+    z-index: 1;
     position: absolute;
     bottom : -3px;
     right : 5px;
