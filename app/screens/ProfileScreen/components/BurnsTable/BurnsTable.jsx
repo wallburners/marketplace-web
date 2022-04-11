@@ -85,7 +85,7 @@ export default function BurnsTable() {
         <div className={style.emptyContainer}>
           <Text type="h4">{translation.profileBurnTable.noBurns}</Text>
           <div className={style.buttonContainer}>
-            <Button onClick={() => window.location='/'}>{translation.profileBurnTable.noBurnsButton}</Button>
+            <Button onClick={() => (window.location = "/")}>{translation.profileBurnTable.noBurnsButton}</Button>
           </div>
         </div>
       );
@@ -254,7 +254,7 @@ export default function BurnsTable() {
             {translation.sell}
           </ButtonWithDropdown.Item>
           <ButtonWithDropdown.Item onClick={() => setModalPrintBurnData({ work, edition, burn })}>
-            {translation.print}
+            {burn.signedcopytxhash ? translation.printStatus : translation.print}
           </ButtonWithDropdown.Item>
         </ButtonWithDropdown.Menu>
       </ButtonWithDropdown>
@@ -364,9 +364,7 @@ export default function BurnsTable() {
       {modalTransferBurnData && (
         <ModalTransferBurn burn={modalTransferBurnData} onClose={() => setModalTransferBurnData()} />
       )}
-      {modalPrintBurnData && (
-        <ModalPrintBurn {...modalPrintBurnData} onClose={() => setModalPrintBurnData()} />
-      )}
+      {modalPrintBurnData && <ModalPrintBurn {...modalPrintBurnData} onClose={() => setModalPrintBurnData()} />}
       {modalSellBurnData && (
         <ModalSellBurn
           {...modalSellBurnData}
