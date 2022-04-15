@@ -253,9 +253,6 @@ export default function BurnsTable() {
           <ButtonWithDropdown.Item onClick={() => setModalSellBurnData({ work, edition, burn })}>
             {translation.sell}
           </ButtonWithDropdown.Item>
-          <ButtonWithDropdown.Item onClick={() => setModalPrintBurnData({ work, edition, burn })}>
-            {burn.signedcopytxhash ? translation.printStatus : translation.print}
-          </ButtonWithDropdown.Item>
         </ButtonWithDropdown.Menu>
       </ButtonWithDropdown>
     );
