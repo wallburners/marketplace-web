@@ -46,6 +46,7 @@ const app = {
     { url: "/about_fr/", label: "A propos" },
     { url: "/contact_fr/", label: "contactez-nous" },
   ],
+  homeUrl: "/",
   message: {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
     formEthInput: "La saisie doit être numérique, séparée par des points",

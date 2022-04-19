@@ -3,10 +3,9 @@ import Image from "next/image";
 import { Constants } from "app/utils";
 import Logo from "app/assets/img/logo_wallburner.png";
 import LogoMobile from "app/assets/img/logo_wallburner_unowned.png";
-import Link from "next/link";
 import { Icon, Text } from "app/components";
 import { useEffect, useState } from "react";
-import { LanguageSwitch, Menu } from "./components";
+import { Menu } from "./components";
 import useTranslation from "i18n";
 
 const BG_COLOR = "rgba(0, 0, 0, 0)";
@@ -22,7 +21,7 @@ export default function Header({ mode = "" }) {
     if (token !== undefined) {
       document.cookie = `Authorization=${encodeURIComponent(token)};Path=/`;
     }
-    if (mode === 'fade') {
+    if (mode === "fade") {
       function onScroll() {
         let opacity = Math.min(window.scrollY / 100, 1);
         if (opacity > 0.3) {
@@ -34,19 +33,22 @@ export default function Header({ mode = "" }) {
       return () => window.removeEventListener("scroll", onScroll);
     }
   }, []);
-  let modeClass = '';
-  if (mode === 'grey') {
+  let modeClass = "";
+  if (mode === "grey") {
     modeClass = style.grey.toString();
-  } else if (mode == 'greyOnComputer') {
+  } else if (mode == "greyOnComputer") {
     modeClass = style.greyOnComputer.toString();
   }
 
   return (
     <>
       {showMenu && <Menu onClose={() => setShowMenu(false)} />}
-      <header className={`${style.container} ${mode === 'fade' && style.noFade} ${modeClass}`} style={{ backgroundColor }}>
+      <header
+        className={`${style.container} ${mode === "fade" && style.noFade} ${modeClass}`}
+        style={{ backgroundColor }}
+      >
         <div className={style.inner}>
-          <a className={style.containerLogo} href="/">
+          <a className={style.containerLogo} href={translation.homeUrl}>
             <div className={style.logoDesktop}>
               <Image src={Logo} layout="fill" objectFit="contain" objectPosition="bottom" />
             </div>

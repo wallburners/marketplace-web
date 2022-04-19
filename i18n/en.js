@@ -49,6 +49,7 @@ const app = {
     { url: "/about_en/", label: "About Wall Burners" },
     { url: "/contact_en/", label: "contact" },
   ],
+  homeUrl: "/home_en",
   message: {
     noMetaMask: "You must install Metamask to use Wall Burners",
     formEthInput: "Digits only, decimal separator is dot",
