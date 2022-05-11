@@ -15,7 +15,7 @@ const app = {
   burnsList: "Burn(s)",
   burnCount: c => "burn" + (c > 1 ? "s" : ""),
   backToWork: "Retourner à l'oeuvre",
-  seeBurnsList: "Voir le contenu du burn",
+  seeBurnsList: "Voir tout le contenu",
   mine: "Mine",
   onSale: "EN VENTE",
   rare: "Rare",
