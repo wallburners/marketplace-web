@@ -10,9 +10,24 @@
   &.selected {
     border-right : solid 5px $fire;
   }
-  .image {
-    object-fit: cover;
-
+  .artworkImageContainer {
+    position: relative;
+    .image {
+      object-fit: cover;
+    }
+    .editionsLabel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column-reverse;
+      text-align: center;
+      span {
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+    }
   }
   .informationContainer {
     width: 100%;

@@ -140,7 +140,9 @@ export default function WorkScreen({ work = {} }) {
               <div className={style.editionsWrapper}>
                 <div>
                   <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
-                    <Text type="h3">{translation.editions}</Text>
+                    <Text type="h3">
+                      {translation.editions(work.editions.length)}
+                    </Text>
                     {renderFirstEdition()}
                   </div>
                 </div>

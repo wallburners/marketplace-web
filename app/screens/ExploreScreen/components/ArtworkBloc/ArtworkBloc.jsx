@@ -44,12 +44,19 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
 
   return (
     <div className={`${style.container} ${activeWork && activeWork.id === work.id ? style.selected : ""}`}>
-      <div>
-        <Link href={`/work/${work.id}`}>
-          <a>
-            <img className={style.image} height={imageSize} width={imageSize} alt={work.name} src={work.img} />
-          </a>
-        </Link>
+      <div className={style.artworkImageContainer}>
+        <div>
+          <Link href={`/work/${work.id}`}>
+            <a>
+              <img className={style.image} height={imageSize} width={imageSize} alt={work.name} src={work.img} />
+            </a>
+          </Link>
+        </div>
+        <div className={style.editionsLabel}>
+          { work.editioncount && (
+            <Text>{translation.editionCount(work.editioncount)}</Text>
+          )}
+        </div>
       </div>
       <div className={style.informationContainer}>
         <div className={style.descriptionContainer}>
@@ -66,12 +73,12 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
             </div>
           </div>
           <div>
-            <Text type="mute">
+            <Text>
               {work.artists[0].name} - {Utils.toFullYear(work.timestamp)}
             </Text>
           </div>
           {work.left >0 && (
-            <Text type="mute">
+            <Text>
               {work.left}/{work.total} {translation.burnAvailable(work.left)} 
             </Text>
           )}

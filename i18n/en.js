@@ -6,7 +6,10 @@ const app = {
   logout: "Sign out",
   gallery: "Gallery",
   share: "Share",
-  editions: "Burns from this artwork",
+  // Work page
+  editions: c => c + " Edition" + (c > 1 ? "s" : ""),
+  // List page
+  editionCount: c => c + " edition" + (c > 1 ? "s" : ""),
   buy: "Buy",
   editionBuy: "View full content - Buy",
   transfer: "Transfer",

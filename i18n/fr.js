@@ -5,7 +5,10 @@ const app = {
   logout: "Se déconnecter",
   gallery: "Gallerie",
   share: "Partager",
-  editions: "Les burns de cette oeuvre",
+  // Work page
+  editions: c => c + " Edition" + (c > 1 ? "s" : ""),
+  // List page
+  editionCount: c => c + " édition" + (c > 1 ? "s" : ""),
   buy: "Acheter",
   editionBuy: "Voir tout le contenu - Acheter",
   transfer: "Transférer",
