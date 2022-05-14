@@ -16,7 +16,10 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
             <ButtonLike workId={work.id} likecount={work.likecount || 0}
                         userliked={work.userliked} border={false} />
           </div>
-          <Text type="h4">{translation.whitelisted}</Text>
+          <Text type="h4" color="fire" linkTo={`/work/${work.id}`}>
+            {translation.whitelisted}
+            &nbsp;<span className={style.angleRight}>&gt;&gt;</span>
+          </Text>
         </div>
       );
     } else if (work.droptimestamp) {
