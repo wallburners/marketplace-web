@@ -43,6 +43,15 @@ export default function EditionBloc({ right = false, work, edition }) {
     );
   }
   
+  function renderPrice() {
+    if (work.whitelisted) {
+      return (<>
+        <Text type="h3" color="fire">{edition.pricetag}&nbsp;</Text>
+        <Text type="h4" color="fire">{translation.whitelistPrice}</Text>
+      </>);
+    }
+    return <Text type="h3">{edition.pricetag}</Text>;
+  }
   function renderInfo() {
     if (work.droptimestamp) {
       return (
@@ -54,7 +63,7 @@ export default function EditionBloc({ right = false, work, edition }) {
       <div className={style.infoContainer}>
         <Link href={`/edition/${edition.id}`}>
           <a>
-            <Text type="h3">{edition.pricetag}</Text>
+            {renderPrice()}
             <div className={style.info}>
               {renderFlag()}
               {renderAvailability()}

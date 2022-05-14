@@ -20,6 +20,7 @@ const app = {
   burnCount: c => "burn" + (c > 1 ? "s" : ""),
   backToWork: "Back to work",
   seeBurnsList: "View full content",
+  whitelistPrice: "Whitelist price",
   mine: "Mine",
   onSale: "FOR SALE",
   rare: "Rare",
