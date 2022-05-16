@@ -86,7 +86,11 @@
       }
     }
     .burningInContainer {
-      text-align: right;
+      display: flex;
+      justify-content: space-between;
+      :last-child {
+        text-align: right;
+      }
     }
   }
 }

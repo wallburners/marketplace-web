@@ -25,12 +25,10 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
     } else if (work.droptimestamp) {
       return (
         <div className={style.burningInContainer}>
-          <div>
-            <Text type="h5" color="orange">
-              {translation.burningIn.text}
-            </Text>
-          </div>
-          <Text type="h4">{Utils.countdownFromNowToDate(work.droptimestamp).fancyText}</Text>;
+          <Text type="h4" color="orange">
+            {translation.burningIn.text}
+          </Text>
+          <Text type="h4">{Utils.countdownFromNowToDate(work.droptimestamp).fancyText}</Text>
         </div>
       );
     }
@@ -57,7 +55,9 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
         </div>
         <div className={style.editionsLabel}>
           { work.editioncount && (
-            <Text>{translation.editionCount(work.editioncount)}</Text>
+            <Text type="small">
+              {translation.editionCount(work.editioncount)}
+            </Text>
           )}
         </div>
       </div>
