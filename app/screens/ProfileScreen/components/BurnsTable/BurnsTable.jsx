@@ -149,7 +149,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.purchasePrice}
             </Text>
-            <Text>{computePrice(burn.purchasePrice)}</Text>
+            <Text>{computePrice(burn.purchaseprice)}</Text>
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -179,7 +179,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.purchasePrice}
             </Text>
-            <Text>{computePrice(burn.purchasePrice)}</Text>
+            <Text>{computePrice(burn.purchaseprice)}</Text>
           </div>
           <div>
             <Text type="h5" color="grey">
