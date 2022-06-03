@@ -64,7 +64,7 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
           {qrCodeData && (
             <img
               className={style.image}
-              src={`https://qrickit.com/api/qr.php?d=${encodeURIComponent(qrCodeData)}&qrsize=256`}
+              src={`/api/v2/qr?d=${encodeURIComponent(qrCodeData)}&qrsize=256`}
             />
           )}
         </div>
