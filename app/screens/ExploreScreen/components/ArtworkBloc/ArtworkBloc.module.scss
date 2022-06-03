@@ -37,6 +37,10 @@
   }
   .descriptionContainer {
     padding : 5px 10px;
+    &:hover {
+      text-decoration: underline;
+      color: $white;
+    }
     h3 {
       cursor: pointer;
     }

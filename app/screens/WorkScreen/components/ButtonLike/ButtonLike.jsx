@@ -15,7 +15,8 @@ export default function ButtonLike({ likecount, workId, userliked=false }) {
   useEffect(() => {
   }, [user]);
 
-  async function handleOnLike() {
+  async function handleOnLike(event) {
+    event.preventDefault();
     if (user?.id) {
       try {
         if (like.userliked) {
