@@ -17,7 +17,7 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
           console.debug(qrCode);
           let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
           if (isIOS) {
-            return (window.location = "/transfer/" + encodeURIComponent(qrCode));
+            return (window.location = `https://xfer.${location.hostname}/transfer/${encodeURIComponent(qrCode)}`);
           }
           return setQrCodeData(qrCode);
         } catch (error) {
