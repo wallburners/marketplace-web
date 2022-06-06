@@ -1,24 +1,23 @@
-import { Loader, Modal, Text } from "app/components/index";
+import { Loader, Modal, Text, Button } from "app/components/index";
 import style from "./ModalTransferBurn.module.scss";
 import { useEffect, useState } from "react";
 import { burnService } from "app/services";
+import { Routes } from "app/utils";
 import useTranslation from "i18n";
 
 export default function ModalTransferBurn({ burn, transferPage = false, payload, onClose }) {
   const [qrCodeData, setQrCodeData] = useState(payload);
   const [error, setError] = useState();
   const translation = useTranslation();
+  const [isIOS, setIOS] = useState(false);
 
   useEffect(() => {
+    setIOS(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream);
     if (!qrCodeData) {
       (async function () {
         try {
           let qrCode = await burnService.transfer(burn.id);
           console.debug(qrCode);
-          let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-          if (isIOS) {
-            return (window.location = `https://xfer.${location.hostname}/transfer/${encodeURIComponent(qrCode)}`);
-          }
           return setQrCodeData(qrCode);
         } catch (error) {
           console.error("Can't transfer burn", error);
@@ -29,16 +28,37 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
   }, []);
 
   function handleOnClose() {
+    console.log(`${location.origin.replace('xfer.', '')}/me`);
     if (transferPage) {
-      return (window.location = "/me");
+      return (window.location = `${location.origin.replace('xfer.', '')}/me`);
     }
     return onClose();
+  }
+  function universalLink(qrCodeData) {
+    return `${location.protocol}//xfer.${location.host}/transfer/${encodeURIComponent(qrCodeData)}`;
   }
 
   return (
     <Modal onClose={handleOnClose} title={translation.modalTransferBurn.title}>
       <div className={style.container}>
+        { isIOS && qrCodeData && !transferPage && (
+          <div className={style.transferOnThisDevice}>
+            <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
+            <div>
+              <Button linkTo={`${universalLink(qrCodeData)}`} >
+                <Text>
+                  {translation.modalTransferBurn.transferOnThisDevice}
+                </Text>
+              </Button>
+            </div>
+          </div>
+        )}
         <div className={style.containerLeft}>
+          { isIOS && qrCodeData && !transferPage && (
+            <div>
+              <Text>{translation.modalTransferBurn.ifAppNotInstalled}</Text>
+            </div>
+          )}
           <div>
             <Text type="h5">{translation.modalTransferBurn.step} 1</Text>
             <div>
@@ -64,7 +84,7 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
           {qrCodeData && (
             <img
               className={style.image}
-              src={`/api/v2/qr?d=${encodeURIComponent(qrCodeData)}&s=256`}
+              src={`${Routes.API_URL}/qr?d=${encodeURIComponent(qrCodeData)}&s=256`}
             />
           )}
         </div>

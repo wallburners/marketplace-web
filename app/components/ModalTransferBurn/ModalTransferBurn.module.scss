@@ -13,6 +13,16 @@
 
   margin-top: 50px;
 
+  .transferOnThisDevice {
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    > div {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
   .containerLeft {
     > div {
       margin : 20px 0;

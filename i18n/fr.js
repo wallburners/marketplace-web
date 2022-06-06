@@ -69,10 +69,13 @@ const app = {
   modalTransferBurn: {
     title: "Transférer sur un device",
     step: "Etape",
-    step1: "Télécharger l’application Wallburner sur l'Apple Store",
+    step1: "Télécharger l’application Wall Burners sur l'Apple Store",
     step2: "Ouvrir le scanner de QR code sur votre application",
     step3: "Scanner le QR code ci-dessous",
     error: "Une erreur est survenue, veuillez réitérer la procédure de transfer.",
+    ifAppInstalled: "Si l'application Wall Burners est installée, vous pouvez :",
+    transferOnThisDevice: "Le transférer sur ce device",
+    ifAppNotInstalled: "Pour le transférer sur un autre device :",
   },
   modalStopSellBurn: {
     title: "Souhaitez vous Retirer votre burn de la vente ? ",
