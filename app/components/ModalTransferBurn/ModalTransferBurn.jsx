@@ -34,8 +34,21 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
     }
     return onClose();
   }
+
   function universalLink(qrCodeData) {
     return `${location.protocol}//xfer.${location.host}/transfer/${encodeURIComponent(qrCodeData)}`;
+  }
+
+  function handleTransferButton() {
+    const link = universalLink(qrCodeData);
+    window.setTimeout(() => {
+      //  If we are still here it means the transfer link worked and we should
+      // close the modal. Just closing the modal leaves Metamask in an unstable
+      // state, so we actually reload the page. See #104 for a reproduction
+      // scenario.
+      window.location.reload();
+    }, 500);
+    return (window.location = link);
   }
 
   return (
@@ -45,7 +58,7 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
           <div className={style.transferOnThisDevice}>
             <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
             <div>
-              <Button linkTo={`${universalLink(qrCodeData)}`} >
+              <Button onClick={handleTransferButton} >
                 <Text>
                   {translation.modalTransferBurn.transferOnThisDevice}
                 </Text>
