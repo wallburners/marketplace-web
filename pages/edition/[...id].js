@@ -41,7 +41,7 @@ export default function Edition({ work, edition }) {
     <>
       <Header
         title={translation.seo.edition.title(work.name, rarenessCommaSeparated)}
-        description={translation.seo.edition.description(work.name, rarenessCommaSeparated, work.artists[0].name)}
+        description={translation.seo.edition.description(work.name, rarenessCommaSeparated, work.artists?.[0]?.name ?? '')}
         imageUrl={edition.img}
       />
       <EditionScreen edition={edition} work={work} />
