@@ -175,7 +175,9 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.artist}
             </Text>
-            <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
+            { work.artists[0] && (
+              <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
+            )}
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -215,7 +217,9 @@ export default function BurnsTable() {
           <div className={style.firstTdDescription}>{renderFirstTdDescription({ work, edition, burn })}</div>
         </td>
         <td className={style.td}>
-          <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
+          { work.artists[0] && (
+            <Text linkTo={`/artist/${work.artists[0].id}`}>{work.artists[0].name}</Text>
+          )}
         </td>
         <td className={style.td}>
           <Text type="bold">{computePrice(burn.purchaseprice)}</Text>
