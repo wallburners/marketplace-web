@@ -82,7 +82,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
                   {work.artists[0].name} - {Utils.toFullYear(work.timestamp)}
                 </Text>
               </div>
-              {work.left >0 && (
+              {work.droptimestamp === undefined && (
                 <Text>
                   {work.left}/{work.total} {translation.burnAvailable(work.left)} 
                 </Text>
