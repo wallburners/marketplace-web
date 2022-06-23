@@ -38,9 +38,15 @@
       display: block;
       text-align: center;
     }
+    > div:last-child {
+      display: none;
+    }
     @include breakpoint(lg) {
       display: flex;
       justify-content: space-between;
+      > div:last-child {
+        display: flex;
+      }
     }
   }
 
