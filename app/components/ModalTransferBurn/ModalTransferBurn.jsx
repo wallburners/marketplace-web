@@ -54,7 +54,7 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
   return (
     <Modal onClose={handleOnClose} title={translation.modalTransferBurn.title}>
       <div className={style.container}>
-        { isIOS && qrCodeData && !transferPage && (
+        { isIOS && qrCodeData && (
           <div className={style.transferOnThisDevice}>
             <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
             <div>
@@ -67,9 +67,9 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
           </div>
         )}
         <div className={style.containerLeft}>
-          { isIOS && qrCodeData && !transferPage && (
-            <div>
-              <Text>{translation.modalTransferBurn.ifAppNotInstalled}</Text>
+          { isIOS && qrCodeData && (
+            <div className={style.centerContainer}>
+              <Text type="h4">{translation.modalTransferBurn.ifAppNotInstalled}</Text>
             </div>
           )}
           <div>

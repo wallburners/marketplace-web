@@ -76,9 +76,10 @@ const app = {
     step2: "Open the QR code scanner in the application",
     step3: "Scan this QR code",
     error: "There was an error, please try again.",
-    ifAppInstalled: "If the Wall Burners application is installed, you can",
-    transferOnThisDevice: "Transfer this burn on this device",
-    ifAppNotInstalled: "You can always transfer to another device",
+    ifAppInstalled: "Requires Wall Burners Reader application",
+    transferOnThisDevice: "Transfer on this device",
+    ifAppNotInstalled: "To transfer to another device",
+    appNotInstalled: "Application Wall Burners not installed. Please install.",
   },
   modalStopSellBurn: {
     title: "Do you wish to stop your burn sale ?",
