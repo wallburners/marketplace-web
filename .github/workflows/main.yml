@@ -44,7 +44,7 @@ jobs:
 
       - name: Push latest to Docker Hub
         run: |
-          docker login -uantoinewallburners -p${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+          echo ${{ secrets.DOCKERHUB_ACCESS_TOKEN }} | docker login -uantoinewallburners --password-stdin
           docker tag wallburners/marketplace-web:latest antoinewallburners/marketplace-web:latest
           docker push antoinewallburners/marketplace-web:latest
       - name: Push version to Docker Hub
