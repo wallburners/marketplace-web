@@ -9,6 +9,7 @@ export { default as ButtonWithIcon } from "./ButtonWithIcon/ButtonWithIcon";
 export { default as ButtonWithDropdown } from "./ButtonWithDropdown/ButtonWithDropdown";
 export { default as Button } from "./Button/Button";
 export { default as Modal } from "./Modal/Modal";
+export { default as ModalBuyBurn } from "./ModalBuyBurn/ModalBuyBurn";
 export { default as ModalTransferBurn } from "./ModalTransferBurn/ModalTransferBurn";
 export { default as Icon } from "./Icon/Icon";
 export { default as MineLabel } from "./MineLabel/MineLabel";

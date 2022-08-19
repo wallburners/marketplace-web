@@ -17,6 +17,10 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
   const translation = useTranslation();
+  //  Depending whether we are buying a specific burn (burn and edition exist)
+  // or an unrevealed one (only work set)
+  const img = edition ? edition.img : work.img;
+  const pricetag = burn ? burn.pricetag : work.pricetag;
 
   async function handleOnCreateCollector(event) {
     event.preventDefault();
@@ -34,7 +38,19 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     setClosable(false);
     try {
       setTransactionStatus("PENDING");
-      let prepare = await burnService.prepareBuy(edition.id, burn.rank, burn.price.toString());
+      let prepare;
+      if (burn) {
+        // Normal burn purchase
+        prepare = await burnService.prepareBuy(
+          edition.id,
+          burn.rank,
+        );
+      } else {
+        prepare = await burnService.prepareUnrevealedBuy(
+          work.id,
+          work.prerevealprice,
+        );
+      }
 
       prepare.buyCall
         .send(prepare.payload)
@@ -71,18 +87,18 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
         <>
           <div className={style.containerBurn}>
             <div className={style.containerImage}>
-              <Image src={edition.img} layout="responsive" width={200} height={200} objectFit={"contain"} />
+              <Image src={img} layout="responsive" width={200} height={200} objectFit={"contain"} />
             </div>
             <div className={style.containerText}>
               <Text type="h3">{work.name}</Text>
-              <Text>N°{burn.rank}</Text>
+              { burn && <Text>N°{burn.rank}</Text> }
             </div>
           </div>
           <hr />
           <div className={style.containerPrice}>
             <Text>TOTAL</Text>
             <div>
-              <Text type="h3">{burn.pricetag}</Text>
+              <Text type="h3">{pricetag}</Text>
             </div>
           </div>
           <hr />
@@ -108,7 +124,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     return (
       <div className={style.containerButton}>
         <Button onClick={handleBuyBurn} type="small">
-          Confirmer l'achat
+          {translation.modalBuyBurn.confirm}
         </Button>
       </div>
     );
@@ -191,9 +207,8 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>
-          {/*<Lottie loop animationData={lottieJson} play className={style.lottie} />*/}
           <div className={style.containerImage}>
-            <Image src={edition.img} layout="responsive" width={200} height={200} objectFit="contain" />
+            <Image src={img} layout="responsive" width={200} height={200} objectFit="contain" />
           </div>
           {renderStatus()}
         </div>

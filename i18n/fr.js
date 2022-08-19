@@ -10,6 +10,10 @@ const app = {
   // List page
   editionCount: c => c + " édition" + (c > 1 ? "s" : ""),
   buy: "Acheter",
+  outOf: "parmi",
+  unrevealed: {
+    buy: "Acheter au sort",
+  },
   editionBuy: "Voir tout le contenu - Acheter",
   transfer: "Transférer",
   sell: "Vendre",
@@ -98,6 +102,7 @@ const app = {
   },
   modalBuyBurn: {
     title: "Compléter l'achat",
+    confirm: "Confirmer l'achat",
     error: "Une erreur est survenue : ",
     errors: {
       "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",

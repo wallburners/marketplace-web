@@ -11,6 +11,10 @@ const app = {
   // List page
   editionCount: c => c + " edition" + (c > 1 ? "s" : ""),
   buy: "Buy",
+  outOf: "out of",
+  unrevealed: {
+    buy: "Draw",
+  },
   editionBuy: "View full content - Buy",
   transfer: "Transfer",
   sell: "Sell",
@@ -101,6 +105,7 @@ const app = {
   },
   modalBuyBurn: {
     title: "Complete the purchase",
+    confirm: "Confirm purchase",
     error: "There was an error : ",
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction.",

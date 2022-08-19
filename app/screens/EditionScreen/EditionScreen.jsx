@@ -1,7 +1,16 @@
 import style from "./EditionScreen.module.scss";
-import { Button, BurningIn, Description, EditionFlag, Header, Icon,
-         ImageWithVisualizer, Text } from "app/components";
-import { BurnBloc, ModalBuyBurn, Slider } from "./components";
+import {
+  Button,
+  BurningIn,
+  Description,
+  EditionFlag,
+  Header,
+  Icon,
+  ImageWithVisualizer,
+  ModalBuyBurn,
+  Text
+} from "app/components";
+import { BurnBloc, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";

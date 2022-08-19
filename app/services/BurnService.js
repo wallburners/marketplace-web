@@ -19,9 +19,37 @@ class BurnService {
         from: buyer,
         value: price,
       });
-      return { buyCall, payload: { from: buyer, value: price, gas: gasEstimate } };
+      return {
+        buyCall,
+        payload: { from: buyer, value: price, gas: gasEstimate },
+      };
     } catch (error) {
-      console.error("Can't buy burn", error);
+      console.error("Can't buy regular burn", error);
+      throw error;
+    }
+  }
+
+  async prepareUnrevealedBuy(workId, burnRank) {
+    try {
+      const contract = new Web3.eth.Contract(
+        WB.abi,
+        Constants.WB_CONTRACT_ADDRESS,
+      );
+      const buyer = await userService.getCurrentWalletAddress();
+      const { data: { price, params } } = await Api().get(
+        Routes.URL_UNREVEALED_BURN_PURCHASE_TOKEN(workId),
+      );
+      const buyCall = contract.methods.buyAtPrice(...params);
+      const gasEstimate = await buyCall.estimateGas({
+        from: buyer,
+        value: price,
+      });
+      return {
+        buyCall,
+        payload: { from: buyer, value: price, gas: gasEstimate },
+      };
+    } catch (error) {
+      console.error("Can't buy unrevealed burn", error);
       throw error;
     }
   }
