@@ -76,15 +76,15 @@ class BurnService {
     }
   }
 
-  async transfer(burnId) {
-    let response = await Api().put(Routes.URL_TRANSFER_BURN(burnId));
+  async transfer(editionId, rank, nftId) {
+    let response = await Api().put(Routes.URL_TRANSFER_BURN(editionId, rank));
     let account = await userService.getCurrentWalletAddress();
     let signed = await Web3.eth.personal.sign(response.data.hostnonce, account, "");
-    return response.data.hostnonce + "-" + signed + "-" + burnId;
+    return response.data.hostnonce + "-" + signed + "-" + nftId;
   }
 
-  async removeAssociatedDevice(burnId) {
-    let response = await Api().delete(Routes.URL_TRANSFER_BURN(burnId));
+  async removeAssociatedDevice(editionId, rank) {
+    let response = await Api().delete(Routes.URL_TRANSFER_BURN(editionId, rank));
     return response?.data;
   }
 
@@ -93,8 +93,8 @@ class BurnService {
     return response?.data;
   }
 
-  async toggleShowOwner(burnId, visibility) {
-    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), { showowner: visibility });
+  async toggleShowOwner(editionId, rank, visibility) {
+    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(editionId, rank), { showowner: visibility });
     return response?.data;
   }
 

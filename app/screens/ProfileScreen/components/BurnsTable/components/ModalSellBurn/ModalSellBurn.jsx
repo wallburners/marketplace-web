@@ -6,7 +6,7 @@ import { burnService } from "app/services";
 import useTranslation from "i18n";
 import { Web3 } from "app/utils";
 
-export default function ModalSellBurn({ edition, burn, onSuccess, onClose }) {
+export default function ModalSellBurn({ myburn, onSuccess, onClose }) {
   const [data, setData] = useState({});
   const [formIsOnError, setFormIsOnError] = useState(false);
   const translation = useTranslation();
@@ -14,7 +14,11 @@ export default function ModalSellBurn({ edition, burn, onSuccess, onClose }) {
   async function handleOnPutOnSale(event) {
     event.preventDefault();
     try {
-      let burnPrice = await burnService.putOnSale(edition.id, burn.rank, data.amount);
+      let burnPrice = await burnService.putOnSale(
+        myburn.editionid,
+        myburn.rank,
+        data.amount,
+      );
       onSuccess(burnPrice);
     } catch (error) {
       console.error("Can't put burn on sale", error.response);
@@ -35,7 +39,12 @@ export default function ModalSellBurn({ edition, burn, onSuccess, onClose }) {
           <div>
             <div className={style.sellFormContainer}>
               <SellBurnForm
-                initialState={{ amount: Web3.utils.fromWei(burn.price?.toString() || "", "ether") }}
+                initialState={{
+                  amount: Web3.utils.fromWei(
+                    myburn.price?.toString() || "",
+                    "ether",
+                  ),
+                }}
                 onChange={setData}
                 onError={setFormIsOnError}
               />

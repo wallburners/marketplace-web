@@ -5,7 +5,7 @@ import { burnService } from "app/services";
 import { Routes } from "app/utils";
 import useTranslation from "i18n";
 
-export default function ModalTransferBurn({ burn, transferPage = false, payload, onClose }) {
+export default function ModalTransferBurn({ myburn, transferPage = false, payload, onClose }) {
   const [qrCodeData, setQrCodeData] = useState(payload);
   const [error, setError] = useState();
   const translation = useTranslation();
@@ -16,7 +16,11 @@ export default function ModalTransferBurn({ burn, transferPage = false, payload,
     if (!qrCodeData) {
       (async function () {
         try {
-          let qrCode = await burnService.transfer(burn.id);
+          let qrCode = await burnService.transfer(
+            myburn.editionid,
+            myburn.rank,
+            myburn.nftid,
+          );
           console.debug(qrCode);
           return setQrCodeData(qrCode);
         } catch (error) {

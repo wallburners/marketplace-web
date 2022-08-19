@@ -13,7 +13,7 @@ const MODES = {
   SUMMARY: "SUMMARY",
 };
 
-export default function ModalPrintBurn({ edition, burn, work, onClose }) {
+export default function ModalPrintBurn({ myburn, work, onClose }) {
   const { user } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
@@ -68,7 +68,8 @@ export default function ModalPrintBurn({ edition, burn, work, onClose }) {
 
   async function onTransactionHashReady(hash) {
     let formattedData = {
-      burnid: burn.id,
+      contract: myburn.contractaddr,
+      burnid: myburn.nftid,
       address: {
         fullname: data.firstname + " " + data.lastname,
         street1: data.street1,
@@ -92,7 +93,10 @@ export default function ModalPrintBurn({ edition, burn, work, onClose }) {
   }
 
   async function load() {
-    let formats = await burnService.getPrintFormats(burn.id);
+    let formats = await burnService.getPrintFormats(
+      myburn.contractaddr,
+      myburn.nftid,
+    );
     if (formats?.length) {
       setData({ ...data, format: formats[0] });
     }
@@ -102,8 +106,8 @@ export default function ModalPrintBurn({ edition, burn, work, onClose }) {
         return format;
       })
     );
-    if (burn.signedcopytxhash) {
-      let orderStatus = await burnService.getOrderStatus(burn.signedcopytxhash);
+    if (myburn.signedcopytxhash) {
+      let orderStatus = await burnService.getOrderStatus(myburn.signedcopytxhash);
       if (orderStatus) {
         setMode(MODES.SUMMARY);
         setData({ ...data, orderStatus });
@@ -234,18 +238,18 @@ export default function ModalPrintBurn({ edition, burn, work, onClose }) {
 
   function renderIdle() {
     if (transactionStatus === "IDLE") {
-      if (burn.signedcopytxhash) {
+      if (myburn.signedcopytxhash) {
         return renderPrintInProgress();
       }
       return (
         <>
           <div className={style.containerBurn}>
             <div className={style.containerImage}>
-              <Image src={edition.img} layout="responsive" width={200} height={200} objectFit={"contain"} />
+              <Image src={myburn.img} layout="responsive" width={200} height={200} objectFit={"contain"} />
             </div>
             <div className={style.containerText}>
               <Text type="h3">{work.name}</Text>
-              <Text>N°{burn.rank}</Text>
+              <Text>N°{myburn.rank}</Text>
             </div>
             {mode === MODES.SUMMARY && (
               <Text type="h2">{Web3.utils.fromWei(data.format.price?.toString() || "", "ether")} ETH</Text>
@@ -340,7 +344,7 @@ export default function ModalPrintBurn({ edition, burn, work, onClose }) {
         <div className={style.containerStatus}>
           {/*<Lottie loop animationData={lottieJson} play className={style.lottie} />*/}
           <div className={style.containerImage}>
-            <Image src={edition.img} layout="responsive" width={200} height={200} objectFit="contain" />
+            <Image src={myburn.img} layout="responsive" width={200} height={200} objectFit="contain" />
           </div>
           {renderStatus()}
         </div>
