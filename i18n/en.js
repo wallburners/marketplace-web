@@ -88,7 +88,7 @@ const app = {
   modalStopSellBurn: {
     title: "Do you wish to stop your burn sale ?",
     description:
-      "As soon as you confirm, your burn will be stop being available for sale. You can put it back on sale whenever you want.",
+      "As soon as you confirm, your burn will stop being available for sale. You can put it back on sale whenever you want.",
   },
   modalPrintBurn: {
     title: "Print",
