@@ -106,6 +106,7 @@ const app = {
   modalBuyBurn: {
     title: "Complete the purchase",
     confirm: "Confirm purchase",
+    createAccountAndConfirm: "Create account and confirm purchase",
     error: "There was an error : ",
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction.",

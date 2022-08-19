@@ -9,7 +9,7 @@ import {
   Container,
   Description,
   Header,
-  ModalBuyBurn,
+  PurchaseUnrevealedBloc,
   Tag,
   Text,
 } from "app/components";
@@ -23,7 +23,6 @@ export default function WorkScreen({ work = {} }) {
   const [stickyTop, setStickyTop] = useState(STICKY_TOP);
   const [minIndexRightColumn, setMinIndexRightColumn] = useState(work.droptimestamp ? 0 : 1);
   const [showModalShare, setShowModalShare] = useState(false);
-  const [showModalBuy, setShowModalBuy] = useState(false);
   const stickyColumnRef = useRef();
   const translation = useTranslation();
 
@@ -72,54 +71,9 @@ export default function WorkScreen({ work = {} }) {
     );
   }
 
-  function handleOnClickBuy() {
-    work.left -= 1;
-    setShowModalBuy(true);
-  }
-
-  function onUnrevealedBurnBought() {
-    setShowModalBuy(false);
-  }
-
-  function renderPurchaseUnrevealed() {
-    if (work.revealtimestamp > 0) {
-      const countPerRareness = work.editions?.map((e) => (
-        `${e.total} ${translation[e.rarenesscode?.toLowerCase()]}`
-      )).join(', ');
-      return (<div className={style.purchaseSummary}>
-        <div className={style.available}>
-          <Text>
-            {work.left === 0 && (<>
-              All burns sold. Reveal on {work.revealtimestamp}
-            </>)}
-            {work.left > 0 && (<>
-              {work.left} {translation.burnCount(work.left)} {translation.burnAvailable(work.left)}
-              {} {translation.outOf} {countPerRareness}
-            </>)}
-          </Text>
-        </div>
-        <div>
-          <Button stretch type="small"
-                  onClick={() => handleOnClickBuy()}>
-            {translation.unrevealed.buy} - {work.pricetag}
-          </Button>
-        </div>
-      </div>);
-    } else {
-      return <></>;
-    }
-  }
-
   return (
     <>
       {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
-      {showModalBuy && (
-        <ModalBuyBurn
-          work={work}
-          onClose={() => setShowModalBuy(false)}
-          onSuccess={onUnrevealedBurnBought}
-        />
-      )}
       <BackgroundWithOverlay image={work.img}>
         <Header mode="fade" />
         <Container>
@@ -183,7 +137,7 @@ export default function WorkScreen({ work = {} }) {
             </Description>
           </div>
           <hr />
-          { renderPurchaseUnrevealed() }
+          <PurchaseUnrevealedBloc work={ work } />
           <div className={style.editionsContainer}>
             {work.editions?.length && (
               <div className={style.editionsWrapper}>

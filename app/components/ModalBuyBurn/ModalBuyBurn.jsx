@@ -2,25 +2,48 @@ import { Button, Loader, Modal, Text } from "app/components";
 import style from "./ModalBuyBurn.module.scss";
 import { burnService, userService } from "app/services";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Constants } from "app/utils";
 import { CreateCollectorForm } from "app/forms";
+import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 
-export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm, onClose, onSuccess }) {
-  const { setUser } = useAuth();
+export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }) {
+  const { user, setUser } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [collectorData, setCollectorData] = useState();
+  const [showCollectorForm, setShowCollectorForm] = useState(false);
   const [closable, setClosable] = useState(true);
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
   const translation = useTranslation();
+  const { isMetaMaskInstalled } = useMetaMask();
   //  Depending whether we are buying a specific burn (burn and edition exist)
   // or an unrevealed one (only work set)
   const img = edition ? edition.img : work.img;
   const pricetag = burn ? burn.pricetag : work.pricetag;
+
+  async function load() {
+    if (user?.id === undefined) {
+      try {
+        await isMetaMaskInstalled();
+        let login = await userService.login();
+        setUser(login);
+      } catch (error) {
+        if (error.message === userService.NO_COLLECTOR) {
+          setShowCollectorForm(true);
+        } else if (error.message === userService.NO_METAMASK) {
+          alert(translation.message.noMetaMask);
+        }
+      }
+    }
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleOnCreateCollector(event) {
     event.preventDefault();
@@ -109,14 +132,16 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   }
 
   function renderIdleFooter() {
-    if (displayCollectorForm) {
+    if (showCollectorForm) {
       return (
         <form onSubmit={handleOnCreateCollector}>
           <div className={style.containerCreateCollectorForm}>
             <CreateCollectorForm onChange={data => setCollectorData(data)} />
           </div>
           <div className={style.containerButton}>
-            <Button type="large">Créer un compte & confirmer l'achat</Button>
+            <Button type="large">
+              {translation.modalBuyBurn.createAccountAndConfirm}
+            </Button>
           </div>
         </form>
       );
@@ -202,7 +227,8 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     );
   }
 
-  return (
+  const showModal = user?.id || showCollectorForm;
+  return (<>{ showModal &&
     <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
@@ -214,5 +240,5 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
         </div>
       )}
     </Modal>
-  );
+  }</>);
 }

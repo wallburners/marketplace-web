@@ -24,3 +24,4 @@ export { default as SocialButtons } from "./SocialButtons/SocialButtons";
 export { default as Visualizer } from "./Visualizer/Visualizer";
 export { default as BurningIn } from "./BurningIn/BurningIn";
 export { default as InputSelect } from "./InputSelect/InputSelect";
+export { default as PurchaseUnrevealedBloc } from "./PurchaseUnrevealedBloc/PurchaseUnrevealedBloc";
