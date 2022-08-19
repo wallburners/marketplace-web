@@ -290,12 +290,16 @@ export default function BurnsTable() {
       return (
         <table className={style.table}>
           <thead>
-            <th>{translation.profileBurnTable.artwork}</th>
-            <th>{translation.profileBurnTable.artist}</th>
-            <th>{translation.profileBurnTable.purchasePrice}</th>
-            <th>{translation.profileBurnTable.device}</th>
-            <th className={style.center}>{translation.profileBurnTable.visibility}</th>
-            <th className={style.center}>{translation.actions}</th>
+            <tr>
+              <th>{translation.profileBurnTable.artwork}</th>
+              <th>{translation.profileBurnTable.artist}</th>
+              <th>{translation.profileBurnTable.purchasePrice}</th>
+              <th>{translation.profileBurnTable.device}</th>
+              <th className={style.center}>
+                {translation.profileBurnTable.visibility}
+              </th>
+              <th className={style.center}>{translation.actions}</th>
+            </tr>
           </thead>
           <tbody>
             {myBurnsList.map((myburn, index) => (
@@ -323,12 +327,14 @@ export default function BurnsTable() {
       return (
         <table className={style.table}>
           <thead>
-            <th>{translation.profileBurnTable.artwork}</th>
-            <th>{translation.profileBurnTable.artist}</th>
-            <th>{translation.profileBurnTable.purchasePrice}</th>
-            <th>{translation.profileBurnTable.salePrice}</th>
-            <th>{translation.profileBurnTable.dateSale}</th>
-            <th className={style.center}>Actions</th>
+            <tr>
+              <th>{translation.profileBurnTable.artwork}</th>
+              <th>{translation.profileBurnTable.artist}</th>
+              <th>{translation.profileBurnTable.purchasePrice}</th>
+              <th>{translation.profileBurnTable.salePrice}</th>
+              <th>{translation.profileBurnTable.dateSale}</th>
+              <th className={style.center}>Actions</th>
+            </tr>
           </thead>
           <tbody>
             {myBurnsList.map((myburn, index) => {
