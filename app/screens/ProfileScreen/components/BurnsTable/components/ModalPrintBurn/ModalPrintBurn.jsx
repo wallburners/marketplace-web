@@ -94,8 +94,8 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
 
   async function load() {
     let formats = await burnService.getPrintFormats(
-      myburn.contractaddr,
-      myburn.nftid,
+      myburn.editionid,
+      myburn.rank,
     );
     if (formats?.length) {
       setData({ ...data, format: formats[0] });

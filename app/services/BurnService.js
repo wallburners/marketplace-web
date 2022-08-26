@@ -88,8 +88,8 @@ class BurnService {
     return response?.data;
   }
 
-  async getPrintFormats(burnId) {
-    let response = await Api().get(Routes.URL_PRINT_FORMATS(burnId));
+  async getPrintFormats(editionId, rank) {
+    let response = await Api().get(Routes.URL_PRINT_FORMATS(editionId, rank));
     return response?.data;
   }
 
