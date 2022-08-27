@@ -20,10 +20,11 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const [message, setMessage] = useState();
   const translation = useTranslation();
   const { isMetaMaskInstalled } = useMetaMask();
+  const [buyPrep, setBuyPrep] = useState();
   //  Depending whether we are buying a specific burn (burn and edition exist)
-  // or an unrevealed one (only work set)
+  // or an unrevealed one (only work defined)
   const img = edition ? edition.img : work.img;
-  const pricetag = burn ? burn.pricetag : work.pricetag;
+  const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
 
   async function load() {
     if (user?.id === undefined) {
@@ -57,41 +58,58 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     }
   }
 
+  function runBlockchainBuy(prepare) {
+    prepare.buyCall
+      .send(prepare.payload)
+      .on("transactionHash", function (hash) {
+        setTransactionStatus("RUNNING");
+      })
+      .on("confirmation", function (confirmationNumber) {
+        if (transactionStatus !== "SUCCESS") {
+          setTransactionStatus("CONFIRMATION");
+          setConfirmationNumber(confirmationNumber);
+        }
+      })
+      .on("receipt", function (receipt) {
+        setReceipt(receipt);
+      })
+      .on("error", function (error, receipt) {
+        handleError(error);
+      });
+  }
+
   async function handleBuyBurn() {
     setClosable(false);
     try {
       setTransactionStatus("PENDING");
-      let prepare;
-      if (burn) {
-        // Normal burn purchase
-        prepare = await burnService.prepareBuy(
-          edition.id,
-          burn.rank,
-        );
+      if (buyPrep) {
+        runBlockchainBuy(buyPrep);
+        setBuyPrep();
       } else {
-        prepare = await burnService.prepareUnrevealedBuy(
-          work.id,
-          work.prerevealprice,
-        );
+        let prepare;
+        if (burn) {
+          // Normal burn purchase
+          prepare = await burnService.prepareBuy(
+            edition.id,
+            burn.rank,
+          );
+        } else {
+          prepare = await burnService.prepareUnrevealedBuy(
+            work.id,
+            work.prerevealprice,
+          );
+        }
+        if (prepare.pricetag === pricetag) {
+          runBlockchainBuy(prepare);
+          setBuyPrep();
+        } else {
+          // Price changed
+          setTransactionStatus("IDLE");
+          setClosable(true);
+          setPricetag(prepare.pricetag);
+          setBuyPrep(prepare);
+        }
       }
-
-      prepare.buyCall
-        .send(prepare.payload)
-        .on("transactionHash", function (hash) {
-          setTransactionStatus("RUNNING");
-        })
-        .on("confirmation", function (confirmationNumber) {
-          if (transactionStatus !== "SUCCESS") {
-            setTransactionStatus("CONFIRMATION");
-            setConfirmationNumber(confirmationNumber);
-          }
-        })
-        .on("receipt", function (receipt) {
-          setReceipt(receipt);
-        })
-        .on("error", function (error, receipt) {
-          handleError(error);
-        });
     } catch (error) {
       handleError(error);
     }
@@ -115,6 +133,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
             <div className={style.containerText}>
               <Text type="h3">{work.name}</Text>
               { burn && <Text>N°{burn.rank}</Text> }
+              { buyPrep && <Text>{translation.modalBuyBurn.priceChange}</Text> }
             </div>
           </div>
           <hr />

@@ -108,6 +108,7 @@ const app = {
     errors: {
       "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
     },
+    priceChange: "Vous bénéficiez d'une réduction pour cet achat. Elle est prise en compte dans le prix ci-dessous.",
     success: "Le burn a bien été acheté !",
   },
   transactionStatus: {

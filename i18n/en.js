@@ -111,6 +111,7 @@ const app = {
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction.",
     },
+    priceChange: "You are in a whitelist and benefit from a better price. It is reflected below.",
     success: "You successfully bought the burn. Congratulations !",
   },
   transactionStatus: {

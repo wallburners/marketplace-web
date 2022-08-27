@@ -13,7 +13,7 @@ class BurnService {
       let contract = new Web3.eth.Contract(WB.abi, Constants.WB_CONTRACT_ADDRESS);
       let buyer = await userService.getCurrentWalletAddress();
       let response = await Api().get(Routes.URL_BURN_PURCHASE_TOKEN(editionId, burnRank));
-      const { price, params } = response.data;
+      const { price, pricetag, params } = response.data;
       const buyCall = contract.methods.buyAtPrice(...params);
       const gasEstimate = await buyCall.estimateGas({
         from: buyer,
@@ -21,6 +21,7 @@ class BurnService {
       });
       return {
         buyCall,
+        pricetag,
         payload: { from: buyer, value: price, gas: gasEstimate },
       };
     } catch (error) {
@@ -36,7 +37,7 @@ class BurnService {
         Constants.WB_CONTRACT_ADDRESS,
       );
       const buyer = await userService.getCurrentWalletAddress();
-      const { data: { price, params } } = await Api().get(
+      const { data: { price, pricetag, params } } = await Api().get(
         Routes.URL_UNREVEALED_BURN_PURCHASE_TOKEN(workId),
       );
       const buyCall = contract.methods.buyAtPrice(...params);
@@ -46,6 +47,7 @@ class BurnService {
       });
       return {
         buyCall,
+        pricetag,
         payload: { from: buyer, value: price, gas: gasEstimate },
       };
     } catch (error) {
