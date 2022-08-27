@@ -11,12 +11,14 @@ export async function getServerSideProps(context) {
     const { id } = context.params;
     const language = context.locale;
 
-    work = await editionService.getEdition(id, language, context?.req?.cookies?.Authorization);
-    edition = work.editions[0];
     //  This way work has all editions, which is needed for
     // purchasing unrevealed burns.
-    //  TODO: change API to be able to retrieve full work from edition id
-    work = await workService.getWork(work.id, language, context?.req?.cookies?.Authorization);
+    work = await workService.getWorkByEdition(
+      id,
+      language,
+      context?.req?.cookies?.Authorization,
+    );
+    [edition] = work.editions.filter((e) => e.id === id.toString());
   } catch (error) {
     console.error(error.response);
   }

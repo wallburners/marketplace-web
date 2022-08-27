@@ -21,6 +21,7 @@ export default {
   URL_GET_TAG: tagName => `${API_URL}/tags/${tagName}`,
   URL_GET_TAG_WORKS: tagName => `${API_URL}/tags/${tagName}/works`,
   URL_GET_WORK: workId => `${API_URL}/work/${workId}`,
+  URL_GET_WORK_BY_EDITION: editionId => `${API_URL}/workbyedition/${editionId}`,
   URL_GET_EDITION: editionId => `${API_URL}/edition/${editionId}`,
   URL_GET_ARTIST: artistId => `${API_URL}/artist/${artistId}`,
   URL_GET_ARTIST_WORKS: artistId => `${API_URL}/artist/${artistId}/works`,

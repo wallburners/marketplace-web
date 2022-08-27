@@ -8,6 +8,13 @@ class WorkService {
     }).get(Routes.URL_GET_WORK(id));
     return request?.data;
   }
+  async getWorkByEdition(editionId, language, authorizationToken) {
+    let request = await Api({
+      language,
+      authorizationToken,
+    }).get(Routes.URL_GET_WORK_BY_EDITION(editionId));
+    return request?.data;
+  }
   async getLike(workId) {
     let request = await Api().get(Routes.URL_LIKE_WORK(workId));
     return request?.data;
