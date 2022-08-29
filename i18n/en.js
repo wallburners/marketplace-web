@@ -74,15 +74,15 @@ const app = {
       "<p>You set price in ETH without the gas fees. Once you put your Burn on sale any offer matching your price will be accepted.</p><p>Wall Burners will take a 5% transaction fee that will be split with the Artist. You will thus only receive 95% of the sales price on your wallet.</p>",
   },
   modalTransferBurn: {
-    title: "Transfer to a device",
+    transferToAnyDevice: "Transfer on a device",
+    transferToThisDevice: "Transfer on this device",
+    transferToAnotherDevice: "To transfer to another device",
     step: "Step",
     step1: "Download the Wall Burners application on the Apple Store",
     step2: "Open the QR code scanner in the application",
     step3: "Scan this QR code",
     error: "There was an error, please try again.",
     ifAppInstalled: "Requires Wall Burners Reader application",
-    transferOnThisDevice: "Transfer on this device",
-    ifAppNotInstalled: "To transfer to another device",
     appNotInstalled: "Application Wall Burners not installed. Please install.",
   },
   modalStopSellBurn: {

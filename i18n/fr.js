@@ -71,15 +71,15 @@ const app = {
       "<p>Le prix saisi n'inclut pas les gas fees qui seront à la charge de l'acheteur.</p><p>Toute offre correspondant au prix de vente sera immédiatment acceptée.</p><p>Wall Burners prend une transaction de 5% dont une partie revient à l'artiste original. Ainsi vous ne recevrez que 95% du montant indiqué ici.</p>",
   },
   modalTransferBurn: {
-    title: "Transférer sur un device",
+    transferToAnyDevice: "Transférer sur un device",
+    transferToThisDevice: "Transférer sur ce device",
+    transferToAnotherDevice: "Transférer sur un autre device",
     step: "Etape",
     step1: "Télécharger l’application Wall Burners sur l'Apple Store",
     step2: "Ouvrir le scanner de QR code sur votre application",
     step3: "Scanner le QR code ci-dessous",
     error: "Une erreur est survenue, veuillez réitérer la procédure de transfer.",
     ifAppInstalled: "Nécessite l'application Wall Burners",
-    transferOnThisDevice: "Transférer sur ce device",
-    ifAppNotInstalled: "Transférer sur un autre device",
     appNotInstalled: "L'application Wall Burners n'est pas installée. Merci de l'installer.",
   },
   modalStopSellBurn: {

@@ -54,17 +54,20 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
     }, 500);
     return (window.location = link);
   }
+  const title = isIOS && qrCodeData
+    ? translation.modalTransferBurn.transferToThisDevice
+    : translation.modalTransferBurn.transferToAnyDevice;
 
   return (
-    <Modal onClose={handleOnClose} title={translation.modalTransferBurn.title}>
+    <Modal onClose={handleOnClose} title={title}>
       <div className={style.container}>
         { isIOS && qrCodeData && (
-          <div className={style.transferOnThisDevice}>
+          <div className={style.transferToThisDevice}>
             <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
             <div>
               <Button onClick={handleTransferButton} >
                 <Text>
-                  {translation.modalTransferBurn.transferOnThisDevice}
+                  {translation.modalTransferBurn.transferToThisDevice}
                 </Text>
               </Button>
             </div>
@@ -73,7 +76,8 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
         <div className={style.containerLeft}>
           { isIOS && qrCodeData && (
             <div className={style.centerContainer}>
-              <Text type="h4">{translation.modalTransferBurn.ifAppNotInstalled}</Text>
+              <Text>{translation.modalTransferBurn.ifAppNotInstalled}</Text>
+              <Text type="h4">{translation.modalTransferBurn.transferToAnotherDevice}</Text>
             </div>
           )}
           <div>
