@@ -12,6 +12,9 @@ export default function EditionBloc({ right = false, work, edition }) {
   }
 
   function renderAvailability() {
+    if (work.revealtimestamp) {
+      return <></>;
+    }
     if (!edition.left) {
       return <Text>{translation.burnNotAvailable}</Text>;
     }
@@ -28,7 +31,7 @@ export default function EditionBloc({ right = false, work, edition }) {
   }
 
   function renderCTA() {
-    if (work.droptimestamp || edition.left === 0) {
+    if (work.revealtimestamp || work.droptimestamp || edition.left === 0) {
       return (
         <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
           {translation.seeBurnsList}
@@ -44,6 +47,9 @@ export default function EditionBloc({ right = false, work, edition }) {
   }
   
   function renderPrice() {
+    if (work.revealtimestamp) {
+      return <></>;
+    }
     if (work.whitelisted) {
       return (<>
         <Text type="h3" color="fire">{edition.pricetag}&nbsp;</Text>

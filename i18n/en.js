@@ -11,6 +11,10 @@ const app = {
   // List page
   editionCount: c => c + " edition" + (c > 1 ? "s" : ""),
   buy: "Buy",
+  outOf: "out of",
+  unrevealed: {
+    buy: "Draw",
+  },
   editionBuy: "View full content - Buy",
   transfer: "Transfer",
   sell: "Sell",
@@ -84,7 +88,7 @@ const app = {
   modalStopSellBurn: {
     title: "Do you wish to stop your burn sale ?",
     description:
-      "As soon as you confirm, your burn will be stop being available for sale. You can put it back on sale whenever you want.",
+      "As soon as you confirm, your burn will stop being available for sale. You can put it back on sale whenever you want.",
   },
   modalPrintBurn: {
     title: "Print",
@@ -101,10 +105,13 @@ const app = {
   },
   modalBuyBurn: {
     title: "Complete the purchase",
+    confirm: "Confirm purchase",
+    createAccountAndConfirm: "Create account and confirm purchase",
     error: "There was an error : ",
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction.",
     },
+    priceChange: "You are in a whitelist and benefit from a better price. It is reflected below.",
     success: "You successfully bought the burn. Congratulations !",
   },
   transactionStatus: {

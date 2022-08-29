@@ -13,15 +13,45 @@ class BurnService {
       let contract = new Web3.eth.Contract(WB.abi, Constants.WB_CONTRACT_ADDRESS);
       let buyer = await userService.getCurrentWalletAddress();
       let response = await Api().get(Routes.URL_BURN_PURCHASE_TOKEN(editionId, burnRank));
-      const { price, params } = response.data;
+      const { price, pricetag, params } = response.data;
       const buyCall = contract.methods.buyAtPrice(...params);
       const gasEstimate = await buyCall.estimateGas({
         from: buyer,
         value: price,
       });
-      return { buyCall, payload: { from: buyer, value: price, gas: gasEstimate } };
+      return {
+        buyCall,
+        pricetag,
+        payload: { from: buyer, value: price, gas: gasEstimate },
+      };
     } catch (error) {
-      console.error("Can't buy burn", error);
+      console.error("Can't buy regular burn", error);
+      throw error;
+    }
+  }
+
+  async prepareUnrevealedBuy(workId, burnRank) {
+    try {
+      const contract = new Web3.eth.Contract(
+        WB.abi,
+        Constants.WB_CONTRACT_ADDRESS,
+      );
+      const buyer = await userService.getCurrentWalletAddress();
+      const { data: { price, pricetag, params } } = await Api().get(
+        Routes.URL_UNREVEALED_BURN_PURCHASE_TOKEN(workId),
+      );
+      const buyCall = contract.methods.buyAtPrice(...params);
+      const gasEstimate = await buyCall.estimateGas({
+        from: buyer,
+        value: price,
+      });
+      return {
+        buyCall,
+        pricetag,
+        payload: { from: buyer, value: price, gas: gasEstimate },
+      };
+    } catch (error) {
+      console.error("Can't buy unrevealed burn", error);
       throw error;
     }
   }
@@ -48,25 +78,25 @@ class BurnService {
     }
   }
 
-  async transfer(burnId) {
-    let response = await Api().put(Routes.URL_TRANSFER_BURN(burnId));
+  async transfer(editionId, rank, nftId) {
+    let response = await Api().put(Routes.URL_TRANSFER_BURN(editionId, rank));
     let account = await userService.getCurrentWalletAddress();
     let signed = await Web3.eth.personal.sign(response.data.hostnonce, account, "");
-    return response.data.hostnonce + "-" + signed + "-" + burnId;
+    return response.data.hostnonce + "-" + signed + "-" + nftId;
   }
 
-  async removeAssociatedDevice(burnId) {
-    let response = await Api().delete(Routes.URL_TRANSFER_BURN(burnId));
+  async removeAssociatedDevice(editionId, rank) {
+    let response = await Api().delete(Routes.URL_TRANSFER_BURN(editionId, rank));
     return response?.data;
   }
 
-  async getPrintFormats(burnId) {
-    let response = await Api().get(Routes.URL_PRINT_FORMATS(burnId));
+  async getPrintFormats(editionId, rank) {
+    let response = await Api().get(Routes.URL_PRINT_FORMATS(editionId, rank));
     return response?.data;
   }
 
-  async toggleShowOwner(burnId, visibility) {
-    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(burnId), { showowner: visibility });
+  async toggleShowOwner(editionId, rank, visibility) {
+    let response = await Api().put(Routes.URL_SHOWOWNER_BURN(editionId, rank), { showowner: visibility });
     return response?.data;
   }
 

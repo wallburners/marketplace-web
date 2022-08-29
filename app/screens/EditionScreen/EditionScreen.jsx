@@ -1,7 +1,17 @@
 import style from "./EditionScreen.module.scss";
-import { Button, BurningIn, Description, EditionFlag, Header, Icon,
-         ImageWithVisualizer, Text } from "app/components";
-import { BurnBloc, ModalBuyBurn, Slider } from "./components";
+import {
+  Button,
+  BurningIn,
+  Description,
+  EditionFlag,
+  Header,
+  Icon,
+  ImageWithVisualizer,
+  ModalBuyBurn,
+  PurchaseUnrevealedBloc,
+  Text
+} from "app/components";
+import { BurnBloc, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
@@ -26,22 +36,7 @@ export default function EditionScreen({ work, edition }) {
   const [burnsList, setBurnsList] = useState(edition.burns);
 
   async function handleOnClickBuy(burn) {
-    if (user?.id) {
-      setModalBuyBurnData({ burn });
-    } else {
-      try {
-        await isMetaMaskInstalled();
-        let login = await userService.login();
-        setModalBuyBurnData({ burn });
-        setUser(login);
-      } catch (error) {
-        if (error.message === userService.NO_COLLECTOR) {
-          setModalBuyBurnData({ burn, displayCollectorForm: true });
-        } else if (error.message === userService.NO_METAMASK) {
-          alert(translation.message.noMetaMask);
-        }
-      }
-    }
+    setModalBuyBurnData({ burn });
   }
 
   function onBurnBought(burn) {
@@ -65,6 +60,9 @@ export default function EditionScreen({ work, edition }) {
   }
 
   function renderPurchaseSummary() {
+    if (work.revealtimestamp) {
+      return <PurchaseUnrevealedBloc work={ work } />
+    }
     const onSaleBurns = burnsList.filter(
       (b) => b.status === burnService.BURN_STATUS.forSale && ! mine(b),
     );
@@ -125,7 +123,6 @@ export default function EditionScreen({ work, edition }) {
           work={work}
           edition={edition}
           burn={modalBuyBurnData.burn}
-          displayCollectorForm={modalBuyBurnData.displayCollectorForm}
           onClose={() => setModalBuyBurnData()}
           onSuccess={onBurnBought}
         />

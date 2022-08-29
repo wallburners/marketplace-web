@@ -2,21 +2,49 @@ import { Button, Loader, Modal, Text } from "app/components";
 import style from "./ModalBuyBurn.module.scss";
 import { burnService, userService } from "app/services";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Constants } from "app/utils";
 import { CreateCollectorForm } from "app/forms";
+import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 
-export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm, onClose, onSuccess }) {
-  const { setUser } = useAuth();
+export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }) {
+  const { user, setUser } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [collectorData, setCollectorData] = useState();
+  const [showCollectorForm, setShowCollectorForm] = useState(false);
   const [closable, setClosable] = useState(true);
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
   const translation = useTranslation();
+  const { isMetaMaskInstalled } = useMetaMask();
+  const [buyPrep, setBuyPrep] = useState();
+  //  Depending whether we are buying a specific burn (burn and edition exist)
+  // or an unrevealed one (only work defined)
+  const img = edition ? edition.img : work.img;
+  const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
+
+  async function load() {
+    if (user?.id === undefined) {
+      try {
+        await isMetaMaskInstalled();
+        let login = await userService.login();
+        setUser(login);
+      } catch (error) {
+        if (error.message === userService.NO_COLLECTOR) {
+          setShowCollectorForm(true);
+        } else if (error.message === userService.NO_METAMASK) {
+          alert(translation.message.noMetaMask);
+        }
+      }
+    }
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleOnCreateCollector(event) {
     event.preventDefault();
@@ -30,29 +58,58 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     }
   }
 
+  function runBlockchainBuy(prepare) {
+    prepare.buyCall
+      .send(prepare.payload)
+      .on("transactionHash", function (hash) {
+        setTransactionStatus("RUNNING");
+      })
+      .on("confirmation", function (confirmationNumber) {
+        if (transactionStatus !== "SUCCESS") {
+          setTransactionStatus("CONFIRMATION");
+          setConfirmationNumber(confirmationNumber);
+        }
+      })
+      .on("receipt", function (receipt) {
+        setReceipt(receipt);
+      })
+      .on("error", function (error, receipt) {
+        handleError(error);
+      });
+  }
+
   async function handleBuyBurn() {
     setClosable(false);
     try {
       setTransactionStatus("PENDING");
-      let prepare = await burnService.prepareBuy(edition.id, burn.rank, burn.price.toString());
-
-      prepare.buyCall
-        .send(prepare.payload)
-        .on("transactionHash", function (hash) {
-          setTransactionStatus("RUNNING");
-        })
-        .on("confirmation", function (confirmationNumber) {
-          if (transactionStatus !== "SUCCESS") {
-            setTransactionStatus("CONFIRMATION");
-            setConfirmationNumber(confirmationNumber);
-          }
-        })
-        .on("receipt", function (receipt) {
-          setReceipt(receipt);
-        })
-        .on("error", function (error, receipt) {
-          handleError(error);
-        });
+      if (buyPrep) {
+        runBlockchainBuy(buyPrep);
+        setBuyPrep();
+      } else {
+        let prepare;
+        if (burn) {
+          // Normal burn purchase
+          prepare = await burnService.prepareBuy(
+            edition.id,
+            burn.rank,
+          );
+        } else {
+          prepare = await burnService.prepareUnrevealedBuy(
+            work.id,
+            work.prerevealprice,
+          );
+        }
+        if (prepare.pricetag === pricetag) {
+          runBlockchainBuy(prepare);
+          setBuyPrep();
+        } else {
+          // Price changed
+          setTransactionStatus("IDLE");
+          setClosable(true);
+          setPricetag(prepare.pricetag);
+          setBuyPrep(prepare);
+        }
+      }
     } catch (error) {
       handleError(error);
     }
@@ -71,18 +128,19 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
         <>
           <div className={style.containerBurn}>
             <div className={style.containerImage}>
-              <Image src={edition.img} layout="responsive" width={200} height={200} objectFit={"contain"} />
+              <Image src={img} layout="responsive" width={200} height={200} objectFit={"contain"} />
             </div>
             <div className={style.containerText}>
               <Text type="h3">{work.name}</Text>
-              <Text>N°{burn.rank}</Text>
+              { burn && <Text>N°{burn.rank}</Text> }
+              { buyPrep && <Text>{translation.modalBuyBurn.priceChange}</Text> }
             </div>
           </div>
           <hr />
           <div className={style.containerPrice}>
             <Text>TOTAL</Text>
             <div>
-              <Text type="h3">{burn.pricetag}</Text>
+              <Text type="h3">{pricetag}</Text>
             </div>
           </div>
           <hr />
@@ -93,14 +151,16 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
   }
 
   function renderIdleFooter() {
-    if (displayCollectorForm) {
+    if (showCollectorForm) {
       return (
         <form onSubmit={handleOnCreateCollector}>
           <div className={style.containerCreateCollectorForm}>
             <CreateCollectorForm onChange={data => setCollectorData(data)} />
           </div>
           <div className={style.containerButton}>
-            <Button type="large">Créer un compte & confirmer l'achat</Button>
+            <Button type="large">
+              {translation.modalBuyBurn.createAccountAndConfirm}
+            </Button>
           </div>
         </form>
       );
@@ -108,7 +168,7 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     return (
       <div className={style.containerButton}>
         <Button onClick={handleBuyBurn} type="small">
-          Confirmer l'achat
+          {translation.modalBuyBurn.confirm}
         </Button>
       </div>
     );
@@ -186,18 +246,18 @@ export default function ModalBuyBurn({ work, edition, burn, displayCollectorForm
     );
   }
 
-  return (
+  const showModal = user?.id || showCollectorForm;
+  return (<>{ showModal &&
     <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>
-          {/*<Lottie loop animationData={lottieJson} play className={style.lottie} />*/}
           <div className={style.containerImage}>
-            <Image src={edition.img} layout="responsive" width={200} height={200} objectFit="contain" />
+            <Image src={img} layout="responsive" width={200} height={200} objectFit="contain" />
           </div>
           {renderStatus()}
         </div>
       )}
     </Modal>
-  );
+  }</>);
 }

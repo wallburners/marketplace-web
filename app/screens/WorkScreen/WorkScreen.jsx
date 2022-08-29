@@ -4,10 +4,12 @@ import Link from "next/link";
 import {
   BackgroundWithOverlay,
   BurningIn,
+  Button,
   ButtonWithIcon,
   Container,
   Description,
   Header,
+  PurchaseUnrevealedBloc,
   Tag,
   Text,
 } from "app/components";
@@ -135,6 +137,7 @@ export default function WorkScreen({ work = {} }) {
             </Description>
           </div>
           <hr />
+          <PurchaseUnrevealedBloc work={ work } />
           <div className={style.editionsContainer}>
             {work.editions?.length && (
               <div className={style.editionsWrapper}>
