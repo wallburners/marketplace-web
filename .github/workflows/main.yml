@@ -50,5 +50,5 @@ jobs:
       - name: Push version to Docker Hub
         if: ${{ github.ref_name != 'master'}}
         run: |
-          docker tag wallburners/js-api:latest antoinewallburners/marketplace-web:${{ github.ref_name }}
+          docker tag wallburners/marketplace-web:latest antoinewallburners/marketplace-web:${{ github.ref_name }}
           docker push antoinewallburners/marketplace-web:${{ github.ref_name }}
