@@ -1,9 +1,10 @@
 import style from "./BurnBloc.module.scss";
-import { Button, MineLabel, Text, UserWithIcon } from "app/components";
+import { Button, Icon, MineLabel, Text, UserWithIcon } from "app/components";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 import { burnService } from "app/services";
 import Link from "next/link";
+import { Web3 } from "app/utils";
 
 export default function BurnBloc({ burn, onClickBuy }) {
   const { user } = useAuth();
@@ -58,9 +59,22 @@ export default function BurnBloc({ burn, onClickBuy }) {
     return <Text>N°{burn.rank}</Text>;
   }
 
+  function renderEtherscanIcon() {
+    if (burn.id) {
+      const token = Web3.utils.toBN(burn.id);
+      const url = `https://etherscan.io/nft/${burn.contractaddr}/${token}`;
+      return <a href={url} target="_blank">
+        <Icon name="etherscan"></Icon>
+      </a>;
+    }
+    return <></>;
+  }
+
   return (
     <div className={`${style.container} ${isBurnOwner() ? style.mine : ""}`}>
-      <div>{renderBurnNumber()}</div>
+      <div className={style.burnNumber}>
+        {renderBurnNumber()}{renderEtherscanIcon()}
+      </div>
       <div>{renderBurnPrice()}</div>
       <div className={style.burnAction}>{renderBurnAction()}</div>
     </div>

@@ -9,10 +9,16 @@
   &.mine {
     background: #{$burn-50}24;
   }
+  .burnNumber {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 64px;
+  }
   .burnAction {
     overflow: hidden;
     text-overflow: ellipsis;
     color : #FFFFFF;
-   width: 100px;
+    width: 100px;
   }
 }
