@@ -27,9 +27,10 @@ export default function BurnBloc({ burn, onClickBuy }) {
       );
     }
     if (burn.status === burnService.BURN_STATUS.forSale) {
+      const buyText = burn.id ? translation.buy : translation.mint;
       return (
         <Button stretch type="small" onClick={() => onClickBuy(burn)}>
-          {translation.buy}
+          {buyText}
         </Button>
       );
     }

@@ -11,6 +11,7 @@ const app = {
   // List page
   editionCount: c => c + " edition" + (c > 1 ? "s" : ""),
   buy: "Buy",
+  mint: "Mint",
   outOf: "out of",
   unrevealed: {
     buy: "Draw",

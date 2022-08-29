@@ -70,6 +70,7 @@ export default function EditionScreen({ work, edition }) {
       (a, b) => Web3.utils.toBN(a.price).sub(Web3.utils.toBN(b.price)),
     );
     if (edition.left > 0 && sellBurn) {
+      const buyText = sellBurn.id ? translation.buy : translation.mint;
       return (<div className={style.purchaseSummary}>
         <div className={style.available}>
           <Text>
@@ -82,7 +83,7 @@ export default function EditionScreen({ work, edition }) {
         <div>
           <Button stretch type="small"
                   onClick={() => handleOnClickBuy(sellBurn)}>
-            {translation.buy} - {sellBurn.pricetag}
+            {buyText} - {sellBurn.pricetag}
           </Button>
         </div>
       </div>);
