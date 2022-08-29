@@ -13,20 +13,13 @@ export async function getServerSideProps(context) {
 }
 
 export default function Transfer({ payload }) {
-  const { appNotInstalled } = useTranslation().modalTransferBurn;
-  const [ msg, setMsg ] = useState(appNotInstalled);
   return (
     <>
       <Head>
         <title>Transfer</title>
         <meta name="apple-itunes-app" content={"app-id=606913976, app-argument=" + payload} />
       </Head>
-      { msg && (
-        <Modal title={msg} onClose={() => setMsg(null)} />
-      )}
-      { msg === null && (
-        <ModalTransferBurn transferPage={true} payload={payload} />
-      )}
+      <ModalTransferBurn transferPage={true} payload={payload} />
     </>
   );
 }

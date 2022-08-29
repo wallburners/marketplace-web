@@ -10,6 +10,9 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
   const [error, setError] = useState();
   const translation = useTranslation();
   const [isIOS, setIOS] = useState(false);
+  const [msg, setMsg] = useState(
+    transferPage ? translation.modalTransferBurn.appNotInstalled : null
+  );
 
   useEffect(() => {
     setIOS(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream);
@@ -58,8 +61,11 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
     ? translation.modalTransferBurn.transferToThisDevice
     : translation.modalTransferBurn.transferToAnyDevice;
 
-  return (
-    <Modal onClose={handleOnClose} title={title}>
+  return (<>
+    { msg && (
+      <Modal title={msg} onClose={() => setMsg(null)} />
+    )}
+    { msg === null && (<Modal onClose={handleOnClose} title={title}>
       <div className={style.container}>
         { isIOS && qrCodeData && (
           <div className={style.transferToThisDevice}>
@@ -110,6 +116,6 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
           )}
         </div>
       </div>
-    </Modal>
-  );
+    </Modal>)}
+  </>);
 }
