@@ -178,10 +178,43 @@ export default function WorkScreen({ work = {} }) {
     </>);
   }
 
+  function renderRevealedEditions() {
+    if (work.revealtimestamp) {
+      return <></>;
+    }
+    return (
+      <div className={style.editionsContainer}>
+        {work.editions?.length && (
+          <div className={style.editionsWrapper}>
+            <div>
+              <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }}
+                   className={style.editionsStickyColumn}>
+                <Text type="h3">
+                  {translation.editions(work.editions.length)}
+                </Text>
+                {renderFirstEdition()}
+              </div>
+            </div>
+            <div>
+              <Text type="h3">&nbsp;</Text>
+              {work.editions?.map((edition, index) => {
+                if (index >= minIndexRightColumn) {
+                  return <EditionBloc key={"editionbloc-" + edition.id}
+                                      work={work} right edition={edition} />;
+                }
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const bgImg = work.revealtimestamp > 0 ? undefined : work.img;
   return (
     <>
       {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
-      <BackgroundWithOverlay image={work.img}>
+      <BackgroundWithOverlay image={bgImg}>
         <Header mode="fade" />
         <Container>
           { renderRevealedTop() }
@@ -193,28 +226,7 @@ export default function WorkScreen({ work = {} }) {
           </div>
           <hr />
           <PurchaseUnrevealedBloc work={ work } />
-          <div className={style.editionsContainer}>
-            {work.editions?.length && (
-              <div className={style.editionsWrapper}>
-                <div>
-                  <div ref={stickyColumnRef} style={{ top: stickyTop + "px" }} className={style.editionsStickyColumn}>
-                    <Text type="h3">
-                      {translation.editions(work.editions.length)}
-                    </Text>
-                    {renderFirstEdition()}
-                  </div>
-                </div>
-                <div>
-                  <Text type="h3">&nbsp;</Text>
-                  {work.editions?.map((edition, index) => {
-                    if (index >= minIndexRightColumn) {
-                      return <EditionBloc key={"editionbloc-" + edition.id} work={work} right edition={edition} />;
-                    }
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
+          { renderRevealedEditions() }
         </Container>
       </BackgroundWithOverlay>
     </>

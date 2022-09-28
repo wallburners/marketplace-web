@@ -1,5 +1,11 @@
 import style from "./EditionBloc.module.scss";
-import { Button, EditionFlag, ImageWithVisualizer, Text } from "app/components";
+import {
+  Availability,
+  Button,
+  EditionFlag,
+  ImageWithVisualizer,
+  Text,
+} from "app/components";
 import useTranslation from "i18n";
 import { Utils } from "app/utils";
 import Link from "next/link";
@@ -15,19 +21,7 @@ export default function EditionBloc({ right = false, work, edition }) {
     if (work.revealtimestamp) {
       return <></>;
     }
-    if (!edition.left) {
-      return <Text>{translation.burnNotAvailable}</Text>;
-    }
-    let available = Utils.pad2(edition.left);
-    let total = Utils.pad2(edition.total);
-
-    return (
-      <div>
-        <Text type="bold">{available}</Text>
-        <Text>/{total} </Text>
-        <Text>{translation.burnAvailable(available)}</Text>
-      </div>
-    );
+    return <Availability left={edition.left} total={edition.total} />
   }
 
   function renderCTA() {

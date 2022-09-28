@@ -4,8 +4,12 @@ import Burn from "app/assets/img/icon/burn.svg";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 
-export default function EditionFlag({ type }) {
+export default function EditionFlag({ type, text }) {
   const translation = useTranslation();
+
+  function renderText(rareness) {
+    return <h3>{text} {rareness}</h3>;
+  }
 
   function renderRare() {
     if (type === "rare") {
@@ -15,7 +19,7 @@ export default function EditionFlag({ type }) {
             <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <span>
-            <h3>{translation.rare}</h3>
+            { renderText(translation.rare) }
           </span>
         </>
       );
@@ -33,7 +37,7 @@ export default function EditionFlag({ type }) {
             <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <span>
-            <h3>{translation.ultrarare}</h3>
+            { renderText(translation.ultrarare) }
           </span>
         </>
       );
@@ -53,7 +57,7 @@ export default function EditionFlag({ type }) {
             <Image src={Burn} layout="fixed" width={20} height={20} />
           </div>
           <span>
-            <h3>{translation.unique}</h3>
+            { renderText(translation.unique) }
           </span>
         </>
       );

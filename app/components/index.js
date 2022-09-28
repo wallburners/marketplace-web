@@ -1,3 +1,4 @@
+export { default as Availability } from "./Availability/Availability";
 export { default as BackgroundWithOverlay } from "./BackgroundWithOverlay/BackgroundWithOverlay";
 export { default as Container } from "./Container/Container";
 export { default as Text } from "./Text/Text";

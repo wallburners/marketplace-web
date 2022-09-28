@@ -1,5 +1,21 @@
-.purchaseSummary {
+@import "app/assets/style/breakpoints";
+
+.purchase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 600px;
+  gap: 30px;
+}
+
+.purchaseInfo {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+}
+
+.rareness {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
