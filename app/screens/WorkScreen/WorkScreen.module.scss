@@ -9,8 +9,7 @@
 }
 
 .artistAndOptionsContainer {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
 
   justify-content: space-between;
   margin-top : 50px;
@@ -66,13 +65,14 @@
   @include breakpoint( md ) {
     grid-template-columns: repeat(3, 1fr);
   }
-  .tagsContainer {
-    > *:not(:first-child) {
-      margin-left: 20px;
-    }
-    @include breakpoint( md ) {
-      text-align: right;
-    }
+}
+
+.tagsContainer {
+  > *:not(:first-child) {
+    margin-left: 20px;
+  }
+  @include breakpoint( md ) {
+    text-align: right;
   }
 }
 

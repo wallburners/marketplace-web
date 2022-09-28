@@ -71,66 +71,121 @@ export default function WorkScreen({ work = {} }) {
     );
   }
 
+  function renderUnrevealedTop() {
+    if (work.revealtimestamp) {
+      return  (<>
+        <div className={style.artistAndOptionsContainer}>
+          { work.artists && work.artists.length > 0 && (<div>
+            <Link href={`/artist/${work.artists[0].id}`}>
+              <a className={style.artistLink}>
+                <div className={style.artistContainer}>
+                  <img src={work.artists[0].img} alt={work.artists[0].name} />
+                  <div className={style.info}>
+                    <div>
+                      <Text type="bold">
+                        <h2>{work.artists[0].name}</h2>
+                      </Text>
+                    </div>
+                    <div>
+                      <Text type="small">
+                        {work.artists[0].workscount} {translation.artworks}
+                      </Text>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </Link>
+          </div>)}
+
+          <div className={style.optionsContainer}>
+            <button className={style.buttonLike}>
+              <ButtonLike likecount={work.likecount} workId={work.id}
+                          userliked={work.userliked} />
+            </button>
+            <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
+              {translation.share}
+            </ButtonWithIcon>
+          </div>
+          <div className={style.tagsContainer}>
+            {work.tags?.map((tag, index) => (
+              <Tag key={"tag-work-" + tag + "-" + index} name={tag} />
+            ))}
+          </div>
+        </div>
+        <hr />
+      </>);
+    }
+ }
+
+  function renderRevealedTop() {
+    if (work.revealtimestamp) {
+      return <></>;
+    }
+    return  (<>
+      <div className={style.titleContainer}>
+        <Text type="h1">
+          <h1>{work.name}</h1>
+        </Text>
+      </div>
+      <div className={style.artistAndOptionsContainer}>
+        { work.artists && work.artists.length > 0 && (<div>
+          <Link href={`/artist/${work.artists[0].id}`}>
+            <a className={style.artistLink}>
+              <div className={style.artistContainer}>
+                <img src={work.artists[0].img} alt={work.artists[0].name} />
+                <div className={style.info}>
+                  <div>
+                    <Text type="bold">
+                      <h2>{work.artists[0].name}</h2>
+                    </Text>
+                  </div>
+                  <div>
+                    <Text type="small">
+                      {work.artists[0].workscount} {translation.artworks}
+                    </Text>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </Link>
+        </div>)}
+
+        <div className={style.optionsContainer}>
+          <button className={style.buttonLike}>
+            <ButtonLike likecount={work.likecount} workId={work.id}
+                        userliked={work.userliked} />
+          </button>
+          <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
+            {translation.share}
+          </ButtonWithIcon>
+        </div>
+      </div>
+      <hr />
+      <div className={style.informationsContainer}>
+        <div>
+          <Text>
+            <h2>{Utils.toFancyDate(work.timestamp)}</h2>
+          </Text>
+        </div>
+        <div>{renderCoordinates()}</div>
+        <div className={style.tagsContainer}>
+          {work.tags?.map((tag, index) => (
+            <Tag key={"tag-work-" + tag + "-" + index} name={tag} />
+          ))}
+        </div>
+      </div>
+      <hr />
+    </>);
+  }
+
   return (
     <>
       {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
       <BackgroundWithOverlay image={work.img}>
         <Header mode="fade" />
         <Container>
-          <div className={style.titleContainer}>
-            <Text type="h1">
-              <h1>{work.name}</h1>
-            </Text>
-          </div>
-
-          <div className={style.artistAndOptionsContainer}>
-            { work.artists && work.artists.length > 0 && (<div>
-              <Link href={`/artist/${work.artists[0].id}`}>
-                <a className={style.artistLink}>
-                  <div className={style.artistContainer}>
-                    <img src={work.artists[0].img} alt={work.artists[0].name} />
-                    <div className={style.info}>
-                      <div>
-                        <Text type="bold">
-                          <h2>{work.artists[0].name}</h2>
-                        </Text>
-                      </div>
-                      <div>
-                        <Text type="small">
-                          {work.artists[0].workscount} {translation.artworks}
-                        </Text>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </Link>
-            </div>)}
-
-            <div className={style.optionsContainer}>
-              <button className={style.buttonLike}>
-                <ButtonLike likecount={work.likecount} workId={work.id}
-                            userliked={work.userliked} />
-              </button>
-              <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
-                {translation.share}
-              </ButtonWithIcon>
-            </div>
-          </div>
-          <hr />
-          <div className={style.informationsContainer}>
-            <div>
-              <Text>
-                <h2>{Utils.toFancyDate(work.timestamp)}</h2>
-              </Text>
-            </div>
-            <div>{renderCoordinates()}</div>
-            <div className={style.tagsContainer}>
-              {work.tags?.map((tag, index) => (
-                <Tag key={"tag-work-" + tag + "-" + index} name={tag} />
-              ))}
-            </div>
-          </div>
-          <hr />
+          { renderRevealedTop() }
+          { renderUnrevealedTop() }
           <div className={style.descriptionContainer}>
             <Description truncHeight={200} overlayColor="#121212">
               {work.description}
