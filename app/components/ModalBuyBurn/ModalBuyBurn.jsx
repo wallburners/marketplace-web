@@ -131,7 +131,10 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
               <Image src={img} layout="responsive" width={200} height={200} objectFit={"contain"} />
             </div>
             <div className={style.containerText}>
-              <Text type="h3">{work.name}</Text>
+              <Text type="h3">
+                {work.name}
+                {work.artists[0]?.name ? ` - ${work.artists[0]?.name}` : ''}
+              </Text>
               { burn && <Text>N°{burn.rank}</Text> }
               { buyPrep && <Text>{translation.modalBuyBurn.priceChange}</Text> }
             </div>
