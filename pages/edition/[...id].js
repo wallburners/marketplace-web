@@ -18,6 +18,14 @@ export async function getServerSideProps(context) {
       language,
       context?.req?.cookies?.Authorization,
     );
+    if (work.revealtimestamp > 0) {
+      return {
+        redirect: {
+          destination: `/work/${work.id}`,
+          permanent: false,
+        },
+      }
+    }
     [edition] = work.editions.filter((e) => e.id === id.toString());
   } catch (error) {
     console.error(error.response);
