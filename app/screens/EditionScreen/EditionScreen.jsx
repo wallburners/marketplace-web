@@ -8,7 +8,6 @@ import {
   Icon,
   ImageWithVisualizer,
   ModalBuyBurn,
-  PurchaseUnrevealedBloc,
   Text
 } from "app/components";
 import { BurnBloc, Slider } from "./components";
@@ -61,7 +60,7 @@ export default function EditionScreen({ work, edition }) {
 
   function renderPurchaseSummary() {
     if (work.revealtimestamp) {
-      return <PurchaseUnrevealedBloc work={ work } />
+      return <></>;
     }
     const onSaleBurns = burnsList.filter(
       (b) => b.status === burnService.BURN_STATUS.forSale && ! mine(b),
