@@ -7,7 +7,8 @@ import { ButtonLike } from "../../../WorkScreen/components";
 
 export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLocate = false, onLocate = () => {} }) {
   const translation = useTranslation();
-  const _hideLocate = work.revealtimestamp > 0 || hideLocate;
+  const _hideLocate = hideLocate || work.revealtimestamp > 0
+    || work.lat === undefined || work.long === undefined;
 
   function renderBottom() {
     if (work.whitelisted === true) {
