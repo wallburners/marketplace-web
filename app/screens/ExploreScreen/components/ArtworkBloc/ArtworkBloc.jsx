@@ -7,6 +7,7 @@ import { ButtonLike } from "../../../WorkScreen/components";
 
 export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLocate = false, onLocate = () => {} }) {
   const translation = useTranslation();
+  const _hideLocate = work.revealtimestamp > 0 || hideLocate;
 
   function renderBottom() {
     if (work.whitelisted === true) {
@@ -67,7 +68,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
                   <h3>{work.name}</h3>
                 </Text>
                 <div className={style.locateContainer}>
-                  {!hideLocate && (
+                  {!_hideLocate && (
                     <div className={style.locate} onClick={(e) => {
                       onLocate(work);
                       e.preventDefault();
@@ -79,7 +80,9 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
               </div>
               <div>
                 <Text>
-                  {work.artists[0]?.name} - {Utils.toFullYear(work.timestamp)}
+                  {work.artists[0]?.name}
+                  {work.artists[0]?.name ? ' - ' : ''}
+                  {Utils.toFullYear(work.timestamp)}
                 </Text>
               </div>
               {work.droptimestamp === undefined && (
