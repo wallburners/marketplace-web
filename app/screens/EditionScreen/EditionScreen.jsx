@@ -116,6 +116,16 @@ export default function EditionScreen({ work, edition }) {
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
 
+  let mainImg;
+  let previews;
+  if (edition.exclusivepreviews?.length > 0) {
+    ([{ thumburl: mainImg }] = edition.exclusivepreviews);
+    previews = edition.exclusivepreviews.slice(1);
+  } else {
+    mainImg = edition.img;
+    previews = edition.exclusivepreviews;
+  }
+
   return (
     <>
       {modalBuyBurnData && (
@@ -143,11 +153,11 @@ export default function EditionScreen({ work, edition }) {
             { renderPurchaseSummary() }
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
-            <ImageWithVisualizer src={edition.img} border="true">
-              <img className={style.image} ref={imageRef} alt={work.name} src={edition.img} onLoad={onWindowResize} />
+            <ImageWithVisualizer src={mainImg} border="true">
+              <img className={style.image} ref={imageRef} alt={work.name} src={mainImg} onLoad={onWindowResize} />
             </ImageWithVisualizer>
             <div ref={bottomRef}>
-              {edition.exclusivepreviews?.length && (
+              {previews.length && (
                 <>
                   <div className={style.containerExclusiveContentTitle}>
                     <Icon size={20} name="lock" />
@@ -155,7 +165,7 @@ export default function EditionScreen({ work, edition }) {
                       {edition.exclusivepreviews?.length} {translation.exclusiveContent}
                     </Text>
                   </div>
-                  <Slider exclusivePreviews={edition.exclusivepreviews} />
+                  <Slider exclusivePreviews={previews} />
                 </>
               )}
             </div>
