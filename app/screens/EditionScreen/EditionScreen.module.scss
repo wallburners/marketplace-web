@@ -54,9 +54,18 @@
     }
   }
 }
+
+.profileAndRarenessContainer {
+  display:flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
 .rarenessContainer {
+  padding-top: $rightContainerPadding;
   margin-bottom: 20px;
 }
+
 .purchaseSummary {
   display: flex;
   flex-direction: row;
@@ -84,6 +93,7 @@
 
     .containerTitle {
       padding: $rightContainerPadding;
+      padding-top: 0;
       display: none;
       @include breakpoint(lg) {
        display: initial;

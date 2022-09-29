@@ -4,71 +4,33 @@ import Burn from "app/assets/img/icon/burn.svg";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 
-export default function EditionFlag({ type, text }) {
+export default function EditionFlag({ type, text, multiline }) {
   const translation = useTranslation();
 
   function renderText(rareness) {
     return <h3>{text} {rareness}</h3>;
   }
 
-  function renderRare() {
-    if (type === "rare") {
-      return (
-        <>
-          <div className={style.containerImage}>
-            <Image src={Burn} layout="fixed" width={20} height={20} />
-          </div>
-          <span>
-            { renderText(translation.rare) }
-          </span>
-        </>
-      );
-    }
+  function renderFlames(n) {
+    return [...Array(n)].map((e, i) => 
+      <div className={style.containerImage} key={i}>
+        <Image src={Burn} layout="fixed" width={20} height={20} />
+      </div>
+    );
   }
 
-  function renderHyperRare() {
-    if (type === "ultrarare") {
-      return (
-        <>
-          <div className={style.containerImage}>
-            <Image src={Burn} layout="fixed" width={20} height={20} />
-          </div>
-          <div className={style.containerImage}>
-            <Image src={Burn} layout="fixed" width={20} height={20} />
-          </div>
-          <span>
-            { renderText(translation.ultrarare) }
-          </span>
-        </>
-      );
-    }
-  }
-  function renderUnique() {
-    if (type === "unique") {
-      return (
-        <>
-          <div className={style.containerImage}>
-            <Image src={Burn} layout="fixed" width={20} height={20} />
-          </div>
-          <div className={style.containerImage}>
-            <Image src={Burn} layout="fixed" width={20} height={20} />
-          </div>
-          <div className={style.containerImage}>
-            <Image src={Burn} layout="fixed" width={20} height={20} />
-          </div>
-          <span>
-            { renderText(translation.unique) }
-          </span>
-        </>
-      );
-    }
-  }
+  const flames = { rare: 1, ultrarare: 2, unique: 3 }[type];
+  const rareness = translation[type];
+  const direction = multiline ? 'column' : 'row';
 
   return (
-    <div className={style.container}>
-      {renderRare()}
-      {renderHyperRare()}
-      {renderUnique()}
+    <div className={style.container} style={{ flexDirection : direction }}>
+      <div className={style.flameContainer}>
+        { renderFlames(flames) }
+      </div>
+      <div>
+        <span>{ renderText(rareness) }</span>
+      </div>
     </div>
   );
 }

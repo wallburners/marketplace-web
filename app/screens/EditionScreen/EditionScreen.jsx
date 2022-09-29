@@ -110,11 +110,32 @@ export default function EditionScreen({ work, edition }) {
       setWrapperCenterWidth("100%");
     }
   }
+
   useEffect(() => {
     window.addEventListener("resize", onWindowResize);
     onWindowResize();
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
+
+  function renderProfileAndRareness() {
+    if (edition.profileimg) {
+      return (
+        <div className={style.profileAndRarenessContainer}>
+          <div>
+            <img className={style.image} src={edition.img} width="100" height="100" />
+          </div>
+          <div className={style.rarenessContainer}>
+            <EditionFlag type={edition.rarenesscode} multiline={true} />
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div className={style.rarenessContainer}>
+        <EditionFlag type={edition.rarenesscode} />
+      </div>
+    );
+  }
 
   let mainImg;
   let previews;
@@ -141,9 +162,7 @@ export default function EditionScreen({ work, edition }) {
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerTitle}>
-            <div className={style.rarenessContainer}>
-              <EditionFlag type={edition.rarenesscode} />
-            </div>
+            { renderProfileAndRareness() }
             <Text linkTo={`/work/${work.id}`} type="h1">
               {work.name}
             </Text>
@@ -174,9 +193,7 @@ export default function EditionScreen({ work, edition }) {
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerTitle}>
-              <div className={style.rarenessContainer}>
-                <EditionFlag type={edition.rarenesscode} />
-              </div>
+              { renderProfileAndRareness() }
               <Text linkTo={`/work/${work.id}`} type="h2">
                 {work.name}
               </Text>
