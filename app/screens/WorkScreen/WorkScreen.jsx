@@ -62,117 +62,108 @@ export default function WorkScreen({ work = {} }) {
   }
 
   function renderCoordinates() {
-    const lat = Math.abs(work.lat).toFixed(4) + "° " + (work.lat > 0 ? "N" : "S");
-    const lg = Math.abs(work.long).toFixed(4) + "° " + (work.long > 0 ? "E" : "W");
+    if (work.lat === undefined || work.long === undefined) {
+      return <></>;
+    }
+    const lat = `${Math.abs(work.lat).toFixed(4)}° ${work.lat > 0 ? 'N' : 'S'}`;
+    const lg = `${Math.abs(work.long).toFixed(4)}° ${work.long > 0 ? 'E' : 'W'}`;
     return (
-      <Text>
-        <h2>{lat + ", " + lg}</h2>
-      </Text>
+      <div>
+        <Text><h2>{lat + ", " + lg}</h2></Text>
+      </div>
     );
   }
 
-  function renderUnrevealedTop() {
-    if (work.revealtimestamp) {
-      return  (<>
-        <div className={style.artistAndOptionsContainer}>
-          { work.artists && work.artists.length > 0 && (<div>
-            <Link href={`/artist/${work.artists[0].id}`}>
-              <a className={style.artistLink}>
-                <div className={style.artistContainer}>
-                  <img src={work.artists[0].img} alt={work.artists[0].name} />
-                  <div className={style.info}>
-                    <div>
-                      <Text type="bold">
-                        <h2>{work.artists[0].name}</h2>
-                      </Text>
-                    </div>
-                    <div>
-                      <Text type="small">
-                        {work.artists[0].workscount} {translation.artworks}
-                      </Text>
-                    </div>
-                  </div>
-                </div>
-              </a>
-            </Link>
-          </div>)}
-
-          <div className={style.optionsContainer}>
-            <button className={style.buttonLike}>
-              <ButtonLike likecount={work.likecount} workId={work.id}
-                          userliked={work.userliked} />
-            </button>
-            <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
-              {translation.share}
-            </ButtonWithIcon>
-          </div>
-          <div className={style.tagsContainer}>
-            {work.tags?.map((tag, index) => (
-              <Tag key={"tag-work-" + tag + "-" + index} name={tag} />
-            ))}
-          </div>
-        </div>
-        <hr />
-      </>);
-    }
- }
-
-  function renderRevealedTop() {
-    if (work.revealtimestamp) {
-      return <></>;
-    }
-    return  (<>
-      <div className={style.titleContainer}>
-        <Text type="h1">
-          <h1>{work.name}</h1>
-        </Text>
-      </div>
-      <div className={style.artistAndOptionsContainer}>
-        { work.artists && work.artists.length > 0 && (<div>
-          <Link href={`/artist/${work.artists[0].id}`}>
-            <a className={style.artistLink}>
-              <div className={style.artistContainer}>
-                <img src={work.artists[0].img} alt={work.artists[0].name} />
-                <div className={style.info}>
-                  <div>
-                    <Text type="bold">
-                      <h2>{work.artists[0].name}</h2>
-                    </Text>
-                  </div>
-                  <div>
-                    <Text type="small">
-                      {work.artists[0].workscount} {translation.artworks}
-                    </Text>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </Link>
-        </div>)}
-
-        <div className={style.optionsContainer}>
-          <button className={style.buttonLike}>
-            <ButtonLike likecount={work.likecount} workId={work.id}
-                        userliked={work.userliked} />
-          </button>
-          <ButtonWithIcon responsive icon="share" onClick={handleOnClickShare}>
-            {translation.share}
-          </ButtonWithIcon>
-        </div>
-      </div>
-      <hr />
-      <div className={style.informationsContainer}>
+  function renderBirth() {
+    if (work.timestamp > 0) {
+      return (
         <div>
           <Text>
             <h2>{Utils.toFancyDate(work.timestamp)}</h2>
           </Text>
         </div>
-        <div>{renderCoordinates()}</div>
+      );
+    }
+    return <></>;
+  }
+
+  function renderTags() {
+    if (work.tags?.length > 0) {
+      return (
         <div className={style.tagsContainer}>
           {work.tags?.map((tag, index) => (
             <Tag key={"tag-work-" + tag + "-" + index} name={tag} />
           ))}
         </div>
+      );
+    }
+    return <></>;
+  }
+
+  function renderTitle() {
+    if (work.name) {
+      return (
+        <div className={style.titleContainer}>
+          <Text type="h1"><h1>{work.name}</h1></Text>
+        </div>
+      );
+    }
+    return <></>;
+  }
+
+  function renderOneArtist() {
+    return (
+      <div>
+        <Link href={`/artist/${work.artists[0].id}`}>
+          <a className={style.artistLink}>
+            <div className={style.artistContainer}>
+              <img src={work.artists[0].img} alt={work.artists[0].name} />
+              <div className={style.info}>
+                <div>
+                  <Text type="bold">
+                    <h2>{work.artists[0].name}</h2>
+                  </Text>
+                </div>
+                <div>
+                  <Text type="small">
+                    {work.artists[0].workscount} {translation.artworks}
+                  </Text>
+                </div>
+              </div>
+            </div>
+          </a>
+        </Link>
+      </div>
+    );
+  }
+
+
+  function renderTop() {
+    const hasArtist = work.artists?.length > 0;
+    const direction = hasArtist ? 'column' : 'row';
+
+    return  (<>
+      <div className={style.taoContainer} style={{flexDirection: direction}} >
+        { renderTitle() }
+        <div className={style.artistAndOptionsContainer}>
+          { hasArtist && renderOneArtist() }
+          <div className={style.optionsContainer}>
+            <button className={style.buttonLike}>
+              <ButtonLike likecount={work.likecount} workId={work.id}
+                          userliked={work.userliked} />
+            </button>
+            <ButtonWithIcon responsive icon="share"
+                            onClick={handleOnClickShare}>
+              {translation.share}
+            </ButtonWithIcon>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <div className={style.informationsContainer}>
+        { renderTags() }
+        { renderCoordinates() }
+        { renderBirth() }
       </div>
       <hr />
     </>);
@@ -217,8 +208,7 @@ export default function WorkScreen({ work = {} }) {
       <BackgroundWithOverlay image={bgImg}>
         <Header mode="fade" />
         <Container>
-          { renderRevealedTop() }
-          { renderUnrevealedTop() }
+          { renderTop() }
           <div className={style.descriptionContainer}>
             <Description truncHeight={200} overlayColor="#121212">
               {work.description}

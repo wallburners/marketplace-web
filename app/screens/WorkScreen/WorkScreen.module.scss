@@ -1,78 +1,82 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
-.titleContainer {
-  margin-top: 40px;
-  @include breakpoint( md ) {
-    margin-top: 80px;
-  }
-}
-
-.artistAndOptionsContainer {
+.taoContainer {
   display: flex;
-
   justify-content: space-between;
-  margin-top : 50px;
 
-
-  .artistLink {
-    display: inline-block;
-  }
-  .artistContainer {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    img {
-      border-radius: 50%;
-      width: 40px;
-      height : 40px
+  .titleContainer {
+    margin-top: 40px;
+    @include breakpoint( md ) {
+      margin-top: 80px;
     }
-    .info {
-      margin-left: 15px;
-       * {
-        cursor: pointer;
+  }
+
+  .artistAndOptionsContainer {
+    display: flex;
+
+    justify-content: space-between;
+    margin-top : 50px;
+
+    .artistLink {
+      display: inline-block;
+    }
+    .artistContainer {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      img {
+        border-radius: 50%;
+        width: 40px;
+        height : 40px
+      }
+      .info {
+        margin-left: 15px;
+         * {
+          cursor: pointer;
+        }
       }
     }
-  }
 
-  .optionsContainer  {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    text-align: right;
-    > button {
-      margin-left: 20px;
-    }
-    .buttonLike {
-      background-color: transparent;
-      padding: 8px 12px;
-      border: solid 1px #FFF;
-      border-radius: 4px;
-      transition: all 0.2s ease;
+    .optionsContainer  {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+      align-self: flex-end;
+      > button {
+        margin-left: 20px;
+      }
+      .buttonLike {
+        background-color: transparent;
+        padding: 8px 12px;
+        border: solid 1px #FFF;
+        border-radius: 4px;
+        transition: all 0.2s ease;
 
-      &:active {
-        transform: scale(0.96);
+        &:active {
+          transform: scale(0.96);
+        }
       }
     }
   }
 }
 
 .informationsContainer {
-  display: grid;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
   > * {
     margin: 3px 0;
   }
-  @include breakpoint( md ) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 
-.tagsContainer {
-  > *:not(:first-child) {
-    margin-left: 20px;
-  }
-  @include breakpoint( md ) {
-    text-align: right;
+  .tagsContainer {
+    > *:not(:first-child) {
+      margin-left: 20px;
+    }
+    @include breakpoint( md ) {
+      text-align: right;
+    }
   }
 }
 
