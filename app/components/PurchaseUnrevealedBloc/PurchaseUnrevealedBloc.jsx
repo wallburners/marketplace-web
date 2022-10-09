@@ -28,6 +28,11 @@ export default function PurchaseUnrevealedBloc({ work }) {
     if (work.revealtimestamp > 0) {
       return (
         <div className={style.purchase}>
+          <div className={style.imageContainer}>
+            <ImageWithVisualizer src={work.img} border="true">
+              <img src={work.img} />
+            </ImageWithVisualizer>
+          </div>
           <div className={style.purchaseInfo}>
             {work.left === 0 && (<Text>
               All burns sold. Reveal on {Utils.toFancyDate(work.revealtimestamp)}
@@ -50,11 +55,6 @@ export default function PurchaseUnrevealedBloc({ work }) {
                 </Button>
               </div>
             </>)}
-          </div>
-          <div className={style.imageContainer}>
-            <ImageWithVisualizer src={work.img} border="true">
-              <img src={work.img} />
-            </ImageWithVisualizer>
           </div>
         </div>
       );
