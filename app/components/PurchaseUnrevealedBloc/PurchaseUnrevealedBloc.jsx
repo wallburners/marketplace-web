@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import style from "./PurchaseUnrevealedBloc.module.scss";
+import { Utils } from "app/utils";
 import {
   Availability,
   Button,
@@ -28,28 +29,27 @@ export default function PurchaseUnrevealedBloc({ work }) {
       return (
         <div className={style.purchase}>
           <div className={style.purchaseInfo}>
-            <div className={style.available} >
-              <Text>
-                {work.left === 0 && (<>
-                  All burns sold. Reveal on 
-                  {Utils.toFancyDate(work.revealtimestamp)}
-                </>)}
-                {work.left > 0 && (
+            {work.left === 0 && (<Text>
+              All burns sold. Reveal on {Utils.toFancyDate(work.revealtimestamp)}
+            </Text>)}
+            {work.left > 0 && (<>
+              <div className={style.available} >
+                <Text>
                   <Availability total={work.total} left={work.left} />
-                )}
-              </Text>
-            </div>
-            <div className={style.rareness} >
-              { work.editions?.map((e) => (
-                <EditionFlag type={e.rarenesscode} text={e.total} key={e.id} />
-              )) }
-            </div>
-            <div className={style.buy} >
-              <Button stretch type="small"
-                      onClick={() => handleOnClickBuy()}>
-                {translation.unrevealed.buy} - {work.pricetag}
-              </Button>
-            </div>
+                </Text>
+              </div>
+              <div className={style.rareness} >
+                { work.editions?.map((e) => (
+                  <EditionFlag type={e.rarenesscode} text={e.total} key={e.id}/>
+                )) }
+              </div>
+              <div className={style.buy} >
+                <Button stretch type="small"
+                        onClick={() => handleOnClickBuy()}>
+                  {translation.unrevealed.buy} - {work.pricetag}
+                </Button>
+              </div>
+            </>)}
           </div>
           <div className={style.imageContainer}>
             <ImageWithVisualizer src={work.img} border="true">
