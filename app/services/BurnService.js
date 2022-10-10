@@ -10,10 +10,10 @@ class BurnService {
 
   async prepareBuy(editionId, burnRank) {
     try {
-      let contract = new Web3.eth.Contract(WB.abi, Constants.WB_CONTRACT_ADDRESS);
       let buyer = await userService.getCurrentWalletAddress();
       let response = await Api().get(Routes.URL_BURN_PURCHASE_TOKEN(editionId, burnRank));
-      const { price, pricetag, params } = response.data;
+      const { price, pricetag, params, contractaddr } = response.data;
+      let contract = new Web3.eth.Contract(WB.abi, contractaddr);
       const buyCall = contract.methods.buyAtPrice(...params);
       const gasEstimate = await buyCall.estimateGas({
         from: buyer,
@@ -32,14 +32,13 @@ class BurnService {
 
   async prepareUnrevealedBuy(workId, burnRank) {
     try {
-      const contract = new Web3.eth.Contract(
-        WB.abi,
-        Constants.WB_CONTRACT_ADDRESS,
-      );
       const buyer = await userService.getCurrentWalletAddress();
-      const { data: { price, pricetag, params } } = await Api().get(
+      const { data:
+        { contractaddr, price, pricetag, params },
+      } = await Api().get(
         Routes.URL_UNREVEALED_BURN_PURCHASE_TOKEN(workId),
       );
+      const contract = new Web3.eth.Contract(WB.abi, contractaddr);
       const buyCall = contract.methods.buyAtPrice(...params);
       const gasEstimate = await buyCall.estimateGas({
         from: buyer,
