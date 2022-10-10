@@ -15,6 +15,7 @@ const app = {
   outOf: "out of",
   unrevealed: {
     buy: "Draw",
+    allSold: d => `All burns sold. Reveal on ${d}`,
   },
   editionBuy: "View full content - Buy",
   transfer: "Transfer",

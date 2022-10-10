@@ -35,7 +35,7 @@ export default function PurchaseUnrevealedBloc({ work }) {
           </div>
           <div className={style.purchaseInfo}>
             {work.left === 0 && (<Text>
-              All burns sold. Reveal on {Utils.toFancyDate(work.revealtimestamp)}
+              {translation.unrevealed.allSold(Utils.toFancyDate(work.revealtimestamp))}
             </Text>)}
             {work.left > 0 && (<>
               <div className={style.available} >

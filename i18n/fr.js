@@ -14,6 +14,7 @@ const app = {
   outOf: "parmi",
   unrevealed: {
     buy: "Acheter au sort",
+    allSold: d => ` Tout est vendu. Reveal : ${d}`,
   },
   editionBuy: "Voir tout le contenu - Acheter",
   transfer: "Transférer",
