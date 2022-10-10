@@ -49,11 +49,9 @@ const app = {
   },
   whitelisted: "en whitelist",
   menu: [
-    { url: "/collections_fr/", label: "collections" },
-    { url: "/backtothestreet_fr/", label: "give back to the street" },
-    { url: "/burnparis22_fr/", label: "#burnparis22" },
-    { url: "/team_fr/", label: "equipe et roadmap" },
     { url: "/about_fr/", label: "A propos" },
+    { url: "/team_fr/", label: "L'equipe" },
+    { url: "/backtothestreet_fr/", label: "back to the street" },
     { url: "/contact_fr/", label: "contactez-nous" },
   ],
   homeUrl: "/",

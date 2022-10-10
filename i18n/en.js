@@ -52,11 +52,9 @@ const app = {
   },
   whitelisted: "in whitelist",
   menu: [
-    { url: "/collections_en/", label: "collections" },
+    { url: "/about_en/", label: "About" },
+    { url: "/team_en/", label: "the team" },
     { url: "/backtothestreet_en/", label: "give back to the street" },
-    { url: "/burnparis22_en/", label: "#burnparis22" },
-    { url: "/team_en/", label: "team and roadmap" },
-    { url: "/about_en/", label: "About Wall Burners" },
     { url: "/contact_en/", label: "contact" },
   ],
   homeUrl: "/home_en",
