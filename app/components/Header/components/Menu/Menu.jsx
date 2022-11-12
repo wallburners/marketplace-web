@@ -7,11 +7,15 @@ import useTranslation from "i18n";
 import { userService } from "app/services";
 import { useMetaMask } from "app/hooks";
 import { Utils } from "app/utils";
+import { LoginForm } from "app/forms";
 import { LanguageSwitch, ModalCreateCollector } from "../index";
 
 export default function Menu({ onClose }) {
   const [menuStyle, setMenuStyle] = useState({});
   const [loading, setLoading] = useState(false);
+  const [loginForm, setLoginForm] = useState(false);
+  const [loginData, setLoginData] = useState({});
+  const [loginMessage, setLoginMessage] = useState();
   const [overlayStyle, setOverlayStyle] = useState({});
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
 
@@ -59,18 +63,39 @@ export default function Menu({ onClose }) {
 
   async function handleLogin() {
     setLoading(true);
-
-    try {
-      await isMetaMaskInstalled();
-      let login = await userService.login();
-      setUser(login);
-    } catch (error) {
-      console.error("error");
-      if (error.message === userService.NO_COLLECTOR) {
-        setShowModalCreateCollector(true);
+    if (loginForm && loginData.valid === true) {
+      try {
+        const login = await userService.loginWithPassword(
+          loginData.email,
+          loginData.password,
+        );
+        setUser(login);
+        setLoginForm(false);
+      } catch (error) {
+        setLoginMessage(translation.message.invalidLogin);
+      }
+    } else {
+      try {
+        const login = await userService.login();
+        setUser(login);
+      } catch (error) {
+        if (error.message === userService.NO_COLLECTOR) {
+          setShowModalCreateCollector(true);
+        } else if (error.message === userService.NO_METAMASK) {
+          setLoginForm(true);
+        }
       }
     }
     setLoading(false);
+  }
+
+  function handleLoginDataChange(data) {
+    setLoginData(data);
+    //  This is called on reinit and we want to keep the message until the 
+    // user types in something
+    if (data.email || data.password) {
+      setLoginMessage();
+    }
   }
 
   function renderUserOrConnexion() {
@@ -89,14 +114,19 @@ export default function Menu({ onClose }) {
             </a>
           </Link>
           <div className={style.connexionContainer}>
-            <div className={style.logout} onClick={handleLogout}>
-              <Text type="bold">{translation.logout}</Text>
+            <div className={style.loginButtonContainer}>
+              <span className={style.logout} onClick={handleLogout}>
+                <Text type="bold">{translation.logout}</Text>
+              </span>
             </div>
           </div>
         </>
       );
     }
 
+    const lbStyle = loginData.valid === false ? style.loginButtonDisabled
+      : style.loginButton;
+    const lbTextColor = loginData.valid === false ? 'grey' : undefined;
     return (
       <>
         <div className={style.emptyAvatar}>
@@ -106,9 +136,26 @@ export default function Menu({ onClose }) {
           {loading ? (
             <Loader />
           ) : (
-            <div className={style.loginButton} onClick={handleLogin}>
-              <Text type="bold">{translation.login}</Text>
-            </div>
+            <>
+              { loginForm ? (
+                <>
+                  <LoginForm onChange={handleLoginDataChange} />
+                  { loginMessage ? (
+                    <Text type="small" color="red">{loginMessage}</Text>
+                  ) : (
+                    <></>
+                  )}
+                </>
+              ) : (
+                <>
+                </>
+              )}
+              <div className={style.loginButtonContainer}>
+                <span className={lbStyle} onClick={handleLogin}>
+                  <Text type="bold" color={lbTextColor}>{translation.login}</Text>
+                </span>
+              </div>
+            </>
           )}
         </div>
       </>

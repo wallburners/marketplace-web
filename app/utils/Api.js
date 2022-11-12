@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Constants, Web3 } from "app/utils";
+import { Constants, Web3, Routes } from "app/utils";
 import { userService } from "app/services";
 import Cookies from "universal-cookie";
 
@@ -10,7 +10,9 @@ instance.interceptors.response.use(
     return response;
   },
   async function (error) {
-    if (401 === error.response?.status) {
+    const isLoginWithPassword = error.response?.config?.method === 'post'
+      && error.response?.config?.url === Routes.URL_LOGIN;
+    if (401 === error.response?.status && !isLoginWithPassword) {
       console.debug("401, trying to log again.");
       let authenticateHdr = error.response.headers[Constants.HEADER_AUTHENTICATE];
       let bearerStart = 'Bearer realm="wbr", challenge="';

@@ -1,9 +1,9 @@
 import { InputText, Text } from "app/components";
 import style from "./LoginForm.module.scss";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useTranslation from "i18n";
 import { useForm } from "app/hooks";
-import { Constants } from "../../utils";
+import { Constants, Regexp } from "../../utils";
 
 export default function LoginForm({ onChange }) {
   const translation = useTranslation();
@@ -11,19 +11,35 @@ export default function LoginForm({ onChange }) {
     email: undefined,
     password: undefined,
   });
+  const [valid, setValid] = useState(false);
 
   useEffect(() => {
-    onChange(data);
-  }, [data]);
+    onChange({valid, ...data});
+  }, [valid, data]);
 
   return (
     <div>
       <div className={style.container}>
         <div className={style.rowContainer}>
-          <InputText required label={translation.email} {...getInputProps("email")} />
+          <InputText
+            required
+            label={translation.email}
+            regexp={Regexp.email}
+            onError={ (isError) => setValid(!isError) }
+            error={translation.message.formEmailInput}
+            {...getInputProps("email")}
+          />
         </div>
         <div className={style.rowContainer}>
-          <InputText type="password" label={translation.password} {...getInputProps("password")} />
+          <InputText
+            required
+            type="password"
+            label={translation.password}
+            regexp={/.{12,}/}
+            onError={ (isError) => setValid(!isError) }
+            error={translation.message.formPasswordSize}
+            {...getInputProps("password")}
+          />
         </div>
       </div>
     </div>

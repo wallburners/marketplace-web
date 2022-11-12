@@ -59,6 +59,8 @@ const app = {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
     formEthInput: "La saisie doit être numérique, séparée par des points",
     formEmailInput: "L'adresse saisie n'est pas valide",
+    formPasswordSize: "12 caractères minimum",
+    invalidLogin: "Email/mot de passe invalide",
   },
   modalEditProfile: {
     title: "Editer le profil",

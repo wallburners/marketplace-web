@@ -62,6 +62,8 @@ const app = {
     noMetaMask: "You must install Metamask to use Wall Burners",
     formEthInput: "Digits only, decimal separator is dot",
     formEmailInput: "The email entered is not valid",
+    formPasswordSize: "12 characters minimum",
+    invalidLogin: "Invalid email or password",
   },
   modalEditProfile: {
     title: "Edit your profile",
