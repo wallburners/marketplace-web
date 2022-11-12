@@ -107,6 +107,7 @@ const app = {
     title: "Complete the purchase",
     confirm: "Confirm purchase",
     createAccountAndConfirm: "Create account and confirm purchase",
+    createAccount: "Create account",
     error: "There was an error : ",
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction.",
@@ -117,6 +118,7 @@ const app = {
   transactionStatus: {
     pending: "Waiting for MetaMask",
     running: "Waiting for the blockchain validation, please do not close this window...",
+    runningCC: "Waiting for your bank's approval, please do not close this window...",
     confirm: value => `Transaction confirmation : ${value} nodes`,
     receipt: "The transaction has been accepted",
   },
@@ -171,11 +173,17 @@ Cheers,`,
   firstname: "Firstname",
   lastname: "Name",
   email: "Email",
+  password: "Password",
   description: "Description",
   socials: "Social networks",
   cgu: {
     text1: "By clicking this box, I accept the ",
     text2: "Wall Burners terms and conditions",
+  },
+  loginForm: {
+    signin: "Signin",
+    signup: "Signup",
+    installmmask: "Install Metamask",
   },
   copy: "Copy",
   copied: "Copied",

@@ -12,9 +12,10 @@ class UserService {
     try {
       await Web3.eth.requestAccounts();
       let accounts = await Web3.eth.getAccounts();
+      console.log(`Available accounts: ${accounts}`);
       return accounts[0];
     } catch (error) {
-      console.error("Can't get current connected wallet address", error);
+      console.warn("Can't get current connected wallet address", error);
       return undefined;
     }
   }
@@ -81,12 +82,26 @@ class UserService {
       let loginRequest = await Api().get(Routes.URL_LOGIN);
       let user = await this.getCollector(loginRequest?.data?.collectorId);
       localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
+      //   This information is valid only after a call to login, so it
+      //  should not be set in the local storage.
+      user.level = loginRequest.level;
       return user;
     } catch (error) {
       if (error.response && error.response.status === 403) {
         throw Error(this.NO_COLLECTOR);
       }
+      throw error;
     }
+  }
+
+  async loginWithPassword(email, password) {
+    const loginResp = await Api().post(Routes.URL_LOGIN, {email, password});
+    localStorage.setItem(Constants.WB_AUTH_TOKEN, loginResp?.data?.header);
+    const cookies = new Cookies();
+    cookies.set("Authorization", loginResp?.data?.header, { path: "/" });
+    const user = await this.getCollector(loginResp?.data?.collectorId);
+    localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
+    return user;
   }
 
   logout() {

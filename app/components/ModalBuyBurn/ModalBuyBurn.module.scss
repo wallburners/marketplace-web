@@ -46,6 +46,10 @@
 .containerButton {
   text-align: center;
 }
+.containerLoginButton {
+  display: flex;
+  justify-content: space-between;
+}
 .containerButtonSuccess {
   margin-top: 20px;
 }

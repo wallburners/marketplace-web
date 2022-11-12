@@ -39,7 +39,7 @@ export default function InputText({
           {error}
         </Text>
       )}
-      {type === "input" && (
+      { (type === "input" || type === "password") && (
         <div className={style.inputContainer}>
           {icon && (
             <div className={style.iconContainer}>
@@ -49,7 +49,7 @@ export default function InputText({
           <input
             required={required}
             className={`${icon && style.icon} ${isOnError && style.error}`}
-            type="text"
+            type={type === 'input' ? 'text' : type}
             onChange={({ target }) => handleOnChange(target.value)}
             {...rest}
           />

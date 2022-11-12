@@ -5,14 +5,18 @@ import useTranslation from "i18n";
 import { useForm } from "app/hooks";
 import { Constants } from "../../utils";
 
-export default function CreateCollectorForm({ onChange }) {
+export default function CreateCollectorForm({ onChange, withPassword }) {
   const translation = useTranslation();
-  const { data, setData, getInputProps } = useForm({
+  const initForm = {
     name: undefined,
     description: undefined,
     email: undefined,
     cgvcheck: false,
-  });
+  };
+  if (withPassword) {
+    initForm.password = undefined;
+  }
+  const { data, setData, getInputProps } = useForm(initForm);
 
   useEffect(() => {
     onChange(data);
@@ -28,6 +32,12 @@ export default function CreateCollectorForm({ onChange }) {
         <div className={style.rowContainer}>
           <InputText required label={translation.email} {...getInputProps("email")} />
         </div>
+        { withPassword && (
+          <div className={style.rowContainer}>
+            <InputText required label={translation.password}
+                       type="password" {...getInputProps('password')} />
+          </div>
+        )}
         <div className={style.rowContainer}>
           <InputText type="textarea" label={translation.description} {...getInputProps("rawdescription")} />
         </div>

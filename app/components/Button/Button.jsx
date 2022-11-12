@@ -5,7 +5,7 @@ import React from "react";
 
 export default React.forwardRef(
   (
-    { type = "small-outlined", stretch = false, onClick, linkTo, targetBlank, disabled, loading = false, children },
+    { type = "small-outlined", stretch = false, onClick, linkTo, targetBlank, disabled, loading = false, children, submit = false },
     ref
   ) => {
     if (loading) {
@@ -29,6 +29,7 @@ export default React.forwardRef(
         ref={ref}
         disabled={disabled}
         onClick={onClick}
+        type={submit !== false ? 'submit' : 'button'}
         className={`${style.button} ${stretch && style.stretch} ${disabled && style.disabled} ${type && style[type]}`}
       >
         {loading ? <Loader /> : children}

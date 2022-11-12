@@ -104,6 +104,7 @@ const app = {
     title: "Compléter l'achat",
     confirm: "Confirmer l'achat",
     createAccountAndConfirm: "Créer un compte et confirmer l'achat",
+    createAccount: "Créer un compte",
     error: "Une erreur est survenue : ",
     errors: {
       "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
@@ -114,6 +115,7 @@ const app = {
   transactionStatus: {
     pending: "En attente de MetaMask",
     running: "En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...",
+    runningCC: "Validation par votre banque en cours, merci de ne pas fermer la fenêtre ...",
     confirm: value => `Confirmation de la transaction : ${value} noeuds`,
     receipt: "La transaction a bien été acceptée.",
   },
@@ -168,11 +170,17 @@ A bientôt,`,
   firstname: "Prénom",
   lastname: "Nom",
   email: "Email",
+  password: "Mot de passe",
   description: "Description",
   socials: "Réseaux sociaux",
   cgu: {
     text1: "En cochant cette case, j’accepte les ",
     text2: "conditions de vente de Wallburners",
+  },
+  loginForm: {
+    signin: "Se connecter",
+    signup: "Créer un compte",
+    installmmask: "Installer Metamask",
   },
   copy: "Copier",
   copied: "Copié",

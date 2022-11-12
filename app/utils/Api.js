@@ -15,7 +15,7 @@ instance.interceptors.response.use(
       let authenticateHdr = error.response.headers[Constants.HEADER_AUTHENTICATE];
       let bearerStart = 'Bearer realm="wbr", challenge="';
 
-      let account = await userService.getCurrentWalletAddress();
+      const account = await userService.getCurrentWalletAddress();
       if (account) {
         let challenge = authenticateHdr.slice(bearerStart.length, -1);
         let signed = await Web3.eth.personal.sign(challenge, account, "");
@@ -27,7 +27,8 @@ instance.interceptors.response.use(
         error.config.headers["Authorization"] = token;
         return instance.request(error.config);
       } else {
-        // TODO no account ?
+        console.log('No wallet to connect. Use alternate method.');
+        return Promise.reject(Error(userService.NO_METAMASK));
       }
     } else {
       return Promise.reject(error);

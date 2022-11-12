@@ -15,7 +15,6 @@ import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
-import { useMetaMask } from "app/hooks";
 import { Web3 } from "app/utils";
 
 const BREAKPOINT_LG = 900;
@@ -26,7 +25,6 @@ export default function EditionScreen({ work, edition }) {
   const containerRightRef = useRef();
   const imageRef = useRef();
   const bottomRef = useRef();
-  const { isMetaMaskInstalled } = useMetaMask();
 
   const [modalBuyBurnData, setModalBuyBurnData] = useState();
   const [wrapperCenterWidth, setWrapperCenterWidth] = useState("50vh");

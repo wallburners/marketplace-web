@@ -1,20 +1,33 @@
 import { Button, Loader, Modal, Text } from "app/components";
 import style from "./ModalBuyBurn.module.scss";
+import creditCardStyle from "./CreditCardStyle.js";
 import { burnService, userService } from "app/services";
 import Image from "next/image";
+import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { Constants } from "app/utils";
-import { CreateCollectorForm } from "app/forms";
+import { LoginForm, CreateCollectorForm } from "app/forms";
 import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 
+const CollectorFormMode = Object.freeze({
+    OFF: Symbol("off"),
+    PASSWORD: Symbol("password"),
+    WALLET: Symbol("wallet"),
+});
+
 export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }) {
+  const router = useRouter();
   const { user, setUser } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [collectorData, setCollectorData] = useState();
-  const [showCollectorForm, setShowCollectorForm] = useState(false);
+  const [loginData, setLoginData] = useState();
+  const [collectorFormMode, setCollectorFormMode] =
+    useState(CollectorFormMode.OFF);
+  const [showLoginForm, setShowLoginForm] = useState(false);
+  const [creditCardData, setCreditCardData] = useState(undefined);
   const [closable, setClosable] = useState(true);
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
@@ -27,17 +40,23 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
 
   async function load() {
-    if (user?.id === undefined) {
-      try {
-        await isMetaMaskInstalled();
-        let login = await userService.login();
-        setUser(login);
-      } catch (error) {
-        if (error.message === userService.NO_COLLECTOR) {
-          setShowCollectorForm(true);
-        } else if (error.message === userService.NO_METAMASK) {
-          alert(translation.message.noMetaMask);
+    try {
+      //  Always login to check validity of credentials.
+      const login = await userService.login();
+      setUser(login);
+      // We will need strong auth, so require it early (before CC).
+      if (login.ethAddr === undefined) {
+        if (login.level !== 'strong') {
+          setShowLoginForm(true);
+        } else {
+          setCreditCardData('init');
         }
+      }
+    } catch (error) {
+      if (error.message === userService.NO_COLLECTOR) {
+        setCollectorModeForm(CollectorFormMode.WALLET);
+      } else if (error.message === userService.NO_METAMASK) {
+        setShowLoginForm(true);
       }
     }
   }
@@ -45,18 +64,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   useEffect(() => {
     load();
   }, []);
-
-  async function handleOnCreateCollector(event) {
-    event.preventDefault();
-    try {
-      let collector = await userService.createCollector(collectorData);
-      localStorage.setItem(Constants.WB_USER, JSON.stringify(collector));
-      setUser(collector);
-      return handleBuyBurn();
-    } catch (error) {
-      console.error(error);
-    }
-  }
 
   function runBlockchainBuy(prepare) {
     prepare.buyCall
@@ -66,8 +73,12 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       })
       .on("confirmation", function (confirmationNumber) {
         if (transactionStatus !== "SUCCESS") {
-          setTransactionStatus("CONFIRMATION");
           setConfirmationNumber(confirmationNumber);
+          if (confirmationNumber >= Constants.MIN_CONFIRMATION_NODES) {
+            setTransactionStatus("SUCCESS");
+          } else {
+            setTransactionStatus("CONFIRMATION");
+          }
         }
       })
       .on("receipt", function (receipt) {
@@ -153,20 +164,177 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     }
   }
 
+  async function handleOnCreateCollector(event) {
+    event.preventDefault();
+    try {
+      let collector = await userService.createCollector(collectorData);
+      localStorage.setItem(Constants.WB_USER, JSON.stringify(collector));
+      setUser(collector);
+      if (collectorFormMode === CollectorFormMode.WALLET) {
+        return handleBuyBurn();
+      } else {
+        await userService.loginWithPassword(
+          collectorData.email,
+          collectorData.password,
+        );
+        setCreditCardData('init');
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  function renderCollectorForm() {
+    const confirmText = collectorFormMode === CollectorFormMode.WALLET
+      ? translation.modalBuyBurn.createAccountAndConfirm
+      : translation.modalBuyBurn.createAccount;
+    return (
+      <form onSubmit={handleOnCreateCollector}>
+        <div className={style.containerCreateCollectorForm}>
+          <CreateCollectorForm onChange={data => setCollectorData(data)}
+            withPassword={collectorFormMode === CollectorFormMode.PASSWORD} />
+        </div>
+        <div className={style.containerButton}>
+          <Button type="large" submit>{confirmText}</Button>
+        </div>
+      </form>
+    );
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    await userService.loginWithPassword(loginData.email, loginData.password);
+    setShowLoginForm(false);
+    setLoginData(undefined);
+    setCreditCardData('init');
+  }
+
+  async function handleSignup(event) {
+    event.preventDefault();
+    // Just in case there would be someone already connected
+    userService.logout();
+    setUser(undefined);
+    setShowLoginForm(false);
+    setCollectorFormMode(CollectorFormMode.PASSWORD);
+  }
+
+  function renderLoginForm() {
+    return (
+      <form onSubmit={handleLogin}>
+        <div className={style.containerLoginForm}>
+          <LoginForm onChange={data => setLoginData(data)} />
+        </div>
+        <div className={style.containerLoginButton}>
+          <Button type='large' onClick={ handleSignup }>
+            {translation.loginForm.signup}
+          </Button>
+          <Button type='large' submit >
+            {translation.loginForm.signin}
+          </Button>
+        </div>
+        <div>
+          <Text linkTo={Constants.MMASK_DAPP_URL + router.asPath}
+                color='orange'>
+            {translation.loginForm.installmmask}
+          </Text>
+        </div>
+      </form>
+    );
+  }
+
+  async function handleCreditCardBuy(event) {
+    event.preventDefault();
+    try {
+      setTransactionStatus("RUNNING");
+      const tokenResult = await creditCardData.squareCard.tokenize();
+      if (tokenResult.status !== 'OK') {
+        let msg = `Tokenization failed-status: ${tokenResult.status}`;
+        if (tokenResult.errors) {
+          msg += ` and errors: ${JSON.stringify(tokenResult.errors)}`;
+        }
+        handleError(new Error(msg));
+      } else {
+        const { eurocentprice } = creditCardData.creditCardBuyPrep;
+        const verificationDetails = {
+          amount: (eurocentprice / 100).toString(),
+          billingContact: {},
+          currencyCode: 'EUR',
+          intent: 'CHARGE',
+        };
+        const verif = await creditCardData.paymentsApi.verifyBuyer(
+          tokenResult.token,
+          verificationDetails,
+        );
+        const purchaseAndCardInfo = {
+          sourceid : tokenResult.token,
+          eurocentprice,
+          purchasetoken: creditCardData.creditCardBuyPrep.purchasetoken,
+          verificationtoken: verif.token,
+        };
+        await burnService.completeCreditCardBuy(purchaseAndCardInfo);
+        setTransactionStatus("SUCCESS");
+      }
+    } catch (error) {
+      handleError(error);
+    }
+  }
+
+  function renderCreditCard() {
+    const sqHTML = `
+      <form id="payment-form">
+        <div id="card-container"></div>
+      </form>`;
+    return (
+      <div>
+        <div dangerouslySetInnerHTML={{ __html: sqHTML }} />
+        <div className={style.containerButton}>
+          <Button onClick={handleCreditCardBuy} type="small">
+            {translation.modalBuyBurn.confirm}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  useEffect(() => {
+    if (creditCardData === 'init') {
+      (async () => {
+        try {
+          const ccBuy = await burnService.prepareCreditCardBuy(
+            edition.id,
+            burn.rank,
+          );
+          setPricetag(ccBuy.pricetag);
+          const paymentsApi = window.Square.payments(
+            ccBuy.applicationid,
+            ccBuy.locationid,
+          );
+          console.log(creditCardStyle);
+          const card = await paymentsApi.card({
+            style: creditCardStyle,
+          });
+          await card.attach('#card-container'); 
+          setCreditCardData({
+            creditCardBuyPrep: ccBuy,
+            squareCard: card,
+            paymentsApi,
+          });
+        } catch (e) {
+          handleError(e);
+        }
+      })();
+    }
+  }, [creditCardData]);
+
   function renderIdleFooter() {
-    if (showCollectorForm) {
-      return (
-        <form onSubmit={handleOnCreateCollector}>
-          <div className={style.containerCreateCollectorForm}>
-            <CreateCollectorForm onChange={data => setCollectorData(data)} />
-          </div>
-          <div className={style.containerButton}>
-            <Button type="large">
-              {translation.modalBuyBurn.createAccountAndConfirm}
-            </Button>
-          </div>
-        </form>
-      );
+    if (collectorFormMode !== CollectorFormMode.OFF) {
+      return renderCollectorForm();
+    }
+    if (showLoginForm) {
+      return renderLoginForm();
+    }
+    if (creditCardData !== undefined) {
+      return renderCreditCard();
     }
     return (
       <div className={style.containerButton}>
@@ -187,6 +355,8 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         return renderConfirmation();
       case "ERROR":
         return renderError();
+      case "SUCCESS":
+        return renderSuccess();
     }
   }
 
@@ -198,19 +368,20 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       </div>
     );
   }
+
   function renderRunning() {
+    const runningText = creditCardData !== undefined
+      ? translation.transactionStatus.runningCC
+      : translation.transactionStatus.running;
     return (
       <div className={style.containerTextAndLoader}>
         <Loader size={24} />
-        <Text>{translation.transactionStatus.running}</Text>
+        <Text>{runningText}</Text>
       </div>
     );
   }
 
   function renderConfirmation() {
-    if (confirmationNumber >= Constants.MIN_CONFIRMATION_NODES) {
-      return renderSuccess();
-    }
     return (
       <div>
         <div className={style.containerTextAndLoader}>
@@ -249,7 +420,8 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     );
   }
 
-  const showModal = user?.id || showCollectorForm;
+  const showModal = user?.id || collectorFormMode !== CollectorFormMode.OFF
+    || showLoginForm || creditCardData !== undefined;
   return (<>{ showModal &&
     <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>
       {renderIdle()}

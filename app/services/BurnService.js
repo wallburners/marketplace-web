@@ -8,6 +8,28 @@ class BurnService {
     forSale: "for-sale",
   };
 
+  async prepareCreditCardBuy(editionId, burnRank) {
+    try {
+      const url = Routes.URL_BURN_SQUARE_PURCHASE_TOKEN(editionId, burnRank);
+      const response = await Api().get(url);
+      return response.data;
+    } catch (error) {
+      console.error("Can't buy regular burn with credit card", error);
+      throw error;
+    }
+  }
+
+  async completeCreditCardBuy(purchaseAndCardInfo) {
+    try {
+      const url = Routes.URL_SQUARE_PURCHASE_PAYMENT;
+      const response = await Api().post(url, purchaseAndCardInfo);
+      return response.data;
+    } catch (error) {
+      console.error("Can't record payment for burn", error);
+      throw error;
+    }
+  }
+
   async prepareBuy(editionId, burnRank) {
     try {
       let buyer = await userService.getCurrentWalletAddress();

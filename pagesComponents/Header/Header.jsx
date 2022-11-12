@@ -1,6 +1,9 @@
 import Head from "next/head";
+import getConfig from 'next/config';
 
 export default function Header({ title, description, imageUrl, pageUrl }) {
+  const { publicRuntimeConfig } = getConfig();
+  const sqEnv = publicRuntimeConfig.APP_ENV === 'PROD' ? '' : 'sandbox.';
   return (
     <Head>
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,6 +26,7 @@ export default function Header({ title, description, imageUrl, pageUrl }) {
                    gtag('config', 'G-K29321BFM7');`,
         }}
       />
+      <script async src={`https://${sqEnv}web.squarecdn.com/v1/square.js`} />
     </Head>
   );
 }

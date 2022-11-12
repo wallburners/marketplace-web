@@ -1,0 +1,13 @@
+.container {
+  margin-top: 40px;
+
+  .colContainer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .rowContainer {
+    margin-top: 10px;
+  }
+}

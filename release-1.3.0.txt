@@ -1,0 +1,1 @@
+- Define APP_ENV to PROD/PREPROD/INT.
