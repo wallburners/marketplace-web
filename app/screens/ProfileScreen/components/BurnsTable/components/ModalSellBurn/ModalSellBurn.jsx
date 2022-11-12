@@ -56,7 +56,7 @@ export default function ModalSellBurn({ myburn, onSuccess, onClose }) {
           </div>
         </div>
         <div className={style.buttonContainer}>
-          <Button type="large" disabled={computeFormDisabled()}>
+          <Button type="large" submit disabled={computeFormDisabled()}>
             {translation.button.confirmSell}
           </Button>
         </div>
