@@ -3,7 +3,7 @@ import style from "./CreateCollectorForm.module.scss";
 import { useEffect } from "react";
 import useTranslation from "i18n";
 import { useForm } from "app/hooks";
-import { Constants } from "../../utils";
+import { Regexp, Constants } from "../../utils";
 
 export default function CreateCollectorForm({ onChange, withPassword }) {
   const translation = useTranslation();
@@ -30,21 +30,42 @@ export default function CreateCollectorForm({ onChange, withPassword }) {
           <InputText label={translation.lastname} {...getInputProps("name")} />
         </div>
         <div className={style.rowContainer}>
-          <InputText required label={translation.email} {...getInputProps("email")} />
+          <InputText
+            required
+            label={translation.email}
+            regexp={Regexp.email}
+            error={translation.message.formEmailInput}
+            {...getInputProps("email")}
+          />
         </div>
         { withPassword && (
           <div className={style.rowContainer}>
-            <InputText required label={translation.password}
-                       type="password" {...getInputProps('password')} />
+            <InputText
+              required
+              type="password"
+              label={translation.password}
+              regexp={Regexp.password}
+              error={translation.message.formPasswordSize}
+              {...getInputProps("password")}
+            />
           </div>
         )}
         <div className={style.rowContainer}>
-          <InputText type="textarea" label={translation.description} {...getInputProps("rawdescription")} />
+          <InputText
+            type="textarea"
+            label={translation.description}
+            {...getInputProps("rawdescription")}
+          />
         </div>
       </div>
       <hr />
       <div className={style.cguContainer}>
-        <input required id="cgu-checkbox" type="checkbox" onChange={() => setData({ ...data, cgvcheck: true })} />
+        <input
+          required
+          id="cgu-checkbox"
+          type="checkbox"
+          onChange={() => setData({ ...data, cgvcheck: true })}
+        />
         <Text>
           <label htmlFor="cgu-checkbox">
             {translation.cgu.text1}{" "}

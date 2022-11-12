@@ -178,6 +178,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           collectorData.password,
         );
         setCreditCardData('init');
+        setCollectorFormMode(CollectorFormMode.OFF);
       }
     } catch (error) {
       console.error(error);

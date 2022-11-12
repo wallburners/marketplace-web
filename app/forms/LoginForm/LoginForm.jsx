@@ -35,7 +35,7 @@ export default function LoginForm({ onChange }) {
             required
             type="password"
             label={translation.password}
-            regexp={/.{12,}/}
+            regexp={Regexp.password}
             onError={ (isError) => setValid(!isError) }
             error={translation.message.formPasswordSize}
             {...getInputProps("password")}
