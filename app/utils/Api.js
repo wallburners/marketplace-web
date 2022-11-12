@@ -30,7 +30,13 @@ instance.interceptors.response.use(
         return instance.request(error.config);
       } else {
         console.log('No wallet to connect. Use alternate method.');
-        return Promise.reject(Error(userService.NO_METAMASK));
+        if (instance.authCallback) {
+          await instance.authCallback();
+        }
+        const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
+        error.config.headers["Authorization"] = token;
+        instance.defaults.headers.common["Authorization"] = token;
+        return instance.request(error.config);
       }
     } else {
       return Promise.reject(error);

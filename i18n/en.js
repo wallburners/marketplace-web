@@ -69,6 +69,10 @@ const app = {
     title: "Edit your profile",
     informationSaved: "Your profile has been udpated",
   },
+  modalPassword: {
+    title: "Additional security",
+    text: "For additional security you must provide your password to complete this operation.",
+  },
   modalSellBurn: {
     title: "Sell a burn",
     amountLabel: "Set a sell price",

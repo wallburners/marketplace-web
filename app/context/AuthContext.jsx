@@ -1,7 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { userService } from "app/services";
 import { useRouter } from "next/router";
-import { Constants } from "app/utils";
+import { Api, Constants, Regexp } from "app/utils";
+import { Button, InputText, Loader, Modal, Text } from "app/components";
+import useTranslation from "i18n";
 
 const authContext = createContext();
 
@@ -47,5 +49,71 @@ function useProvideAuth() {
 
 export function ProvideAuth({ children }) {
   const auth = useProvideAuth();
-  return <authContext.Provider value={auth}>{children}</authContext.Provider>;
+  const translation = useTranslation();
+  const [password, setPassword] = useState();
+  const [showModal, setShowModal] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [promise, setPromise] = useState({});
+  const [error, setError] = useState();
+
+  Api().authCallback = () => new Promise((resolve, reject) => {
+    setShowModal(true);
+    setLoading(false);
+    setPassword();
+    setError();
+    setPromise({resolve, reject});
+  });
+
+  function handleClose() {
+    setShowModal(false);
+    setDisabled(false);
+    promise.reject(translation.message.invalidLogin);
+  }
+
+  async function handlePassword() {
+    try {
+      setDisabled(true);
+      setLoading(true);
+      await userService.loginWithPassword(auth.user.email, password);
+      promise.resolve();
+      setShowModal(false);
+    } catch (error) {
+      setDisabled(false);
+      setLoading(false);
+      setPassword();
+      setError(translation.message.invalidLogin);
+    }
+  }
+
+  function handleToto(name, value) {
+    setPassword(value);
+    if (value && value.length > 0) {
+      setError();
+    }
+  }
+
+  return (<authContext.Provider value={auth}>
+    {children}
+    {showModal &&
+      <Modal title={translation.modalPassword.title} onClose={handleClose}>
+        <Text>{translation.modalPassword.text}</Text>
+        <InputText
+          required
+          type="password"
+          label={translation.password}
+          regexp={Regexp.password}
+          onError={ (isErr) => setDisabled(isErr) }
+          onChange={handleToto}
+          error={translation.message.formPasswordSize}
+        />
+        {error && <div><Text color="red">{error}</Text></div>}
+        {loading ? <Loader /> : (
+          <Button onClick={handlePassword} disabled={disabled} >
+            {translation.button.confirm}
+          </Button>
+        )}
+      </Modal>
+    }
+  </authContext.Provider>);
 }

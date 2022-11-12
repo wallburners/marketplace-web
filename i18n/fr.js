@@ -66,6 +66,10 @@ const app = {
     title: "Editer le profil",
     informationSaved: "Votre profil a bien été mis à jour",
   },
+  modalPassword: {
+    title: "Sécurité additionnelle",
+    text: "Pour plus de sécurité, merci de fournir votre mot de passe pour finaliser cette opération.",
+  },
   modalSellBurn: {
     title: "Vendre un burn",
     amountLabel: "Saisir le montant de la vente",
