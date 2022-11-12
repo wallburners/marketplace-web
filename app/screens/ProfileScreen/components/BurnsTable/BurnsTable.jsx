@@ -138,6 +138,11 @@ export default function BurnsTable() {
 
   function renderFirstTdDescription({ myburn }) {
     if (mode === MODE.ALL) {
+      const priceTag = computePrice(
+        myburn.purchaseprice,
+        myburn.purchasecurrency,
+        myburn.purchasecurrencymultiplier,
+      );
       return (
         <>
           <div>
@@ -152,7 +157,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.purchasePrice}
             </Text>
-            <Text>{computePrice(myburn.purchaseprice)}</Text>
+            <Text>{priceTag}</Text>
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -170,6 +175,11 @@ export default function BurnsTable() {
       );
     }
     if (mode === MODE.ON_SALE) {
+      const priceTag = computePrice(
+        myburn.purchaseprice,
+        myburn.purchasecurrency,
+        myburn.purchasecurrencymultiplier,
+      );
       return (
         <>
           <div>
@@ -184,7 +194,7 @@ export default function BurnsTable() {
             <Text type="h5" color="grey">
               {translation.profileBurnTable.purchasePrice}
             </Text>
-            <Text>{computePrice(myburn.purchaseprice)}</Text>
+            <Text>{priceTag}</Text>
           </div>
           <div>
             <Text type="h5" color="grey">
@@ -203,11 +213,28 @@ export default function BurnsTable() {
     }
   }
 
-  function computePrice(price) {
-    return Web3.utils.fromWei(price?.toString() || "", "ether") + " ETH";
+  function computePrice(price, currency = 'ETH', currencyMultiplier = 18) {
+    if (price) {
+      const p = BigInt(price);
+      const d = BigInt(`1${'0'.repeat(currencyMultiplier)}`);
+      const i = p / d;
+      const f = p % d;
+      if (f > 0) {
+        return `${i}.${f.toString().replace(/0*$/, '')} ${currency}`;
+      } else {
+        return `${i} ${currency}`;
+      }
+    } else {
+      return '';
+    }
   }
 
   function renderCommonColumns({ myburn }) {
+    const priceTag = computePrice(
+      myburn.purchaseprice,
+      myburn.purchasecurrency,
+      myburn.purchasecurrencymultiplier,
+    );
     return (
       <>
         <td className={style.firstTd}>
@@ -223,7 +250,7 @@ export default function BurnsTable() {
           )}
         </td>
         <td className={style.td}>
-          <Text type="bold">{computePrice(myburn.purchaseprice)}</Text>
+          <Text type="bold">{priceTag}</Text>
         </td>
       </>
     );
