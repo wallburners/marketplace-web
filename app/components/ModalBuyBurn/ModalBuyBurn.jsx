@@ -309,7 +309,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
             ccBuy.applicationid,
             ccBuy.locationid,
           );
-          console.log(creditCardStyle);
           const card = await paymentsApi.card({
             style: creditCardStyle,
           });
