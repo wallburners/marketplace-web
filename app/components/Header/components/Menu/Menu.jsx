@@ -174,8 +174,8 @@ export default function Menu({ onClose }) {
             <div className={style.userContainer}>{renderUserOrConnexion()}</div>
           </div>
           <div className={style.midContainer}>
-            {translation.menu.map(menuItem => (
-              <div>
+            {translation.menu.map((menuItem, i) => (
+              <div key={i}>
                 <a href={menuItem.url}>
                   <Text type="h4">{menuItem.label}</Text>
                 </a>
