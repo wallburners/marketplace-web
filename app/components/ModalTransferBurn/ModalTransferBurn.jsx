@@ -22,7 +22,6 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
           let qrCode = await burnService.transfer(
             myburn.editionid,
             myburn.rank,
-            myburn.nftid,
           );
           console.debug(qrCode);
           return setQrCodeData(qrCode);
