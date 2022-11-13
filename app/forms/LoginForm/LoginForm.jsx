@@ -5,7 +5,7 @@ import useTranslation from "i18n";
 import { useForm } from "app/hooks";
 import { Constants, Regexp } from "../../utils";
 
-export default function LoginForm({ onChange }) {
+export default function LoginForm({ onChange, withEmail = true }) {
   const translation = useTranslation();
   const { data, setData, getInputProps } = useForm({
     email: undefined,
@@ -21,14 +21,16 @@ export default function LoginForm({ onChange }) {
     <div>
       <div className={style.container}>
         <div className={style.rowContainer}>
-          <InputText
-            required
-            label={translation.email}
-            regexp={Regexp.email}
-            onError={ (isError) => setValid(!isError) }
-            error={translation.message.formEmailInput}
-            {...getInputProps("email")}
-          />
+          { withEmail &&
+            <InputText
+              required
+              label={translation.email}
+              regexp={Regexp.email}
+              onError={ (isError) => setValid(!isError) }
+              error={translation.message.formEmailInput}
+              {...getInputProps("email")}
+            />
+          }
         </div>
         <div className={style.rowContainer}>
           <InputText

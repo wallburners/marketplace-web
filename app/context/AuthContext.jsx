@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { userService } from "app/services";
 import { useRouter } from "next/router";
 import { Api, Constants, Regexp } from "app/utils";
+import { LoginForm } from "app/forms";
 import { Button, InputText, Loader, Modal, Text } from "app/components";
 import useTranslation from "i18n";
 
@@ -24,9 +25,12 @@ function useProvideAuth() {
         if (_user?.ethAddr) {
           let ethAddr = await userService.getCurrentWalletAddress();
 
-          if (ethAddr && _user.ethAddr?.toLowerCase() === ethAddr.toLowerCase()) {
-            setUser(userService.getStoredUser());
+          if (ethAddr && _user.ethAddr.toLowerCase() === ethAddr.toLowerCase()) {
+            setUser(_user);
           }
+        } else if (_user?.id) {
+          // This is an email/password user.
+          setUser(_user);
         }
       } catch (error) {
         console.error("Can't retrieve user from local storage", error);
@@ -50,7 +54,7 @@ function useProvideAuth() {
 export function ProvideAuth({ children }) {
   const auth = useProvideAuth();
   const translation = useTranslation();
-  const [password, setPassword] = useState();
+  const [loginData, setLoginData] = useState({});
   const [showModal, setShowModal] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -60,18 +64,18 @@ export function ProvideAuth({ children }) {
   Api().authCallback = () => new Promise((resolve, reject) => {
     setShowModal(true);
     setLoading(false);
-    setPassword();
+    setDisabled(false);
+    setLoginData({});
     setError();
     setPromise({resolve, reject});
   });
 
   function handleClose() {
     setShowModal(false);
-    setDisabled(false);
     promise.reject(translation.message.invalidLogin);
   }
 
-  async function handlePassword() {
+  async function handleLogin() {
     try {
       setDisabled(true);
       setLoading(true);
@@ -81,14 +85,14 @@ export function ProvideAuth({ children }) {
     } catch (error) {
       setDisabled(false);
       setLoading(false);
-      setPassword();
+      setLoginData({});
       setError(translation.message.invalidLogin);
     }
   }
 
-  function handleToto(name, value) {
-    setPassword(value);
-    if (value && value.length > 0) {
+  function handleLoginDataChange(data) {
+    setLoginData(data);
+    if (data.email || data.password) {
       setError();
     }
   }
@@ -98,18 +102,10 @@ export function ProvideAuth({ children }) {
     {showModal &&
       <Modal title={translation.modalPassword.title} onClose={handleClose}>
         <Text>{translation.modalPassword.text}</Text>
-        <InputText
-          required
-          type="password"
-          label={translation.password}
-          regexp={Regexp.password}
-          onError={ (isErr) => setDisabled(isErr) }
-          onChange={handleToto}
-          error={translation.message.formPasswordSize}
-        />
+        <LoginForm onChange={handleLoginDataChange} withEmail={false} />
         {error && <div><Text color="red">{error}</Text></div>}
         {loading ? <Loader /> : (
-          <Button onClick={handlePassword} disabled={disabled} >
+          <Button onClick={handleLogin} disabled={disabled} >
             {translation.button.confirm}
           </Button>
         )}

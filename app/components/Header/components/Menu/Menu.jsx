@@ -75,15 +75,19 @@ export default function Menu({ onClose }) {
         setLoginMessage(translation.message.invalidLogin);
       }
     } else {
-      try {
-        const login = await userService.login();
-        setUser(login);
-      } catch (error) {
-        if (error.message === userService.NO_COLLECTOR) {
-          setShowModalCreateCollector(true);
-        } else if (error.message === userService.NO_METAMASK) {
-          setLoginForm(true);
+      const mmInstalled = await isMetaMaskInstalled(false);
+      if (mmInstalled) {
+        try {
+          const login = await userService.login();
+          setUser(login);
+        } catch (error) {
+          if (error.message === userService.NO_COLLECTOR) {
+            setShowModalCreateCollector(true);
+          }
         }
+      } else {
+        // No metamask
+        setLoginForm(true);
       }
     }
     setLoading(false);
