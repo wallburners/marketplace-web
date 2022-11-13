@@ -112,6 +112,7 @@ const app = {
     createAccountAndConfirm: "Créer un compte et confirmer l'achat",
     createAccount: "Créer un compte",
     error: "Une erreur est survenue : ",
+    squareTokenizeError: "Les informations de carte de paiement fournies ne sont pas valides. Merci de ré-essayer.",
     errors: {
       "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
     },

@@ -28,6 +28,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     useState(CollectorFormMode.OFF);
   const [showLoginForm, setShowLoginForm] = useState(false);
   const [creditCardData, setCreditCardData] = useState(undefined);
+  const [confirmButtonDisabled, setConfirmButtonDisabled] = useState(false);
   const [closable, setClosable] = useState(true);
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
@@ -47,6 +48,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         setShowLoginForm(true);
       } else {
         setCreditCardData('init');
+        setConfirmButtonDisabled(true);
       }
     }
   }
@@ -169,6 +171,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         );
         setUser(user);
         setCreditCardData('init');
+        setConfirmButtonDisabled(true);
         setCollectorFormMode(CollectorFormMode.OFF);
       }
     } catch (error) {
@@ -203,6 +206,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     setShowLoginForm(false);
     setLoginData(undefined);
     setCreditCardData('init');
+    setConfirmButtonDisabled(true);
   }
 
   async function handleSignup(event) {
@@ -248,7 +252,8 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         if (tokenResult.errors) {
           msg += ` and errors: ${JSON.stringify(tokenResult.errors)}`;
         }
-        handleError(new Error(msg));
+        console.error(msg);
+        handleError(new Error(translation.modalBuyBurn.squareTokenizeError));
       } else {
         const { eurocentprice } = creditCardData.creditCardBuyPrep;
         const verificationDetails = {
@@ -284,7 +289,8 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       <div>
         <div dangerouslySetInnerHTML={{ __html: sqHTML }} />
         <div className={style.containerButton}>
-          <Button onClick={handleCreditCardBuy} type="small">
+          <Button onClick={handleCreditCardBuy} type="small"
+                  disabled={confirmButtonDisabled} >
             {translation.modalBuyBurn.confirm}
           </Button>
         </div>
@@ -308,7 +314,15 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           const card = await paymentsApi.card({
             style: creditCardStyle,
           });
+          card.addEventListener("errorClassAdded", () => {
+            setConfirmButtonDisabled(true);
+          });
+          card.addEventListener("errorClassRemoved", () => {
+            setConfirmButtonDisabled(false);
+          });
+          setConfirmButtonDisabled(true);
           await card.attach('#card-container'); 
+          setConfirmButtonDisabled(false);
           setCreditCardData({
             creditCardBuyPrep: ccBuy,
             squareCard: card,

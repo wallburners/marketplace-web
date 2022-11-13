@@ -115,6 +115,7 @@ const app = {
     createAccountAndConfirm: "Create account and confirm purchase",
     createAccount: "Create account",
     error: "There was an error : ",
+    squareTokenizeError: "The credit card information provided is invalid. Please try again.",
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction.",
     },
