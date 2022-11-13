@@ -19,6 +19,17 @@ class BurnService {
     }
   }
 
+  async prepareCreditCardUnrevealedBuy(workId) {
+    try {
+      const url = Routes.URL_UNREVEALED_BURN_SQUARE_PURCHASE_TOKEN(workId);
+      const response = await Api().get(url);
+      return response.data;
+    } catch (error) {
+      console.error("Can't buy unrevealed burn with credit card", error);
+      throw error;
+    }
+  }
+
   async completeCreditCardBuy(purchaseAndCardInfo) {
     try {
       const url = Routes.URL_SQUARE_PURCHASE_PAYMENT;

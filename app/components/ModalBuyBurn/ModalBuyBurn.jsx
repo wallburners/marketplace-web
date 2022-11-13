@@ -42,7 +42,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
 
   async function load() {
     const mmInstalled = await isMetaMaskInstalled(false);
-    console.log(user);
     if (!mmInstalled) {
       if (user?.id === undefined) {
         setShowLoginForm(true);
@@ -302,10 +301,9 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     if (creditCardData === 'init') {
       (async () => {
         try {
-          const ccBuy = await burnService.prepareCreditCardBuy(
-            edition.id,
-            burn.rank,
-          );
+          const ccBuy = burn
+            ? await burnService.prepareCreditCardBuy(edition.id, burn.rank)
+            : await burnService.prepareCreditCardUnrevealedBuy(work.id);
           setPricetag(ccBuy.pricetag);
           const paymentsApi = window.Square.payments(
             ccBuy.applicationid,
