@@ -3,6 +3,7 @@ import Cookies from "universal-cookie";
 import { userService } from "./index";
 
 class UserService {
+
   constructor() {
     this.NO_COLLECTOR = "NO_COLLECTOR";
     this.NO_METAMASK = "NO_METAMASK";
@@ -82,9 +83,6 @@ class UserService {
       let loginRequest = await Api().get(Routes.URL_LOGIN);
       let user = await this.getCollector(loginRequest?.data?.collectorId);
       localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
-      //   This information is valid only after a call to login, so it
-      //  should not be set in the local storage.
-      user.level = loginRequest.level;
       return user;
     } catch (error) {
       if (error.response && error.response.status === 403) {

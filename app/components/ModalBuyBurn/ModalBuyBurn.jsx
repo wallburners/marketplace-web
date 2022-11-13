@@ -40,23 +40,13 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
 
   async function load() {
-    try {
-      //  Always login to check validity of credentials.
-      const login = await userService.login();
-      setUser(login);
-      // We will need strong auth, so require it early (before CC).
-      if (login.ethAddr === undefined) {
-        if (login.level !== 'strong') {
-          setShowLoginForm(true);
-        } else {
-          setCreditCardData('init');
-        }
-      }
-    } catch (error) {
-      if (error.message === userService.NO_COLLECTOR) {
-        setCollectorModeForm(CollectorFormMode.WALLET);
-      } else if (error.message === userService.NO_METAMASK) {
+    const mmInstalled = await isMetaMaskInstalled(false);
+    console.log(user);
+    if (!mmInstalled) {
+      if (user?.id === undefined) {
         setShowLoginForm(true);
+      } else {
+        setCreditCardData('init');
       }
     }
   }
@@ -173,10 +163,11 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       if (collectorFormMode === CollectorFormMode.WALLET) {
         return handleBuyBurn();
       } else {
-        await userService.loginWithPassword(
+        const user = await userService.loginWithPassword(
           collectorData.email,
           collectorData.password,
         );
+        setUser(user);
         setCreditCardData('init');
         setCollectorFormMode(CollectorFormMode.OFF);
       }
@@ -204,7 +195,11 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
 
   async function handleLogin(event) {
     event.preventDefault();
-    await userService.loginWithPassword(loginData.email, loginData.password);
+    const user = await userService.loginWithPassword(
+      loginData.email,
+      loginData.password,
+    );
+    setUser(user);
     setShowLoginForm(false);
     setLoginData(undefined);
     setCreditCardData('init');
@@ -420,7 +415,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     );
   }
 
-  const showModal = user?.id || collectorFormMode !== CollectorFormMode.OFF
+  const showModal = collectorFormMode !== CollectorFormMode.OFF
     || showLoginForm || creditCardData !== undefined;
   return (<>{ showModal &&
     <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>

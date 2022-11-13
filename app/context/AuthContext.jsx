@@ -79,10 +79,15 @@ export function ProvideAuth({ children }) {
     try {
       setDisabled(true);
       setLoading(true);
-      await userService.loginWithPassword(auth.user.email, password);
+      const user = await userService.loginWithPassword(
+        auth.user.email,
+        loginData.password,
+      );
+      auth.setUser(user);
       promise.resolve();
       setShowModal(false);
     } catch (error) {
+      console.error(error);
       setDisabled(false);
       setLoading(false);
       setLoginData({});

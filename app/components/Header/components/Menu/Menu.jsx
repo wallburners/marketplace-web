@@ -65,11 +65,11 @@ export default function Menu({ onClose }) {
     setLoading(true);
     if (loginForm && loginData.valid === true) {
       try {
-        const login = await userService.loginWithPassword(
+        const user = await userService.loginWithPassword(
           loginData.email,
           loginData.password,
         );
-        setUser(login);
+        setUser(user);
         setLoginForm(false);
       } catch (error) {
         setLoginMessage(translation.message.invalidLogin);
@@ -78,8 +78,8 @@ export default function Menu({ onClose }) {
       const mmInstalled = await isMetaMaskInstalled(false);
       if (mmInstalled) {
         try {
-          const login = await userService.login();
-          setUser(login);
+          const user = await userService.login();
+          setUser(user);
         } catch (error) {
           if (error.message === userService.NO_COLLECTOR) {
             setShowModalCreateCollector(true);
