@@ -215,8 +215,9 @@ export default function BurnsTable() {
 
   function computePrice(price, currency = 'ETH', currencyMultiplier = 18) {
     if (price) {
-      const i = price.slice(0, currencyMultiplier - 1);
-      const f = price.slice(-currencyMultiplier).replace(/0*$/, '');
+      const p = price.padStart(currencyMultiplier + 1, '0');
+      const i = p.slice(0, -currencyMultiplier).replace(/^0*(.)$/, '$1');
+      const f = p.slice(-currencyMultiplier).replace(/0*$/, '');
       if (f !== '') {
         return `${i}.${f} ${currency}`;
       } else {
