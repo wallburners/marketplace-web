@@ -24,13 +24,27 @@ export default function EditProfileForm({ initialState, onChange, onError }) {
             regexp={Regexp.email}
             error={translation.message.formEmailInput}
             onError={onError}
-            required
             label={translation.email}
             {...getInputProps("email")}
           />
         </div>
+        { data.haspassword &&
+          <div className={style.rowContainer}>
+            <InputText
+              regexp={Regexp.password}
+              error={translation.message.formPasswordSize}
+              onError={onError}
+              label={translation.password}
+              {...getInputProps("password")}
+            />
+          </div>
+        }
         <div className={style.rowContainer}>
-          <InputText type="textarea" label={translation.description} {...getInputProps("rawdescription")} />
+          <InputText
+            type="textarea"
+            label={translation.description}
+            {...getInputProps("rawdescription")}
+          />
         </div>
         <div className={style.socialLabel}>
           <Text>{translation.socials}</Text>

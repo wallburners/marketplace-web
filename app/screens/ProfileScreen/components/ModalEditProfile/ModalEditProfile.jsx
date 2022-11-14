@@ -52,7 +52,8 @@ export default function ModalEditProfile({ user, onSuccess, onClose }) {
         <EditProfileForm initialState={user} onChange={setData} onError={setFormIsOnError} />
         <div className={style.buttonContainer}>
           {error && <Error>{error}</Error>}
-          <Button type="large" loading={loading} disabled={formIsOnError}>
+          <Button type="large" loading={loading} disabled={formIsOnError}
+                  submit >
             {translation.button.validate}
           </Button>
         </div>
