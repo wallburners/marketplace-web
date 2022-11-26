@@ -1,0 +1,27 @@
+import { Text } from "app/components";
+import style from "./LanguageSwitch.module.scss";
+import { useRouter } from "next/router";
+
+export default function LanguageSwitch({ getPageForLn }) {
+  const router = useRouter();
+
+  return (
+    <div className={style.container}>
+      {['fr', 'en'].map( (ln) => {
+        if (typeof getPageForLn === "function") {
+          return (
+            <a key={`swl-${ln}`} href={getPageForLn(ln, router.asPath)}>
+              <Text>{ln.toUpperCase()}</Text>
+            </a>
+          );
+        } else {
+          return (
+            <Text key={`swl-${ln}`} linkTo={router.asPath} locale={ln}>
+              {ln.toUpperCase()}
+            </Text>
+          );
+        }
+      })}
+    </div>
+  );
+}

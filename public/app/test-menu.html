@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <script src="/app/script/wbmenu.min.js"></script>
+    <script>
+      let params = (new URL(document.location)).searchParams;
+      let ln = params.get("ln");
+      initMenu("#menu", ln, (l) => `/app/test-menu.html?ln=${l}`)</script>
+  </head>
+  <body>
+    <div>
+      <div>Hello world</div>
+      <div>
+        <div style="display: flex; flex-direction: row-reverse;">
+          <div id="menu" />
+          </div>
+          <div style="color:green">lfdgjqmlsjk</div>
+        </div>
+      </div>
+      <div>Goodbye world</div>
+    </div>
+  </body>
+</html>
+
+

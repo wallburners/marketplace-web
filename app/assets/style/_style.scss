@@ -2,7 +2,7 @@
 @import "_variables.scss";
 @import "_breakpoints.scss";
 
-html, body {
+html.app, body.app {
   height : 100%;
   background-color: #121212 !important;
   margin : 0;
@@ -34,7 +34,7 @@ body.menuOpened {
    }
 }
 
-#__next {
+.app > #__next {
   height: 100%;
   position: relative;
 }

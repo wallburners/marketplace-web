@@ -26,3 +26,4 @@ export { default as Visualizer } from "./Visualizer/Visualizer";
 export { default as BurningIn } from "./BurningIn/BurningIn";
 export { default as InputSelect } from "./InputSelect/InputSelect";
 export { default as PurchaseUnrevealedBloc } from "./PurchaseUnrevealedBloc/PurchaseUnrevealedBloc";
+export { default as Menu } from "./Menu/Menu";

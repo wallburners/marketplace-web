@@ -3,9 +3,8 @@ import Image from "next/image";
 import { Constants } from "app/utils";
 import Logo from "app/assets/img/logo_wallburner.png";
 import LogoMobile from "app/assets/img/logo_wallburner_unowned.png";
-import { Icon, Text } from "app/components";
+import { Icon, Menu, Text } from "app/components";
 import { useEffect, useState } from "react";
-import { Menu } from "./components";
 import useTranslation from "i18n";
 
 const BG_COLOR = "rgba(0, 0, 0, 0)";

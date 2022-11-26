@@ -8,9 +8,9 @@ import { userService } from "app/services";
 import { useMetaMask } from "app/hooks";
 import { Utils } from "app/utils";
 import { LoginForm } from "app/forms";
-import { LanguageSwitch, ModalCreateCollector } from "../index";
+import { LanguageSwitch, ModalCreateCollector } from "./components";
 
-export default function Menu({ onClose }) {
+export default function Menu({ onClose, getPageForLn }) {
   const [menuStyle, setMenuStyle] = useState({});
   const [loading, setLoading] = useState(false);
   const [loginForm, setLoginForm] = useState(false);
@@ -187,7 +187,7 @@ export default function Menu({ onClose }) {
             ))}
           </div>
           <div className={style.bottomContainer}>
-            <LanguageSwitch />
+            <LanguageSwitch getPageForLn={getPageForLn} />
             <div className={style.socialContainer}>
               <Link href="https://www.instagram.com/wallburners/">
                 <a target="_blank" rel="noreferrer">

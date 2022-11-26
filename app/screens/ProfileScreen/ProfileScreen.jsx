@@ -7,7 +7,7 @@ import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
 import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
-import { ModalCreateCollector } from "app/components/Header/components";
+import { ModalCreateCollector } from "app/components/Menu/components";
 
 export default function ProfileScreen() {
   const [me, setMe] = useState();
