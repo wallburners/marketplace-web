@@ -285,9 +285,13 @@ export default function BurnsTable() {
           <ButtonWithDropdown.Item onClick={() => setModalTransferBurnData(myburn)}>
             {translation.transfer}
           </ButtonWithDropdown.Item>
-          <ButtonWithDropdown.Item onClick={() => setModalSellBurnData({ myburn })}>
-            {translation.sell}
-          </ButtonWithDropdown.Item>
+          { myburn.nftid &&
+            <ButtonWithDropdown.Item
+              onClick={() => setModalSellBurnData({ myburn })}
+            >
+              {translation.sell}
+            </ButtonWithDropdown.Item>
+          }
         </ButtonWithDropdown.Menu>
       </ButtonWithDropdown>
     );
