@@ -142,6 +142,7 @@ A bientôt,`,
     validate: "Valider",
     confirm: "Confirmer",
     confirmSell: "Confirmer la mise en vente",
+    attachWallet: "Associer son wallet",
   },
   profileBurnTable: {
     noBurns: "Vous ne possédez aucun burn pour le moment",

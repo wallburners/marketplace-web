@@ -108,6 +108,21 @@ class UserService {
     const cookies = new Cookies();
     cookies.remove("Authorization", { path: "/" });
   }
+
+  async attachWallet() {
+    const { data: { challenge } } = await Api().get(Routes.URL_ATTACH_WALLET);
+    const account = await this.getCurrentWalletAddress();
+    if (!account) {
+      throw new Error(this.NO_METAMASK);
+    }
+    const signature = await Web3.eth.personal.sign(challenge, account, "");
+    const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET, {
+      challenge,
+      signature,
+    });
+    return user;
+  }
+
 }
 
 export default new UserService();

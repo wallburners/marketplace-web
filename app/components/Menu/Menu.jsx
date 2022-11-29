@@ -83,6 +83,9 @@ export default function Menu({ onClose, getPageForLn }) {
         } catch (error) {
           if (error.message === userService.NO_COLLECTOR) {
             setShowModalCreateCollector(true);
+          } else if (error.code === 4001) {
+            // Metamask denied signature
+            setLoginForm(true);
           }
         }
       } else {

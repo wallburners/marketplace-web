@@ -42,6 +42,11 @@
 
     }
   }
+  .buttonContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
   .descriptionAndSocialContainer {
     width: 40%;
     display: none;

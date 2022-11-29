@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
 import { userService } from "app/services";
-import { ButtonWithIcon, Container, Description, Header, SocialButtons, Text } from "app/components";
+import {
+  Button,
+  ButtonWithIcon,
+  Container,
+  Description,
+  Header,
+  Modal,
+  SocialButtons,
+  Text,
+} from "app/components";
 import style from "./ProfileScreen.module.scss";
 import { Utils } from "app/utils";
 import { BurnsTable, ModalEditProfile } from "./components";
@@ -16,20 +25,18 @@ export default function ProfileScreen() {
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
   const { isMetaMaskInstalled } = useMetaMask();
+  const [error, setError] = useState();
+
+  function goHome() {
+    window.location.href = "/";
+  }
 
   async function load() {
     try {
       let me = await userService.getMe();
       if (!me) {
-        try {
-          await isMetaMaskInstalled();
-          me = await userService.login();
-        } catch (error) {
-          console.error("error");
-          if (error.message === userService.NO_COLLECTOR) {
-            setShowModalCreateCollector(true);
-          }
-        }
+        goHome();
+        return;
       }
       me.img = me.img + "?v=" + Utils.random(8);
       setMe(me);
@@ -40,13 +47,15 @@ export default function ProfileScreen() {
   }
 
   useEffect(() => {
-    if (window.ethereum) {
-      window.ethereum.on("accountsChanged", function () {
-        window.location.href = "/";
-      });
-    }
     load();
   }, []);
+
+  useEffect(() => {
+    if (window.ethereum && me?.ethAddr) {
+      window.ethereum.on("accountsChanged", goHome);
+      return () => window.ethereum.removeAllListeners("accountsChanged");
+    }
+  }, [me]);
 
   async function handleOnEditSuccess() {
     setShowModalEditProfile(false);
@@ -77,6 +86,20 @@ export default function ProfileScreen() {
     );
   }
 
+  async function attachWallet() {
+    // This will trigger metamask install if not present
+    const installed = await isMetaMaskInstalled();
+    if (installed) {
+      try {
+        const newUser = await userService.attachWallet();
+        setMe(newUser);
+      } catch (err) {
+        console.error(err);
+        setError(err.message);
+      }
+    }
+  }
+
   function renderProfile() {
     if (me) {
       return (
@@ -101,8 +124,10 @@ export default function ProfileScreen() {
                     <Text type="mute">{Utils.truncate(me.ethAddr, 12)}</Text>
                   </div>
                 </div>
-                <div className={style.descriptionAndSocialContainer}>{renderDescriptionAndSocial()}</div>
-                <div>
+                <div className={style.descriptionAndSocialContainer}>
+                  {renderDescriptionAndSocial()}
+                </div>
+                <div className={style.buttonContainer}>
                   <ButtonWithIcon
                     type="small-outlined"
                     iconSize={18}
@@ -112,9 +137,19 @@ export default function ProfileScreen() {
                   >
                     {translation.button.editProfile}
                   </ButtonWithIcon>
+                  { !me.ethAddr &&
+                    <Button
+                      type="small-outlined"
+                      onClick={() => attachWallet(me)}
+                    >
+                      {translation.button.attachWallet}
+                    </Button>
+                  }
                 </div>
               </div>
-              <div className={style.descriptionAndSocialContainerSM}>{renderDescriptionAndSocial()}</div>
+              <div className={style.descriptionAndSocialContainerSM}>
+                {renderDescriptionAndSocial()}
+              </div>
             </Container>
           </div>
           <div className={style.bodyContainer}>
@@ -129,6 +164,11 @@ export default function ProfileScreen() {
     <div className={style.container}>
       <Header mode="grey" />
       {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
+      {error &&
+        <Modal onClose={ () => setError() }>
+          <Text>{error}</Text>
+        </Modal>
+      }
       {renderEmpty()}
       {renderProfile()}
     </div>
