@@ -122,6 +122,14 @@ const app = {
     priceChange: "You are in a whitelist and benefit from a better price. It is reflected below.",
     success: "You successfully bought the burn. Congratulations !",
   },
+  modalMint: {
+    title: "Mint your burn",
+    error: "There was an error : ",
+    errors: {
+      "-32000": "You do not have enough funds in your account to pay the gas fees.",
+    },
+    success: "You successfully minted the burn. Congratulations !",
+  },
   transactionStatus: {
     pending: "Waiting for MetaMask",
     running: "Waiting for the blockchain validation, please do not close this window...",

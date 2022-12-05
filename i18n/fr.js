@@ -119,6 +119,14 @@ const app = {
     priceChange: "Vous bénéficiez d'une réduction pour cet achat. Elle est prise en compte dans le prix ci-dessous.",
     success: "Le burn a bien été acheté !",
   },
+  modalMint: {
+    title: "Mint de votre burn",
+    error: "Une erreur est survenue : ",
+    errors: {
+      "-32000": "Vous n'avez pas assez de fonds pour payer les gas fees.",
+    },
+    success: "Le mint s'est bien déroulé !",
+  },
   transactionStatus: {
     pending: "En attente de MetaMask",
     running: "En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...",

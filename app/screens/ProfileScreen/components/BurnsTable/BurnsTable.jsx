@@ -1,10 +1,25 @@
-import { Button, ButtonWithDropdown, Container, Icon, Loader, Text, ModalTransferBurn } from "app/components";
+import {
+  Button,
+  ButtonWithDropdown,
+  Container,
+  Icon,
+  Loader,
+  Text,
+  ModalTransferBurn,
+} from "app/components";
 import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
 import { Utils, Web3 } from "app/utils";
-import { BurnShowowner, ModalPrintBurn, ModalSellBurn, ModalStopSellBurn } from "./components";
+import { useAuth } from "app/context";
+import {
+  BurnShowowner,
+  ModalMint,
+  ModalPrintBurn,
+  ModalSellBurn,
+  ModalStopSellBurn,
+} from "./components";
 import useTranslation from "i18n";
 
 const MODE = {
@@ -22,6 +37,8 @@ export default function BurnsTable() {
   const [modalSellBurnData, setModalSellBurnData] = useState();
   const [modalPrintBurnData, setModalPrintBurnData] = useState();
   const [modalStopSellBurnData, setModalStopSellBurnData] = useState();
+  const [modalMintData, setModalMintData] = useState();
+  const { user } = useAuth();
 
   useEffect(() => {
     load();
@@ -65,6 +82,11 @@ export default function BurnsTable() {
     } catch (error) {
       console.error("Can't remove associated device", error);
     }
+  }
+
+  async function handleMinted() {
+    setModalMintData();
+    await load();
   }
 
   function renderLoading() {
@@ -292,6 +314,13 @@ export default function BurnsTable() {
               {translation.sell}
             </ButtonWithDropdown.Item>
           }
+          { !myburn.nftid && user.ethAddr &&
+            <ButtonWithDropdown.Item
+              onClick={() => setModalMintData(myburn)}
+            >
+              {translation.mint}
+            </ButtonWithDropdown.Item>
+          }
         </ButtonWithDropdown.Menu>
       </ButtonWithDropdown>
     );
@@ -393,6 +422,13 @@ export default function BurnsTable() {
 
   return (
     <>
+      {modalMintData && (
+        <ModalMint
+          myburn={modalMintData}
+          onClose={() => setModalMintData()}
+          onSuccess={handleMinted}
+        />
+      )}
       {modalTransferBurnData && (
         <ModalTransferBurn
           myburn={modalTransferBurnData}

@@ -1,0 +1,26 @@
+
+.containerBurn {
+  display: flex;
+  .containerImage {
+    width: 200px;
+  }
+  .containerText {
+    margin-left: 20px;
+    span {
+      display: block;
+    }
+  }
+}
+
+.containerTextAndLoader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.containerButtonSuccess {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

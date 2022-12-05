@@ -7,6 +7,8 @@ const API_URL = publicRuntimeConfig.apiURL;
 export default {
   API_URL,
   URL_BURN: (editionId, burnRank) => `${API_URL}/burn/${editionId}/${burnRank}`,
+  URL_BURN_MINT: (editionId, rank) =>
+    `${API_URL}/burn/${editionId}/${rank}/mint`,
   URL_BURN_SQUARE_PURCHASE_TOKEN: (editionId, rank) =>
     `${API_URL}/purchase/square/token/${editionId}/${rank}`,
   URL_UNREVEALED_BURN_SQUARE_PURCHASE_TOKEN: (workId) =>

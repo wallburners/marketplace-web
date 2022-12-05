@@ -8,6 +8,27 @@ class BurnService {
     forSale: "for-sale",
   };
 
+  async prepareMint(editionId, rank) {
+    try {
+      const buyer = await userService.getCurrentWalletAddress();
+      const response = await Api().get(Routes.URL_BURN_MINT(editionId, rank));
+      const { params, contractaddr } = response.data;
+      const contract = new Web3.eth.Contract(WB.abi, contractaddr);
+      const call = contract.methods.buyAtPrice(...params);
+      const gasEstimate = await call.estimateGas({
+        from: buyer,
+        value: 0,
+      });
+      return {
+        call,
+        payload: { from: buyer, value: 0, gas: gasEstimate },
+      };
+    } catch (error) {
+      console.error("Can't mint regular burn", error);
+      throw error;
+    }
+  }
+
   async prepareCreditCardBuy(editionId, burnRank) {
     try {
       const url = Routes.URL_BURN_SQUARE_PURCHASE_TOKEN(editionId, burnRank);
