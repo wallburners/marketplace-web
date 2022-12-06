@@ -14,7 +14,7 @@ export function useAuth() {
 
 function useProvideAuth() {
   // The current user object
-  const [user, setUser] = useState({});
+  const [user, setUser] = useState();
   const { locale } = useRouter();
 
   useEffect(() => {

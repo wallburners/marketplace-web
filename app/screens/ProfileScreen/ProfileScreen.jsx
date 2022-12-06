@@ -17,10 +17,10 @@ import useTranslation from "i18n";
 import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import { ModalCreateCollector } from "app/components/Menu/components";
+import Image from "next/image";
 
 export default function ProfileScreen() {
-  const [me, setMe] = useState();
-  const { setUser } = useAuth();
+  const { user, setUser } = useAuth();
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
@@ -31,31 +31,28 @@ export default function ProfileScreen() {
     window.location.href = "/";
   }
 
-  async function load() {
-    try {
-      let me = await userService.getMe();
-      if (!me) {
-        goHome();
-        return;
-      }
-      me.img = me.img + "?v=" + Utils.random(8);
-      setMe(me);
-      setUser(me);
-    } catch (error) {
-      console.error("Can't get current collector information", error);
-    }
-  }
-
   useEffect(() => {
-    load();
+    (async () => {
+      try {
+        const me = await userService.getMe();
+        if (!me) {
+          goHome();
+          return;
+        }
+        me.img = me.img + "?v=" + Utils.random(8);
+        setUser(me);
+      } catch (error) {
+        console.error("Can't get current collector information", error);
+      }
+    })();
   }, []);
 
   useEffect(() => {
-    if (window.ethereum && me?.ethAddr) {
-      window.ethereum.on("accountsChanged", goHome);
-      return () => window.ethereum.removeAllListeners("accountsChanged");
+    if (user && Object.keys(user).length === 0) {
+      // Changed metamask user resulting in a reset of user.
+      goHome();
     }
-  }, [me]);
+  }, [user]);
 
   async function handleOnEditSuccess() {
     setShowModalEditProfile(false);
@@ -68,22 +65,28 @@ export default function ProfileScreen() {
   }
 
   function renderEmpty() {
-    if (!me) {
-      return <>{showModalCreateCollector && <ModalCreateCollector onClose={handleCollectorSaved} />}</>;
-    }
+    return (<>{showModalCreateCollector &&
+      <ModalCreateCollector onClose={handleCollectorSaved} />
+    }</>);
   }
 
   function renderDescriptionAndSocial() {
-    return (
-      <>
-        <Description key={Utils.random(4)} truncHeight={150}>
-          {me.description || ""}
-        </Description>
-        <div className={style.socialContainer}>
-          <SocialButtons socials={me.social} />
-        </div>
-      </>
-    );
+    return (<>
+      { user && Object.keys(user).length !== 0
+        ? (
+          <>
+            <Description key={Utils.random(4)} truncHeight={150}>
+              {user.description || ""}
+            </Description>
+            <div className={style.socialContainer}>
+              <SocialButtons socials={user.social} />
+            </div>
+          </>
+        ) : (
+          <></>
+        )
+      }
+    </>);
   }
 
   async function attachWallet() {
@@ -92,7 +95,7 @@ export default function ProfileScreen() {
     if (installed) {
       try {
         const newUser = await userService.attachWallet();
-        setMe(newUser);
+        setUser(newUser);
       } catch (err) {
         console.error(err);
         setError(err.message);
@@ -101,12 +104,12 @@ export default function ProfileScreen() {
   }
 
   function renderProfile() {
-    if (me) {
+    if (user) {
       return (
         <>
           {showModalEditProfile && (
             <ModalEditProfile
-              user={me}
+              user={user}
               onSuccess={handleOnEditSuccess}
               onClose={() => setShowModalEditProfile(false)}
             />
@@ -116,12 +119,12 @@ export default function ProfileScreen() {
               <div className={style.headerWrapper}>
                 <div className={style.avatarAndNameContainer}>
                   <div className={style.avatarContainer}>
-                    <img src={me.img} />
+                    <img src={user.img} alt={user.name} />
                   </div>
                   <div className={style.nameContainer}>
-                    <Text type="h4">{Utils.truncate(me.name, 30)}</Text>
-                    <Text>{Utils.truncate(me.email, 30)}</Text>
-                    <Text type="mute">{Utils.truncate(me.ethAddr, 12)}</Text>
+                    <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
+                    <Text>{Utils.truncate(user.email, 30)}</Text>
+                    <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
                   </div>
                 </div>
                 <div className={style.descriptionAndSocialContainer}>
@@ -137,10 +140,10 @@ export default function ProfileScreen() {
                   >
                     {translation.button.editProfile}
                   </ButtonWithIcon>
-                  { !me.ethAddr &&
+                  { !user.ethAddr &&
                     <Button
                       type="small-outlined"
-                      onClick={() => attachWallet(me)}
+                      onClick={() => attachWallet(user)}
                     >
                       {translation.button.attachWallet}
                     </Button>
