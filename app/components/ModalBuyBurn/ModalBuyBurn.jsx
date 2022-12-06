@@ -40,20 +40,24 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const img = edition ? edition.img : work.img;
   const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
 
-  async function load() {
-    const mmInstalled = await isMetaMaskInstalled(false);
-    if (!mmInstalled) {
-      if (user?.id === undefined) {
-        setShowLoginForm(true);
-      } else {
-        setCreditCardData('init');
-        setConfirmButtonDisabled(true);
-      }
-    }
-  }
-
   useEffect(() => {
-    load();
+    (async () => {
+      const mmInstalled = await isMetaMaskInstalled(false);
+      if (!mmInstalled) {
+        if (user?.id === undefined) {
+          setShowLoginForm(true);
+        } else {
+          setCreditCardData('init');
+          setConfirmButtonDisabled(true);
+        }
+      } else {
+        try {
+          await userService.login();
+        } catch (err) {
+          setShowLoginForm(true);
+        }
+      }
+    })();
   }, []);
 
   function runBlockchainBuy(prepare) {
@@ -427,7 +431,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     );
   }
 
-  const showModal = collectorFormMode !== CollectorFormMode.OFF
+  const showModal = user?.id || collectorFormMode !== CollectorFormMode.OFF
     || showLoginForm || creditCardData !== undefined;
   return (<>{ showModal &&
     <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>
