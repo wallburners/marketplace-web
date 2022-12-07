@@ -14,10 +14,12 @@ export default {
   URL_UNREVEALED_BURN_SQUARE_PURCHASE_TOKEN: (workId) =>
     `${API_URL}/purchase/square/unrevealed/token/${workId}`,
   URL_SQUARE_PURCHASE_PAYMENT: `${API_URL}/purchase/square/payment`,
-  URL_BURN_PUT_ON_SALE: (editionId, burnRank) =>
-    `${API_URL}/burn/${editionId}/${burnRank}/putonsale`,
+  URL_BURN_PURCHASE_TOKEN: (editionId, burnRank) =>
+    `${API_URL}/burn/${editionId}/${burnRank}/purchasetoken`,
   URL_UNREVEALED_BURN_PURCHASE_TOKEN: (workId) =>
     `${API_URL}/burnpurchasetoken/${workId}`,
+  URL_BURN_PUT_ON_SALE: (editionId, burnRank) =>
+    `${API_URL}/burn/${editionId}/${burnRank}/putonsale`,
   URL_BURN_STOP_SALE: (editionId, burnRank) =>
     `${API_URL}/burn/${editionId}/${burnRank}/stopsale`,
   URL_LOGIN: `${API_URL}/login`,
