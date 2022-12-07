@@ -42,19 +42,21 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
 
   useEffect(() => {
     (async () => {
-      const mmInstalled = await isMetaMaskInstalled(false);
-      if (!mmInstalled) {
-        if (user?.id === undefined) {
-          setShowLoginForm(true);
-        } else {
+      if (user) {
+        if (!user.ethAddr) {
           setCreditCardData('init');
           setConfirmButtonDisabled(true);
         }
       } else {
         try {
-          await userService.login();
-        } catch (err) {
-          setShowLoginForm(true);
+          const _user = await userService.login();
+          setUser(_user);
+        } catch (error) {
+          if (error.message === userService.NO_COLLECTOR) {
+            setCollectorFormMode(CollectorFormMode.WALLET);
+          } else {
+            setShowLoginForm(true);
+          }
         }
       }
     })();
