@@ -44,14 +44,21 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     (async () => {
       if (user) {
         if (!user.ethAddr) {
-          setCreditCardData('init');
-          setConfirmButtonDisabled(true);
+          if (burn.id) {
+            setClosable(true);
+            setTransactionStatus("ERROR");
+            setMessage(translation.modalBuyBurn.secondarySaleNotFiat);
+          } else {
+            setCreditCardData('init');
+            setConfirmButtonDisabled(true);
+          }
         }
       } else {
         try {
           const _user = await userService.login();
           setUser(_user);
         } catch (error) {
+          console.log("Buy - login MM failed", error);
           if (error.message === userService.NO_COLLECTOR) {
             setCollectorFormMode(CollectorFormMode.WALLET);
           } else {
@@ -175,9 +182,15 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           collectorData.password,
         );
         setUser(user);
-        setCreditCardData('init');
-        setConfirmButtonDisabled(true);
-        setCollectorFormMode(CollectorFormMode.OFF);
+        if (burn.id) {
+          setClosable(true);
+          setTransactionStatus("ERROR");
+          setMessage(translation.modalBuyBurn.secondarySaleNotFiat);
+        } else {
+          setCreditCardData('init');
+          setConfirmButtonDisabled(true);
+          setCollectorFormMode(CollectorFormMode.OFF);
+        }
       }
     } catch (error) {
       console.error(error);

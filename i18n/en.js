@@ -121,6 +121,7 @@ const app = {
     },
     priceChange: "You are in a whitelist and benefit from a better price. It is reflected below.",
     success: "You successfully bought the burn. Congratulations !",
+    secondarySaleNotFiat: "This burn can only be bought in ETH. Please connect a wallet.",
   },
   modalMint: {
     title: "Mint your burn",

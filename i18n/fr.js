@@ -118,6 +118,7 @@ const app = {
     },
     priceChange: "Vous bénéficiez d'une réduction pour cet achat. Elle est prise en compte dans le prix ci-dessous.",
     success: "Le burn a bien été acheté !",
+    secondarySaleNotFiat: "Ce burn ne peut être acheté qu'en ETH. Merci de connecter votre wallet.",
   },
   modalMint: {
     title: "Mint de votre burn",
