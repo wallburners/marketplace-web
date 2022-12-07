@@ -8,13 +8,13 @@ import { Regexp, Constants } from "../../utils";
 export default function CreateCollectorForm({ onChange, withPassword }) {
   const translation = useTranslation();
   const initForm = {
-    name: undefined,
-    description: undefined,
-    email: undefined,
+    name: "",
+    description: "",
+    email: "",
     cgvcheck: false,
   };
   if (withPassword) {
-    initForm.password = undefined;
+    initForm.password = "";
   }
   const { data, setData, getInputProps } = useForm(initForm);
 
