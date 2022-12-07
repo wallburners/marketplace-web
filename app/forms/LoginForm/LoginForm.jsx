@@ -8,8 +8,8 @@ import { Constants, Regexp } from "../../utils";
 export default function LoginForm({ onChange, withEmail = true }) {
   const translation = useTranslation();
   const { data, setData, getInputProps } = useForm({
-    email: undefined,
-    password: undefined,
+    email: "",
+    password: "",
   });
   const [valid, setValid] = useState(false);
 
