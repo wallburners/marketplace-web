@@ -75,22 +75,19 @@ export default function Menu({ onClose, getPageForLn }) {
         setLoginMessage(translation.message.invalidLogin);
       }
     } else {
-      const mmInstalled = await isMetaMaskInstalled(false);
-      if (mmInstalled) {
-        try {
-          const user = await userService.login();
-          setUser(user);
-        } catch (error) {
-          if (error.message === userService.NO_COLLECTOR) {
-            setShowModalCreateCollector(true);
-          } else if (error.code === 4001) {
-            // Metamask denied signature
-            setLoginForm(true);
-          }
+      try {
+        const user = await userService.login();
+        setUser(user);
+      } catch (error) {
+        if (error.message === userService.NO_COLLECTOR) {
+          setShowModalCreateCollector(true);
+        } else {
+          console.log(
+            "Could not authenticate with Metamask, try email/pwd",
+            error,
+          );
+          setLoginForm(true);
         }
-      } else {
-        // No metamask
-        setLoginForm(true);
       }
     }
     setLoading(false);

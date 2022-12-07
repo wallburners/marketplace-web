@@ -25,7 +25,7 @@ class UserService {
     let user = {};
     try {
       user = JSON.parse(localStorage.getItem(Constants.WB_USER));
-    } catch (error) {
+     } catch (error) {
       console.error("Can't retrieve user from localstorage", error);
     }
     return user;
@@ -79,17 +79,49 @@ class UserService {
   }
 
   async login() {
+    let userId;
+    console.debug("Attempt login with wallet");
+    const account = await this.getCurrentWalletAddress();
+    if (!account) {
+      // Don't bother
+      throw Error("Unable to get MM account to authenticate.");
+    }
     try {
-      let loginRequest = await Api().get(Routes.URL_LOGIN);
-      let user = await this.getCollector(loginRequest?.data?.collectorId);
-      localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
-      return user;
+      const loginRequest = await Api().get(Routes.URL_LOGIN);
+      userId = loginRequest?.data?.collectorId;
     } catch (error) {
+      console.debug(error);
       if (error.response && error.response.status === 403) {
         throw Error(this.NO_COLLECTOR);
       }
-      throw error;
+      if (error.response && error.response.status === 401) {
+        //   401 on first attempt means we need to sign challenge
+        //  and retry.
+        const authenticateHdr =
+          error.response.headers[Constants.HEADER_AUTHENTICATE];
+        const bearerStart = 'Bearer realm="wbr", challenge="';
+        const challenge = authenticateHdr.slice(bearerStart.length, -1);
+        const signed = await Web3.eth.personal.sign(challenge, account, "");
+        const token = `Bearer wbr.${challenge}.${signed}`;
+        localStorage.setItem(Constants.WB_AUTH_TOKEN, token);
+        const cookies = new Cookies();
+        cookies.set("Authorization", token, { path: "/" });
+        try {
+          const loginRequest2 = await Api().get(Routes.URL_LOGIN);
+          userId = loginRequest2?.data?.collectorId;
+        } catch (error2) {
+          if (error2.response && error2.response.status === 403) {
+            throw Error(this.NO_COLLECTOR);
+          }
+          throw error2;
+        }
+      } else {
+        throw error;
+      }
     }
+    const user = await this.getCollector(userId);
+    localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
+    return user;
   }
 
   async loginWithPassword(email, password) {
@@ -100,6 +132,11 @@ class UserService {
     const user = await this.getCollector(loginResp?.data?.collectorId);
     localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
     return user;
+  }
+
+  isWalletAuthentified() {
+    const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
+    return token && token.startsWith("Bearer wbr.");
   }
 
   logout() {

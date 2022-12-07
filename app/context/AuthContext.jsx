@@ -39,8 +39,10 @@ function useProvideAuth() {
 
     if (window.ethereum) {
       window.ethereum.on("accountsChanged", function () {
-        userService.logout();
-        setUser({});
+        if (userService.isWalletAuthentified()) {
+          userService.logout();
+          setUser({});
+        }
       });
     }
   }, []);

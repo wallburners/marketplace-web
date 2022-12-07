@@ -10,9 +10,8 @@ instance.interceptors.response.use(
     return response;
   },
   async function (error) {
-    const isLoginWithPassword = error.response?.config?.method === 'post'
-      && error.response?.config?.url === Routes.URL_LOGIN;
-    if (401 === error.response?.status && !isLoginWithPassword) {
+    const isLogin = error.response?.config?.url === Routes.URL_LOGIN;
+    if (401 === error.response?.status && !isLogin) {
       const currentToken = error.config.headers["Authorization"];
       console.debug(`401 with ${currentToken}, trying to log again.`);
       const account = await userService.getCurrentWalletAddress();
