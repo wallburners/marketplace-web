@@ -98,7 +98,11 @@ export default function ProfileScreen() {
         setUser(newUser);
       } catch (err) {
         console.error(err);
-        setError(err.message);
+        if (err.message === userService.DUPLICATE_WALLET) {
+          setError(translation.message.walletAlreadyInUse);
+        } else {
+          setError(err.message);
+        }
       }
     }
   }

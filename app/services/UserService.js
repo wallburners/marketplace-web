@@ -8,6 +8,7 @@ class UserService {
     this.NO_COLLECTOR = "NO_COLLECTOR";
     this.NO_METAMASK = "NO_METAMASK";
     this.DUPLICATE_EMAIL = "DUPLICATE_EMAIL";
+    this.DUPLICATE_WALLET = "DUPLICATE_WALLET";
   }
 
   async getCurrentWalletAddress() {
@@ -162,11 +163,19 @@ class UserService {
       throw new Error(this.NO_METAMASK);
     }
     const signature = await Web3.eth.personal.sign(challenge, account, "");
-    const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET, {
-      challenge,
-      signature,
-    });
-    return user;
+    try {
+      const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET, {
+        challenge,
+        signature,
+      });
+      return user;
+    } catch (err) {
+      if (err.response?.status === 409
+        && err.response?.data?.[0]?.message?.match(/Address .* in use/)
+      ) {
+        throw Error(this.DUPLICATE_WALLET);
+      }
+    }
   }
 
 }

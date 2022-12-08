@@ -65,6 +65,7 @@ const app = {
     formPasswordSize: "12 characters minimum",
     invalidLogin: "Invalid email or password",
     emailAlreadyInUse: "This email is already in use. Use another one.",
+    walletAlreadyInUse: "This ETH address is already in use. Use another one.",
   },
   modalEditProfile: {
     title: "Edit your profile",
