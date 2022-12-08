@@ -61,6 +61,7 @@ const app = {
     formEmailInput: "L'adresse saisie n'est pas valide",
     formPasswordSize: "12 caractères minimum",
     invalidLogin: "Email/mot de passe invalide",
+    emailAlreadyInUse: "Cet email est déjà pris. Merci d'en utiliser un autre.",
   },
   modalEditProfile: {
     title: "Editer le profil",

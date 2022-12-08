@@ -171,16 +171,17 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   async function handleOnCreateCollector(event) {
     event.preventDefault();
     try {
-      let collector = await userService.createCollector(collectorData);
-      localStorage.setItem(Constants.WB_USER, JSON.stringify(collector));
-      setUser(collector);
+      const collector = await userService.createCollector(collectorData);
       if (collectorFormMode === CollectorFormMode.WALLET) {
+        localStorage.setItem(Constants.WB_USER, JSON.stringify(collector));
+        setUser(collector);
         return handleBuyBurn();
       } else {
         const user = await userService.loginWithPassword(
           collectorData.email,
           collectorData.password,
         );
+        localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
         setUser(user);
         if (burn.id) {
           setClosable(true);
@@ -194,7 +195,17 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       }
     } catch (error) {
       console.error(error);
+      if (error.message === userService.DUPLICATE_EMAIL) {
+        setMessage(translation.message.emailAlreadyInUse);
+      } else {
+        setMessage(error.message);
+      }
     }
+  }
+
+  function onCollectorDataChange(data) {
+    setMessage("");
+    setCollectorData(data);
   }
 
   function renderCollectorForm() {
@@ -204,9 +215,14 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     return (
       <form onSubmit={handleOnCreateCollector}>
         <div className={style.containerCreateCollectorForm}>
-          <CreateCollectorForm onChange={data => setCollectorData(data)}
+          <CreateCollectorForm onChange={onCollectorDataChange}
             withPassword={collectorFormMode === CollectorFormMode.PASSWORD} />
         </div>
+        { message &&
+          <div>
+            <Text color="red">{message}</Text>
+          </div>
+        }
         <div className={style.containerButton}>
           <Button type="large" submit>{confirmText}</Button>
         </div>

@@ -7,6 +7,7 @@ class UserService {
   constructor() {
     this.NO_COLLECTOR = "NO_COLLECTOR";
     this.NO_METAMASK = "NO_METAMASK";
+    this.DUPLICATE_EMAIL = "DUPLICATE_EMAIL";
   }
 
   async getCurrentWalletAddress() {
@@ -56,8 +57,16 @@ class UserService {
   }
 
   async createCollector(data) {
-    let request = await Api().post(Routes.URL_CREATE_COLLECTOR, data);
-    return request?.data;
+    try {
+      const request = await Api().post(Routes.URL_CREATE_COLLECTOR, data);
+      return request?.data;
+    } catch (err) {
+      if (err.response?.status === 409
+        && err.response?.data?.[0]?.message?.match(/Email .* in use/)
+      ) {
+        throw Error(this.DUPLICATE_EMAIL);
+      }
+    }
   }
 
   async updateCollector(collectorId, data) {
