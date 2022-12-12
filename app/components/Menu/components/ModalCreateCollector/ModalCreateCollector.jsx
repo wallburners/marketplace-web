@@ -27,7 +27,7 @@ export default function ModalCreateCollector({ onClose }) {
       <form onSubmit={handleOnCreateCollector}>
         <CreateCollectorForm onChange={data => setData(data)} />
         <div className={style.buttonContainer}>
-          <Button type="large">Créer un compte</Button>
+          <Button type="large" submit>Créer un compte</Button>
         </div>
       </form>
     </Modal>
