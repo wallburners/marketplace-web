@@ -131,16 +131,18 @@ class BurnService {
     }
   }
 
-  async transfer(editionId, rank) {
+  async transfer(editionId, rank, nftId) {
     const response = await Api().put(Routes.URL_TRANSFER_BURN(editionId, rank));
-    const account = await userService.getCurrentWalletAddress();
     let signed = '';
-    if (account) {
-      signed = await Web3.eth.personal.sign(
-        response.data.hostnonce,
-        account,
-        "",
-      );
+    if (nftId) {
+      const account = await userService.getCurrentWalletAddress();
+      if (account) {
+        signed = await Web3.eth.personal.sign(
+          response.data.hostnonce,
+          account,
+          "",
+        );
+      }
     }
     return response.data.hostnonce + "-" + signed;
   }
