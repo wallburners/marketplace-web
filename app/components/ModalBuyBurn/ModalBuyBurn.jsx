@@ -42,7 +42,8 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
 
   useEffect(() => {
     (async () => {
-      if (user) {
+      console.debug(user);
+      if (user && Object.keys(user).length !== 0) {
         if (!user.ethAddr) {
           if (burn.id) {
             setClosable(true);
