@@ -263,6 +263,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
             {translation.loginForm.installmmask}
           </Text>
           <Text>{translation.loginForm.connect2}</Text>
+          <hr />
         </li>
         <li>
           <Text>{translation.loginForm.hasAccount}</Text>
