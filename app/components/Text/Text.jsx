@@ -2,8 +2,16 @@ import style from "./Text.module.scss";
 import PropTypes from "prop-types";
 import Link from "next/link";
 
-export default function Text({ type = "normal", color, children, linkTo, locale, targetBlank }) {
-  const Element = () => <span className={`${style.text} ${style[type]} ${color && style[color]}`}>{children}</span>;
+export default function Text({
+  type = "normal",
+  color,
+  children,
+  linkTo,
+  locale,
+  targetBlank,
+  onClick
+}) {
+  const Element = () => <span className={`${style[type]} ${color && style[color]} ${(onClick || linkTo) && style.link}`} onClick={onClick}>{children}</span>;
 
   function wrap() {
     if (linkTo) {
@@ -15,6 +23,7 @@ export default function Text({ type = "normal", color, children, linkTo, locale,
         </Link>
       );
     }
+
     return <Element />;
   }
 

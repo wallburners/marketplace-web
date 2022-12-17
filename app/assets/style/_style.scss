@@ -17,14 +17,17 @@ html.app, body.app {
 }
 a {
   text-decoration: none !important;
+}
+
+.link {
+  color: $burn-50;
   &:hover {
-    text-decoration: underline orange !important;
-    cursor: pointer;
+    text-decoration: underline solid $burn-50;
   }
 }
 
 ::marker {
-  color: white;
+  color: $white;
 }
 .container {
   display: flex;

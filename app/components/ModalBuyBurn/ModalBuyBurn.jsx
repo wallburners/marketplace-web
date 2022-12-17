@@ -278,9 +278,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       </ul>
       <hr className="hr" />
       <Text>{translation.loginForm.noWallet}</Text>
-      <a onClick={ handleSignup }>
-        <Text color="orange">{translation.loginForm.signup}</Text>
-      </a>
+      <Text onClick={handleSignup} color="orange">{translation.loginForm.signup}</Text>
       <hr />
       <Text type="h4">{translation.loginForm.importantNote}</Text>
       <ul>
