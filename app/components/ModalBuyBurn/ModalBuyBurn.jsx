@@ -155,14 +155,13 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
               { buyPrep && <Text>{translation.modalBuyBurn.priceChange}</Text> }
             </div>
           </div>
-          <hr />
+          <hr className="hr" />
           <div className={style.containerPrice}>
-            <Text>TOTAL</Text>
+            <Text>{translation.total}</Text>
             <div>
               <Text type="h3">{pricetag}</Text>
             </div>
           </div>
-          <hr />
           {renderIdleFooter()}
         </>
       );
@@ -254,27 +253,45 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   }
 
   function renderLoginForm() {
-    return (
-      <form onSubmit={handleLogin}>
-        <div className={style.containerLoginForm}>
-          <LoginForm onChange={data => setLoginData(data)} />
-        </div>
-        <div className={style.containerLoginButton}>
-          <Button type='large' onClick={ handleSignup }>
-            {translation.loginForm.signup}
-          </Button>
-          <Button type='large' submit >
-            {translation.loginForm.signin}
-          </Button>
-        </div>
-        <div>
+    return (<>
+      <Text type="h4">{translation.loginForm.title}</Text>
+      <ul>
+        <li>
+          <Text>{translation.loginForm.connect1}</Text>
           <Text linkTo={Constants.MMASK_DAPP_URL + router.asPath}
                 color='orange'>
             {translation.loginForm.installmmask}
           </Text>
-        </div>
-      </form>
-    );
+          <Text>{translation.loginForm.connect2}</Text>
+        </li>
+        <li>
+          <Text>{translation.loginForm.hasAccount}</Text>
+          <form onSubmit={handleLogin}>
+            <div className={style.containerLoginForm}>
+              <LoginForm onChange={data => setLoginData(data)} />
+              <Button type='large' submit >
+                {translation.loginForm.signin}
+              </Button>
+            </div>
+          </form>
+        </li>
+      </ul>
+      <hr className="hr" />
+      <Text>{translation.loginForm.noWallet}</Text>
+      <a onClick={ handleSignup }>
+        <Text color="orange">{translation.loginForm.signup}</Text>
+      </a>
+      <hr />
+      <Text type="h4">{translation.loginForm.importantNote}</Text>
+      <ul>
+        <li>
+          <Text>{translation.loginForm.note1}</Text>
+        </li>
+        <li>
+          <Text>{translation.loginForm.note2}</Text>
+        </li>
+      </ul>
+   </>);
   }
 
   async function handleCreditCardBuy(event) {

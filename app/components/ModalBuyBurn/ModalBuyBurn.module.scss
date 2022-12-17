@@ -35,8 +35,6 @@
   }
 }
 .containerPrice {
-  border-top: solid 1px $carbon-70;
-  padding-top: 15px;
   display: flex;
   justify-content: space-between;
 }
@@ -46,9 +44,10 @@
 .containerButton {
   text-align: center;
 }
-.containerLoginButton {
+.containerLoginForm {
   display: flex;
-  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
 }
 .containerButtonSuccess {
   margin-top: 20px;

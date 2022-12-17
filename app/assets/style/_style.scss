@@ -17,9 +17,15 @@ html.app, body.app {
 }
 a {
   text-decoration: none !important;
-  color : initial;
+  &:hover {
+    text-decoration: underline orange !important;
+    cursor: pointer;
+  }
 }
 
+::marker {
+  color: white;
+}
 .container {
   display: flex;
   flex-direction: column;
@@ -39,10 +45,11 @@ body.menuOpened {
   position: relative;
 }
 
-hr {
+// hr is overriden by reboot/normalize
+.hr {
   border: none;
-  border-bottom : solid 1px $carbon-70;
-  margin: 20px 0;
+  border-bottom : solid 1px $carbon-30;
+  margin: 10px 0;
 }
 
 h1, h2, h3 {
