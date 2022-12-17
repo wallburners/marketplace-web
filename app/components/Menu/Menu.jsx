@@ -106,17 +106,15 @@ export default function Menu({ onClose, getPageForLn }) {
     if (user?.id) {
       return (
         <>
-          <Link href="/me">
-            <a className={style.userContainer} onClick={onClose}>
-              <div className={style.avatar}>
-                <img src={user.img} />
-              </div>
-              <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
-              <div>
-                <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
-              </div>
-            </a>
-          </Link>
+          <a className={style.userContainer} href="/me">
+            <div className={style.avatar}>
+              <img src={user.img} />
+            </div>
+            <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
+            <div>
+              <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
+            </div>
+          </a>
           <div className={style.connexionContainer}>
             <div className={style.loginButtonContainer}>
               <span className={style.logout} onClick={handleLogout}>
