@@ -1,7 +1,7 @@
 import { Header, Icon, Menu } from "app/components";
 import { useState, useEffect } from "react";
 
-export default function menu() {
+function MenuInIcon() {
   const  [showMenu, setShowMenu] = useState(false);
 
   const getPageForLn =
@@ -21,3 +21,11 @@ export default function menu() {
     </div>
   );
 }
+
+export default function menu() {
+  return <MenuInIcon />
+}
+
+menu.getInitialProps = async () => {
+  return {};
+};

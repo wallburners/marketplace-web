@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "dev": "export APP_ENV=dev && next dev",
+    "dev": "export APP_ENV=dev && export API_URL='https://int.wallburners.art/api/v2' && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
