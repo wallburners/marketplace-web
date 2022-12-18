@@ -1,7 +1,7 @@
 import { Icon, Text } from "app/components";
 import { useEffect, useState } from "react";
 import { workService } from "app/services";
-import { useAuth } from "app/context";
+import { useAuth, useSkin } from "app/context";
 import style from "./ButtonLike.module.scss";
 
 export default function ButtonLike({ likecount, workId, userliked=false }) {
@@ -11,6 +11,7 @@ export default function ButtonLike({ likecount, workId, userliked=false }) {
   };
   const { user } = useAuth();
   const [like, setLike] = useState(initialState);
+  const skin = useSkin();
 
   useEffect(() => {
   }, [user]);
@@ -30,8 +31,9 @@ export default function ButtonLike({ likecount, workId, userliked=false }) {
     }
   }
 
+  const classes = [style.likeButton, style[skin]].join(" ");
   return (
-    <div onClick={handleOnLike} className={style.likeButton}>
+    <div onClick={handleOnLike} className={classes}>
       <Icon name={like.userliked ? "heart_active" : "heart_inactive"} />
       <Text>{like.likecount || 0}</Text>
     </div>

@@ -148,10 +148,8 @@ export default function WorkScreen({ work = {} }) {
         <div className={style.artistAndOptionsContainer}>
           { hasArtist && renderOneArtist() }
           <div className={style.optionsContainer}>
-            <button className={style.buttonLike}>
-              <ButtonLike likecount={work.likecount} workId={work.id}
-                          userliked={work.userliked} />
-            </button>
+            <ButtonLike likecount={work.likecount} workId={work.id}
+                        userliked={work.userliked} />
             <ButtonWithIcon responsive icon="share"
                             onClick={handleOnClickShare}>
               {translation.share}
