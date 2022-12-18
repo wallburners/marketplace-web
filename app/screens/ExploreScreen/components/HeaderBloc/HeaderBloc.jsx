@@ -53,8 +53,12 @@ export default function HeaderBloc({ artist, collector, curator }) {
         </div>
       </div>
       <div className={style.informationsContainer}>
-        <Description truncHeight={150}>{data.description}</Description>
-
+        <Description
+          truncHeight={150}
+          overlayColor={skin === "pnft-io" ? "#FFFFFF" : undefined}
+        >
+          {data.description}
+        </Description>
         <div className={style.tagsContainer}>
           {data.tags?.map((tag, index) => (
             <Tag key={"tag-explore-" + tag + "-" + index} name={tag} />
