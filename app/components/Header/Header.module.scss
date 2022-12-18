@@ -1,6 +1,12 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
+.pnft-io {
+  &.greyOnComputer, &.grey {
+    background-color: #FFFFFF;
+  }
+}
+// Generic styles
 .container {
   display: flex;
   position: sticky;
