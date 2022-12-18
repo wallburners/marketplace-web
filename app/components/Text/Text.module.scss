@@ -1,6 +1,19 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
+.wallburners-art {
+  color: $white;
+}
+
+.pnft-io {
+  color: #00FF00;
+}
+.pnft-io.mute, .pnft-io.mute * {
+  color: rgb(#00FF00, 0.7);
+}
+.pnft-io.orange, {
+  color: #00FFFF;
+}
 
 .link {
   &:hover {
@@ -21,7 +34,6 @@
     font-size: 100px;
     line-height: 100px;
   }
-  color : $white;
 }
 
 .h2, .h2 * {
@@ -33,19 +45,15 @@
     font-size: 52px;
     line-height: 52px;
   }
-  color : $white;
-
 }
 
 .h3, .h3 * {
   font-family: 'Bebas Neue', cursive;
-  color : $white;
   font-size: 36px;
 }
 
 .h4, .h4 * {
   font-family: 'Bebas Neue', cursive;
-  color : $white;
   font-size: 20px;
   @include breakpoint(md) {
     font-size: 24px;
@@ -53,35 +61,28 @@
 }
 .h5, .h5 * {
   font-family: 'Bebas Neue', cursive;
-  color : $white;
   font-size: 18px;
 }
 
 .small, .small * {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
-  color : $white;
 }
 
 .normal, .normal * {
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
-  color : $white;
 }
 
 .bold, .bold * {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 16px;
-  color : $white;
 }
 
 .mute, .mute * {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
-  @include breakpoint(md) {
-    font-size: 16px;
-  }
   color : $carbon-60;
 }
 

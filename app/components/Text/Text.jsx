@@ -1,6 +1,8 @@
 import style from "./Text.module.scss";
 import PropTypes from "prop-types";
 import Link from "next/link";
+import { useContext } from "react";
+import { SkinContext } from "app/context";
 
 export default function Text({
   type = "normal",
@@ -11,7 +13,8 @@ export default function Text({
   targetBlank,
   onClick
 }) {
-  const Element = () => <span className={`${style[type]} ${color && style[color]} ${(onClick || linkTo) && style.link}`} onClick={onClick}>{children}</span>;
+  const skin = useContext(SkinContext);
+  const Element = () => <span className={`${style[type]} ${color && style[color]} ${(onClick || linkTo) && style.link} ${style[skin]}`} onClick={onClick}>{children}</span>;
 
   function wrap() {
     if (linkTo) {

@@ -42,9 +42,7 @@ export default function BurnBloc({ burn, onClickBuy }) {
   function renderBurnPrice() {
     if (burn.status === burnService.BURN_STATUS.notForSale) {
       return (
-        <Text type="small" color="grey">
-          {translation.notForSale}
-        </Text>
+        <Text type="mute">{translation.notForSale}</Text>
       );
     }
     if (burn.price) {
