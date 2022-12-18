@@ -1,11 +1,13 @@
 import Image from "next/image";
 import PropTypes from "prop-types";
-import Burn from "app/assets/img/icon/burn.svg";
+import Burn from "app/assets/img/burn.svg";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
+import { useSkin } from "app/context";
 
 export default function EditionFlag({ type, text, multiline }) {
   const translation = useTranslation();
+  const skin = useSkin();
 
   function renderText(rareness) {
     return <h3>{text} {rareness}</h3>;
