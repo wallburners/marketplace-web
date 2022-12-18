@@ -1,11 +1,11 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
-.wallburners-art * {
+.wallburners-art, .wallburners-art * {
   color: $white;
 }
 
-.pnft-io * {
+.pnft-io, .pnft-io * {
   color: #00FF00;
 }
 .pnft-io.mute, .pnft-io.mute * {
@@ -14,6 +14,8 @@
 .pnft-io.orange, {
   color: #00FFFF;
 }
+
+//  Generic style
 
 .link {
   &:hover {
