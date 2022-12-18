@@ -5,9 +5,11 @@ import Image from "next/image";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import { useMemo } from "react";
+import { useSkin } from "app/context";
 
 export default function HeaderBloc({ artist, collector, curator }) {
   const translation = useTranslation();
+  const skin = useSkin();
 
   /* ADAPTER - centralisation of entity specs. */
   const data = useMemo(() => {
@@ -41,7 +43,7 @@ export default function HeaderBloc({ artist, collector, curator }) {
           <img src={data.img} />
         </div>
         <div className={style.nameContainer}>
-          <div className={style.typeTag}>
+          <div className={[style.typeTag, style[skin]].join(" ")}>
             <Text type="h5">{computeType()}</Text>
           </div>
           <Text type="h3">
