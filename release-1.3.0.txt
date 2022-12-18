@@ -15,6 +15,14 @@ BY
       ?>
 
       <div id="wbr_menu" />
+      <script>
+        const myLangs=<?= json_encode(pll_the_languages(array('raw'=>1))) ?>;
+        initMenu(
+          "#wbr_menu",
+          "<?= pll_current_language() ?>",
+          (l) => myLangs[l]['url']
+        );
+      </script>
     </div>
 
     <div class="fusion-flyout-menu-bg"></div>
@@ -30,9 +38,7 @@ renderLogBlock();
 // END - INJECT logged user
 
 BY
+<script>
+
+ADD to the "Space before </head>"
 <script src="/app/script/wbmenu.min.js"></script>
-<script>
-  var ln='en';
-  initMenu("#wbr_menu", ln, (l) => `/${l}`)
-</script>
-<script>
