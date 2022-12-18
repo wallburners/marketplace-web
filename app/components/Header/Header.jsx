@@ -1,19 +1,18 @@
 import style from "./Header.module.scss";
 import Image from "next/image";
 import { Constants } from "app/utils";
-import Logo from "app/assets/img/logo_wallburner.png";
-import LogoMobile from "app/assets/img/logo_wallburner_unowned.png";
 import { Icon, Menu, Text } from "app/components";
 import { useEffect, useState } from "react";
 import useTranslation from "i18n";
+import { useSkin } from "app/context";
 
 const BG_COLOR = "rgba(0, 0, 0, 0)";
 
 export default function Header({ mode = "" }) {
   const [showMenu, setShowMenu] = useState(false);
   const [backgroundColor, setBackgroundColor] = useState("");
-
   const translation = useTranslation();
+  const skin = useSkin();
 
   useEffect(() => {
     const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
@@ -32,6 +31,9 @@ export default function Header({ mode = "" }) {
       return () => window.removeEventListener("scroll", onScroll);
     }
   }, []);
+
+  const Logo = require(`app/assets/img/logo/${skin}.png`);
+  const LogoMobile = require(`app/assets/img/logo/${skin}_mobile.png`);
   let modeClass = "";
   if (mode === "grey") {
     modeClass = style.grey.toString();
