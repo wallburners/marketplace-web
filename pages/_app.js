@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.min.css";
 
 import { ProvideAuth, SkinContext } from "app/context";
 import { ToastContainer } from "react-toastify";
-import { createContext, useState, useEffect } from "react";
+import { useEffect } from "react";
 import App from "next/app";
 
 export default function Wallburners({ Component, pageProps, skin }) {

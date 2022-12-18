@@ -1,8 +1,7 @@
 import style from "./Text.module.scss";
 import PropTypes from "prop-types";
 import Link from "next/link";
-import { useContext } from "react";
-import { SkinContext } from "app/context";
+import { useSkin } from "app/context";
 
 export default function Text({
   type = "normal",
@@ -13,7 +12,7 @@ export default function Text({
   targetBlank,
   onClick
 }) {
-  const skin = useContext(SkinContext);
+  const skin = useSkin();
   const classes = [
     style[type],
     color && style[color],
