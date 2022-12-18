@@ -14,7 +14,14 @@ export default function Text({
   onClick
 }) {
   const skin = useContext(SkinContext);
-  const Element = () => <span className={`${style[type]} ${color && style[color]} ${(onClick || linkTo) && style.link} ${style[skin]}`} onClick={onClick}>{children}</span>;
+  const classes = [
+    style[type],
+    color && style[color],
+    (onClick || linkTo) && style.link,
+    style[skin],
+  ].join(" ");
+  const Element = () =>
+    <span className={classes} onClick={onClick}>{children}</span>;
 
   function wrap() {
     if (linkTo) {
