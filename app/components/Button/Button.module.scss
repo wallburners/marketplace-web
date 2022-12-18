@@ -1,5 +1,13 @@
 @import "app/assets/style/variables";
 
+.button.pnft-io {
+  &.large-outlined, &.small-outlined {
+    color : #00FF00;
+    border: solid 1px #00FF00;
+  }
+}
+
+// Generic
 .button {
   font-family: 'Bebas Neue', cursive;
   text-decoration: none;
