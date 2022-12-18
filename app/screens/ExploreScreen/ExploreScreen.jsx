@@ -3,6 +3,7 @@ import style from "./ExploreScreen.module.scss";
 import { ArtworkBloc, Filter, HeaderBloc, Map, TagHeaderBloc } from "./components";
 import useTranslation from "i18n";
 import { useEffect, useState } from "react";
+import { useSkin } from "app/context";
 
 const DISPLAY = {
   LIST: "LIST",
@@ -11,6 +12,7 @@ const DISPLAY = {
 
 export default function ExploreScreen({ artist, collector, curator, tag, tagName, _works, headless = false }) {
   const translation = useTranslation();
+  const skin = useSkin();
 
   const [activeWork, setActiveWork] = useState();
   const [works, setWorks] = useState(_works);
@@ -68,6 +70,12 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
     }
   }, [display]);
 
+  const headerContainerClass = [
+    style.headerContainer,
+    headless && style.headless,
+    tag && style.tag,
+    skin && style[skin],
+  ].join(" ");
   return (
     <div className={`${style.container} ${display.type === DISPLAY.LIST && style.responsiveList} ${tag && style.tag}`}>
       {tag?.img && (
@@ -77,7 +85,7 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
       )}
       {!headless && <Header mode={tag ? "fade" : "grey"} />}
 
-      <div className={`${style.headerContainer} ${headless && style.headless} ${tag && style.tag}`}>
+      <div className={headerContainerClass}>
         {renderHeader()}
       </div>
       <div className={`${style.contentContainer} ${headless && style.headless}`}>
