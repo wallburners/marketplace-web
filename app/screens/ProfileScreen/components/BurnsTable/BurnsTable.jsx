@@ -301,47 +301,47 @@ export default function BurnsTable() {
   };
 
   function renderAllActionsDropdown({ myburn }) {
-    return (
-      <ButtonWithDropdown icon="more-vertical">
-        <ButtonWithDropdown.Menu>
-          <ButtonWithDropdown.Item onClick={() => setModalTransferBurnData(myburn)}>
-            {translation.transfer}
-          </ButtonWithDropdown.Item>
-          { myburn.nftid &&
-            <ButtonWithDropdown.Item
-              onClick={() => setModalSellBurnData({ myburn })}
-            >
-              {translation.sell}
-            </ButtonWithDropdown.Item>
-          }
-          { !myburn.nftid && user.ethAddr &&
-            <ButtonWithDropdown.Item
-              onClick={() => setModalMintData(myburn)}
-            >
-              {translation.mint}
-            </ButtonWithDropdown.Item>
-          }
-        </ButtonWithDropdown.Menu>
-      </ButtonWithDropdown>
-    );
+    const items = [
+      {
+        label: tranlastion.transfer,
+        onClick: () => setModalTransferBurnData(myburn),
+      },
+      {
+        label: tranlastion.sell,
+        onClick: () => setModalSellBurnData({ myburn }),
+      },
+    ];
+    if (myburn.nftid) {
+      items.push({
+        label: translation.sell,
+        onClick: () => setModalSellBurnData({ myburn }),
+      });
+    }
+    if (!myburn.nftid && user.ethAddr) {
+      items.push({
+        label: translation.mint,
+        onClick: () => setModalMintData(myburn),
+      });
+    }
+    return <ButtonWithDropdown icon="more-vertical" items={items} />;
   }
 
   function renderOnSaleActionsDropdown({ myburn }) {
-    return (
-      <ButtonWithDropdown icon="more-vertical">
-        <ButtonWithDropdown.Menu>
-          <ButtonWithDropdown.Item onClick={() => setModalTransferBurnData(myburn)}>
-            {translation.transfer}
-          </ButtonWithDropdown.Item>
-          <ButtonWithDropdown.Item onClick={() => setModalSellBurnData({ myburn })}>
-            {translation.profileBurnTable.modifyPrice}
-          </ButtonWithDropdown.Item>
-          <ButtonWithDropdown.Item onClick={() => setModalStopSellBurnData({ myburn })}>
-            {translation.profileBurnTable.stopSale}
-          </ButtonWithDropdown.Item>
-        </ButtonWithDropdown.Menu>
-      </ButtonWithDropdown>
-    );
+    const items = [
+      {
+        label: translation.transfer,
+        onClick: () => setModalTransferBurnData(myburn),
+      },
+      {
+        label: translation.profileBurnTable.modifyPrice,
+        onClick: () => setModalSellBurnData({ myburn }),
+      },
+      {
+        label: translation.profileBurnTable.stopSale,
+        onClick: () => setModalStopSellBurnData({ myburn }),
+      },
+    ];
+    return <ButtonWithDropdown icon="more-vertical" items={items} />;
   }
 
   function renderAllTable() {

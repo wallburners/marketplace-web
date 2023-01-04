@@ -1,49 +1,33 @@
 import React from "react";
-import { Button, Icon } from "app/components";
-import { Dropdown } from "react-bootstrap";
-import "bootstrap/dist/css/bootstrap.min.css";
+import { Button, Icon, Text } from "app/components";
+import { Menu } from "@headlessui/react";
 import { Utils } from "app/utils";
 import style from "./ButtonWithDropdown.module.scss";
 
-function ButtonWithDropdown({ icon, label, children }) {
-  const CustomToggle = React.forwardRef(({ children, onClick }, ref) => {
-    if (icon) {
-      return (
-        <Icon
-          ref={ref}
-          name={icon}
-          pointer
-          onClick={e => {
-            e.preventDefault();
-            onClick(e);
-          }}
-        />
-      );
-    }
-    return (
-      <Button
-        ref={ref}
-        onClick={e => {
-          e.preventDefault();
-          onClick(e);
-        }}
-      >
-        <span className={style.label}> {label}</span> <Icon name="chevron-down" size={16} />
-      </Button>
-    );
-  });
+function ButtonWithDropdown({ icon, label, items }) {
 
   return (
-    <Dropdown drop="start" >
-      <Dropdown.Toggle as={CustomToggle} id={Utils.random(8)} />
-      {children}
-    </Dropdown>
+    <div className={style.menuContainer}>
+      <Menu>
+        <Menu.Button>
+          { icon
+            ? <Icon name={icon} pointer />
+            : <Button>
+                <span className={style.label}>{label}</span>
+                <Icon name="chevron-down" size={16} />
+              </Button>
+          }
+        </Menu.Button>
+        <Menu.Items>
+          {items.map((item) => (
+            <Menu.Item key={item.label}>
+              <div><Text onClick={item.onClick}>{item.label}</Text></div>
+            </Menu.Item>
+          ))}
+        </Menu.Items>
+      </Menu>
+    </div>
   );
 }
-
-ButtonWithDropdown.Menu = React.forwardRef(({ children }, ref) => <Dropdown.Menu>{children}</Dropdown.Menu>);
-ButtonWithDropdown.Item = React.forwardRef(({ onClick, children }, ref) => (
-  <Dropdown.Item onClick={onClick}>{children}</Dropdown.Item>
-));
 
 export default ButtonWithDropdown;

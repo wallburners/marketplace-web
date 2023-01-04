@@ -1,4 +1,26 @@
-.label {
-  margin-right: 10px;
-  font-size: 19px;
+@import "app/assets/style/variables";
+
+.menuContainer {
+  position: relative;
+
+  button {
+    background: none;
+    border: none;
+  }
+  div[role="menu"] {
+    background: $black-background;
+    display:flex;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 30px;
+    box-shadow: -6px 6px 6px 0px;
+  }
+  div[data-headlessui-state="active"] {
+    background: $white;
+  }
+  span {
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
 }
