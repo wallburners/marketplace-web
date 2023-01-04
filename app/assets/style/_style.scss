@@ -26,18 +26,19 @@ a {
   }
 }
 
-::marker {
-  color: $white;
-}
+
 .pnft-io {
-  --highlight-text: #00FFFF;
+  --pnft-highlight-text: #00FFFF;
   ::marker {
     color: #00FF00;
   }
 }
 
 .wallburners-art {
-  --highlight-text: #FF8A00;
+  --pnft-highlight-text: #FF8A00;
+  ::marker {
+    color: $white;
+  }
 }
 
 .container {
