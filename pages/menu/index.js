@@ -10,7 +10,7 @@ function MenuInIcon() {
     : undefined;
 
   return (
-    <div style={{ backgroundColor: "#121212" }}>
+    <div>
       {showMenu &&
         <Menu
           getPageForLn={getPageForLn}
