@@ -86,7 +86,7 @@
   color: rgb(var(--pnft-text), 0.7);
 }
 
-.orange { color: var(--pnft-highlight-text); }
+.orange { color: rgb(var(--pnft-highlight-text)); }
 .red { color : red; }
 .grey { color : $carbon-30; }
 .black { color : $carbon-90; }

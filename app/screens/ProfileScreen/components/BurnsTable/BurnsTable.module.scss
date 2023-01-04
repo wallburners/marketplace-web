@@ -14,7 +14,7 @@ $paddingHorizontal : 50px;
   .title {
     cursor: pointer;
     &.active {
-      border-bottom: solid 2px var(--pnft-highlight-text);
+      border-bottom: solid 2px rgb(var(--pnft-highlight-text));
     }
   }
 }

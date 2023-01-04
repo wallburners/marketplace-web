@@ -3,8 +3,8 @@
 @import "_breakpoints.scss";
 
 html {
-  --pnft-highlight-text: #FF8A00;
-  --pnft-text: 255, 255, 255
+  --pnft-highlight-text: 255, 138, 0;
+  --pnft-text: 255, 255, 255;
 }
 
 html.app, body.app {
@@ -33,7 +33,7 @@ a {
 
 
 .pnft-io {
-  --pnft-highlight-text: #00FFFF;
+  --pnft-highlight-text: 0, 255, 255;
   --pnft-text: 0, 255, 0;
 }
 

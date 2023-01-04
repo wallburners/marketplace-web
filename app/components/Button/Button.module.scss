@@ -1,11 +1,5 @@
 @import "app/assets/style/variables";
 
-/*.button.pnft-io {
-  &.large-outlined, &.small-outlined {
-    border: solid 1px #00FF00;
-  }
-}*/
-
 // Generic
 .button {
   font-family: 'Bebas Neue', cursive;
@@ -51,16 +45,6 @@
       background-color: rgba(var(--pnft-text), 0.2);
     }
   }
-  &.small-outlined-orange {
-    font-size: 16px;
-    padding: 8px 12px;
-    color : $burn-50;
-    border: solid 1px $burn-50;
-    &:hover {
-      background-color: #{$burn-50}30;
-    }
-  }
-
   &.large-outlined {
     font-size: 18px;
     padding: 12px 26px;
@@ -70,33 +54,43 @@
       background-color: rgba(var(--pnft-text), 0.2);
     }
   }
+
+  &.small-outlined-orange {
+    font-size: 16px;
+    padding: 8px 12px;
+    color : rgb(var(--pnft-highlight-text));
+    border: solid 1px rgb(var(--pnft-highlight-text));
+    &:hover {
+      background-color: rgba(var(--pnft-highlight-text), 0.7);
+    }
+  }
   &.large-outlined-orange {
     font-size: 18px;
     padding: 12px 26px;
-    color : $burn-50;
-    border: solid 1px $burn-50;
+    color : rgb(var(--pnft-highlight-text));
+    border: solid 1px rgb(var(--pnft-highlight-text));
     &:hover {
-      background-color: #{$burn-50}30;
+      background-color: rgba(var(--pnft-highlight-text), 0.7);
     }
   }
   &.small {
     color : $black;
-    background-color: $burn-50;
+    background-color: rgb(var(--pnft-highlight-text));
     font-size: 16px;
     padding: 8px 12px;
-    border : solid 1px $burn-50;
+    border : solid 1px rgb(var(--pnft-highlight-text));
     &:hover {
-      background-color: $burn-40;
+      background-color: rgba(var(--pnft-highlight-text), 0.7);
     }
   }
   &.large {
     color : $black;
-    background-color: $burn-50;
+    background-color: rgb(var(--pnft-highlight-text));
     font-size: 18px;
     padding: 12px 26px;
-    border : solid 1px $burn-50;
+    border : solid 1px rgb(var(--pnft-highlight-text));
     &:hover {
-      background-color: $burn-40;
+      background-color: rgba(var(--pnft-highlight-text), 0.7);
     }
   }
   img, span {
