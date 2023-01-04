@@ -29,8 +29,15 @@ a {
 ::marker {
   color: $white;
 }
-.pnft-io ::marker {
-  color: #00FF00;
+.pnft-io {
+  --highlight-text: #00FFFF;
+  ::marker {
+    color: #00FF00;
+  }
+}
+
+.wallburners-art {
+  --highlight-text: #FF8A00;
 }
 
 .container {

@@ -14,7 +14,7 @@ $paddingHorizontal : 50px;
   .title {
     cursor: pointer;
     &.active {
-      border-bottom: solid 2px $burn-50;
+      border-bottom: solid 2px var(--highlight-text);
     }
   }
 }
