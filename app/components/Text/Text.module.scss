@@ -2,17 +2,15 @@
 @import "app/assets/style/breakpoints";
 
 .wallburners-art, .wallburners-art * {
-  color: $white;
+  color: rgb(var(--pnft-text));
 }
 
 .pnft-io, .pnft-io * {
-  color: #00FF00;
+  color: rgb(var(--pnft-text));
 }
-.pnft-io.mute, .pnft-io.mute * {
-  color: rgb(#00FF00, 0.7);
-}
-.pnft-io.orange, {
-  color: var(--pnft-highlight-text);
+
+.cameras-club, .cameras-club * {
+  color: rgb(var(--pnft-text));
 }
 
 //  Generic style
@@ -85,10 +83,10 @@
 .mute, .mute * {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
-  color : $carbon-60;
+  color: rgb(var(--pnft-text), 0.7);
 }
 
-.orange { color : $burn-50; }
+.orange { color: var(--pnft-highlight-text); }
 .red { color : red; }
 .grey { color : $carbon-30; }
 .black { color : $carbon-90; }

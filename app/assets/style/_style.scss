@@ -2,6 +2,11 @@
 @import "_variables.scss";
 @import "_breakpoints.scss";
 
+html {
+  --pnft-highlight-text: #FF8A00;
+  --pnft-text: 255, 255, 255
+}
+
 html.app, body.app {
   height : 100%;
   background-color: #121212 !important;
@@ -29,16 +34,11 @@ a {
 
 .pnft-io {
   --pnft-highlight-text: #00FFFF;
-  ::marker {
-    color: #00FF00;
-  }
+  --pnft-text: 0, 255, 0;
 }
 
-.wallburners-art {
-  --pnft-highlight-text: #FF8A00;
-  ::marker {
-    color: $white;
-  }
+::marker {
+  color: rgb(var(--pnft-text));
 }
 
 .container {
