@@ -33,15 +33,9 @@ export default function Filter({ onChange = () => {} }) {
     onChange(filter);
   }
 
-  return (
-    <ButtonWithDropdown label={label}>
-      <ButtonWithDropdown.Menu>
-        {filterArray.map((filter, idx) => {
-          return (
-            <ButtonWithDropdown.Item key={idx} onClick={() => handleOnSelect(filter)}>{filter.label}</ButtonWithDropdown.Item>
-          );
-        })}
-      </ButtonWithDropdown.Menu>
-    </ButtonWithDropdown>
-  );
+  const items = filterArray.map((filter) => ({
+    label: filter.label,
+    onClick: () => handleOnSelect(filter),
+  }));
+  return <ButtonWithDropdown label={label} items={items} />;
 }
