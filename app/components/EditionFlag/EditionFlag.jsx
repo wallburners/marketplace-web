@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { Text } from "app/components";
 import PropTypes from "prop-types";
-import Burn from "app/assets/img/burn.svg";
+import Burn from "app/assets/img/rareness/burn.svg";
+import Camera from "app/assets/img/rareness/camera.svg";
+import PNFT from "app/assets/img/rareness/pnft.svg";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 import { useSkin } from "app/context";
@@ -8,15 +11,19 @@ import { useSkin } from "app/context";
 export default function EditionFlag({ type, text, multiline }) {
   const translation = useTranslation();
   const skin = useSkin();
+  const icon = {
+    'cameras-club': Camera,
+    'pnft-io': PNFT,
+  }[skin] ?? Burn;
 
   function renderText(rareness) {
-    return <h3>{text} {rareness}</h3>;
+    return <h3><Text color="orange">{text} {rareness}</Text></h3>;
   }
 
   function renderFlames(n) {
     return [...Array(n)].map((e, i) => 
       <div className={style.containerImage} key={i}>
-        <Image src={Burn} layout="fixed" width={20} height={20} />
+        <Image src={icon} layout="fixed" width={20} height={20} />
       </div>
     );
   }
@@ -30,9 +37,7 @@ export default function EditionFlag({ type, text, multiline }) {
       <div className={style.flameContainer}>
         { renderFlames(flames) }
       </div>
-      <div>
-        <span>{ renderText(rareness) }</span>
-      </div>
+      <div>{ renderText(rareness) }</div>
     </div>
   );
 }
