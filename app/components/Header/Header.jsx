@@ -11,10 +11,6 @@ export default function Header({ mode = "" }) {
   const [backgroundColor, setBackgroundColor] = useState("");
   const translation = useTranslation();
   const skin = useSkin();
-  const baseBgColor = {
-    "wallburners-art": "0, 0, 0",
-    "pnft-io": "255, 255, 255",
-  }[skin];
 
   useEffect(() => {
     const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
@@ -27,7 +23,7 @@ export default function Header({ mode = "" }) {
         if (opacity > 0.3) {
           opacity = 0.3;
         }
-        setBackgroundColor(`rgba(${baseBgColor} ${opacity})`);
+        setBackgroundColor(`rgba(var(--pnft-background), ${opacity})`);
       }
       window.addEventListener("scroll", onScroll);
       return () => window.removeEventListener("scroll", onScroll);
