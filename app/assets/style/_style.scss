@@ -5,6 +5,7 @@
 html {
   --pnft-highlight-text: 255, 138, 0;
   --pnft-text: 255, 255, 255;
+  --pnft-background: 0, 0, 0;
 }
 
 html.app, body.app {
@@ -14,10 +15,10 @@ html.app, body.app {
   padding : 0;
   *::-webkit-scrollbar {
     width: 8px;
-    background-color: $carbon-70; /* or add it to the track */
+    background-color: rgba(var(--pnft-background), 0.3); /* or add it to the track */
   }
   *::-webkit-scrollbar-thumb {
-    background: $burn-40;
+    background: rgba(var(--pnft-highlight-text), 0.8);
   }
 }
 a {
@@ -34,6 +35,7 @@ a {
 .pnft-io {
   --pnft-highlight-text: 0, 255, 255;
   --pnft-text: 0, 255, 0;
+  --pnft-background: 255, 255, 255;
 }
 
 ::marker {
