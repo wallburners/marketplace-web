@@ -60,6 +60,10 @@ body.menuOpened {
   height: 100%;
   position: relative;
 }
+// Without this you get a "border" in mobile (originally from bootstrap).
+*, :after, :before {
+  box-sizing: border-box;
+}
 
 hr {
   margin: 10px 0;
