@@ -2,6 +2,19 @@ import { Api, Constants, Routes, Web3 } from "app/utils";
 import Cookies from "universal-cookie";
 import { userService } from "./index";
 
+function getChainFromURL() {
+  if (
+    window?.location?.host?.indexOf('dev.') === 0
+    || window?.location?.host?.indexOf('int.') === 0
+  ) {
+    return '0x5'; // Goerli
+  }
+  if (window?.location?.host?.indexOf('pp.') === 0) {
+    return '0xaa36a7'; // Sepolia
+  }
+  return '0x1'; // Mainnet
+}
+
 class UserService {
 
   constructor() {
@@ -13,6 +26,13 @@ class UserService {
 
   async getCurrentWalletAddress() {
     try {
+      // Always request it. If it's alreeady the right one, nothing happens.
+      let wishedChainId = getChainFromURL();
+      console.debug(`Forcing switch to ${wishedChainId}`);
+      await window.ethereum.request({
+        method: 'wallet_switchEthereumChain',
+        params: [{ chainId: wishedChainId }],
+      });
       await Web3.eth.requestAccounts();
       let accounts = await Web3.eth.getAccounts();
       console.log(`Available accounts: ${accounts}`);

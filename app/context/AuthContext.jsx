@@ -38,12 +38,14 @@ function useProvideAuth() {
     })();
 
     if (window.ethereum) {
-      window.ethereum.on("accountsChanged", function () {
+      function disconnectWallet() {
         if (userService.isWalletAuthentified()) {
           userService.logout();
           setUser({});
         }
-      });
+      }
+      window.ethereum.on("accountsChanged", disconnectWallet);
+      window.ethereum.on("networkChanged", disconnectWallet);
     }
   }, []);
 
