@@ -54,6 +54,12 @@ export default function ProfileScreen() {
     }
   }, [user]);
 
+  async function load() {
+    const me = await userService.getMe();
+    me.img = me.img + "?v=" + Utils.random(8);
+    setUser(me);
+  }
+ 
   async function handleOnEditSuccess() {
     setShowModalEditProfile(false);
     await load();
