@@ -32,6 +32,7 @@ export default function EditProfileForm({ initialState, onChange, onError }) {
           <div className={style.rowContainer}>
             <InputText
               regexp={Regexp.password}
+              type="password"
               error={translation.message.formPasswordSize}
               onError={onError}
               label={translation.password}
