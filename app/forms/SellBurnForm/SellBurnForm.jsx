@@ -3,7 +3,7 @@ import style from "./SellBurnForm.module.scss";
 import { useEffect } from "react";
 import useTranslation from "i18n";
 import { useForm } from "app/hooks";
-import { Constants, Regexp } from "app/utils";
+import { Domains, Regexp } from "app/utils";
 
 export default function SellBurnForm({ onChange, onError, initialState = {} }) {
   const translation = useTranslation();
@@ -28,7 +28,7 @@ export default function SellBurnForm({ onChange, onError, initialState = {} }) {
         <Text>
           <label htmlFor="cgu-checkbox">
             {translation.cgu.text1}{" "}
-            <Text linkTo={Constants.CGV_URL} targetBlank color="orange">
+            <Text linkTo={Domains.getConstant("CGV_URL")} targetBlank color="orange">
               {translation.cgu.text2}
             </Text>
           </label>

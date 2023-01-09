@@ -5,7 +5,7 @@ import { burnService, userService } from "app/services";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { Constants } from "app/utils";
+import { Constants, Domains } from "app/utils";
 import { LoginForm, CreateCollectorForm } from "app/forms";
 import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
@@ -258,7 +258,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       <ul>
         <li>
           <Text>{translation.loginForm.connect1}</Text>
-          <Text linkTo={Constants.MMASK_DAPP_URL + router.asPath}
+          <Text linkTo={Domains.getConstant("MMASK_DAPP_URL") + router.asPath}
                 color='orange'>
             {translation.loginForm.installmmask}
           </Text>

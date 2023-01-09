@@ -3,7 +3,7 @@ import style from "./CreateCollectorForm.module.scss";
 import { useEffect } from "react";
 import useTranslation from "i18n";
 import { useForm } from "app/hooks";
-import { Regexp, Constants } from "../../utils";
+import { Domains, Regexp } from "app/utils";
 
 export default function CreateCollectorForm({ onChange, withPassword }) {
   const translation = useTranslation();
@@ -69,7 +69,8 @@ export default function CreateCollectorForm({ onChange, withPassword }) {
         <Text>
           <label htmlFor="cgu-checkbox">
             {translation.cgu.text1}{" "}
-            <Text linkTo={Constants.CGV_URL} targetBlank color="orange">
+            <Text linkTo={Domains.getConstant("CGV_URL")}
+                  targetBlank color="orange">
               {translation.cgu.text2}
             </Text>
           </label>

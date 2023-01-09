@@ -27,4 +27,16 @@ function redirectToDomain(dataDNS, host) {
   return targetDNS;
 }
 
-export default { getSkin, redirectToDomain };
+const data = {
+  CGV_URL: (host) => {
+    const cleanDomain = dataDNS.split('.').slice(-2).join('.');
+    return `https://${cleanDomain}/cgu_fr`;
+  },
+  MMASK_DAPP_URL: (host) => `https://metamask.app.link/dapp/${host}`,
+};
+function getConstant(key) {
+  const host = window?.location?.host ?? 'wallburners.art';
+  return data[key](host);
+}
+
+export default { getSkin, redirectToDomain, getConstant };

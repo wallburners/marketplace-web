@@ -12,6 +12,4 @@ export default {
   WB_WALLET_ADDRESS_PRINT_ORDERS,
   MIN_CONFIRMATION_NODES: 3,
   GOOGLE_MAP_API_KEY: "AIzaSyApqWXqcArnkula0Z_zrjNjF5T65aSokqs",
-  CGV_URL: "https://wallburners.art/cgu_fr",
-  MMASK_DAPP_URL: 'https://metamask.app.link/dapp/wallburners.art',
 };
