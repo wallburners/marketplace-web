@@ -13,16 +13,16 @@ export async function getServerSideProps(context) {
   try {
     tag = await tagService.getTag(tagname, language);
   } catch (error) {
-    console.error("Can't fetch tag's informations", error.response);
+    if (error.response.status !== 404) {
+      console.error("Can't fetch tag's informations", error);
+    }
   }
 
   try {
     works = await tagService.getWorks(tagname, language, context?.req?.cookies?.Authorization);
   } catch (error) {
-    console.error("Can't fetch tag's works", error.response);
-    return {
-      notFound: true,
-    };
+    console.error("Can't fetch tag's works", error);
+    throw error;
   }
 
   return {

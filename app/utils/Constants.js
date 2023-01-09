@@ -4,6 +4,7 @@ const { publicRuntimeConfig } = getConfig();
 const WB_WALLET_ADDRESS_PRINT_ORDERS = publicRuntimeConfig.WB_wallet_address_print_orders;
 
 export default {
+  PROTOCOL: publicRuntimeConfig.APP_ENV === 'dev' ? 'http' : 'https',
   HEADER_AUTHENTICATE: "www-authenticate",
   WB_AUTH_TOKEN: "WB_AUTH_TOKEN",
   WB_USER: "WB_USER",

@@ -16,9 +16,15 @@ export async function getServerSideProps(context) {
     let language = context.locale;
     let curatorId = slug[0];
     curator = await curatorService.getCurator(curatorId, language);
-    works = await curatorService.getCuratorWorks(curatorId, language, context?.req?.cookies?.Authorization);
+    const { host } = context.req.headers;
+    const newDNS = Domains.redirectToDomain(curator.dns, host);
+    if (newDNS) {
+      return { redirect: {
+        permanent: true,
+        destination: `${Constants.PROTOCOL}://${newDNS}/curator/${curatorId}`,
+      } };
+    }
     let curatorCuratedName = curateName(curator.name);
-
     if (slug.length === 1 || curatorCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
@@ -27,11 +33,13 @@ export async function getServerSideProps(context) {
         },
       };
     }
+    works = await curatorService.getCuratorWorks(curatorId, language, context?.req?.cookies?.Authorization);
   } catch (error) {
-    console.error(error.response);
-    return {
-      notFound: true,
-    };
+    if (error.response.status === 404) {
+      return { notFound: true };
+    }
+    console.error(error);
+    throw error;
   }
 
   return {

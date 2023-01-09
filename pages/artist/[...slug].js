@@ -2,6 +2,7 @@ import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
 import useTranslation from "../../i18n";
+import { Constants, Domains } from "app/utils";
 
 export async function getServerSideProps(context) {
   let artist = {};
@@ -16,7 +17,14 @@ export async function getServerSideProps(context) {
     let language = context.locale;
     let artistId = slug[0];
     artist = await artistService.getArtist(artistId, language);
-    works = await artistService.getWorks(artistId, language, context?.req?.cookies?.Authorization);
+    const { host } = context.req.headers;
+    const newDNS = Domains.redirectToDomain(artist.dns, host);
+    if (newDNS) {
+      return { redirect: {
+        permanent: true,
+        destination: `${Constants.PROTOCOL}://${newDNS}/artist/${artistId}`,
+      } };
+    }
     let artistCuratedName = curateName(artist.name);
     if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
       return {
@@ -26,11 +34,17 @@ export async function getServerSideProps(context) {
         },
       };
     }
+    works = await artistService.getWorks(
+      artistId,
+      language,
+      context?.req?.cookies?.Authorization
+    );
   } catch (error) {
-    console.error(error.response);
-    return {
-      notFound: true,
-    };
+    if (error.response.status === 404) {
+      return { notFound: true };
+    }
+    console.error(error);
+    throw error;
   }
   return {
     props: { artist, works },

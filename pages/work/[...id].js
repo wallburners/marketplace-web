@@ -2,25 +2,34 @@ import { workService } from "app/services";
 import { WorkScreen } from "app/screens";
 import { Header } from "pagesComponents";
 import useTranslation from "../../i18n";
-import { Utils } from "../../app/utils";
+import { Constants, Domains, Utils } from "../../app/utils";
 
 export async function getServerSideProps(context) {
   let work = {};
+  let { id } = context.params;
   try {
-    let { id } = context.params;
     let language = context.locale;
-    work = await workService.getWork(id, language, context?.req?.cookies?.Authorization);
+    work = await workService.getWork(
+      id,
+      language,
+      context?.req?.cookies?.Authorization,
+    );
   } catch (error) {
     if (error.response.status === 404) {
       return {notFound: true};
     }
-    console.error(error.response);
+    console.error(error);
     throw error;
   }
-
-  return {
-    props: { work },
-  };
+  const { host } = context.req.headers;
+  const newDNS = Domains.redirectToDomain(work.dns, host);
+  if (newDNS) {
+    return { redirect: {
+      permanent: true,
+      destination: `${Constants.PROTOCOL}://${newDNS}/work/${id}`,
+    } };
+  }
+  return { props: { work } };
 }
 
 export default function Work({ work }) {

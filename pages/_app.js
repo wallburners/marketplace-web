@@ -7,6 +7,7 @@ import { ProvideAuth, SkinContext } from "app/context";
 import { ToastContainer } from "react-toastify";
 import { useEffect } from "react";
 import App from "next/app";
+import { Domains } from "app/utils";
 
 export default function Wallburners({ Component, pageProps, skin }) {
   useEffect(() => {
@@ -25,11 +26,5 @@ export default function Wallburners({ Component, pageProps, skin }) {
 
 Wallburners.getInitialProps = async (context) => {
   const props = await App.getInitialProps(context);
-  let _skin = 'wallburners-art';
-  if (context.ctx.req.headers.host.match(/99cameras\.club/)) {
-    _skin = 'cameras-club';
-  } else if (context.ctx.req.headers.host.match(/personalnft\.io/)) {
-    _skin = 'pnft-io';
-  }
-  return { skin: _skin, ...props };
+  return { skin: Domains.getSkin(context.ctx.req.headers.host), ...props };
 };
