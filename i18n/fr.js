@@ -63,6 +63,7 @@ const app = {
     invalidLogin: "Email/mot de passe invalide",
     emailAlreadyInUse: "Cet email est déjà pris. Merci d'en utiliser un autre.",
     walletAlreadyInUse: "Cette addresse ETH est déjà rattachée à un autre compte. Merci d'en utiliser une autre.",
+    likeRequiresAccount: "Pour liker, il faut être connecté.",
   },
   modalEditProfile: {
     title: "Editer le profil",
