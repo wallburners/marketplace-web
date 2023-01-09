@@ -3,7 +3,7 @@ import { Icon, Text } from "app/components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 import Link from "next/link";
-import { ButtonLike } from "../../../WorkScreen/components";
+import { ButtonLike } from "app/components";
 
 export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLocate = false, onLocate = () => {} }) {
   const translation = useTranslation();

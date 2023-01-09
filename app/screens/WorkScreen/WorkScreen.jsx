@@ -5,6 +5,7 @@ import {
   BackgroundWithOverlay,
   BurningIn,
   Button,
+  ButtonLike,
   ButtonWithIcon,
   Container,
   Description,
@@ -13,7 +14,7 @@ import {
   Tag,
   Text,
 } from "app/components";
-import { ButtonLike, EditionBloc, ModalShare } from "./components";
+import { EditionBloc, ModalShare } from "./components";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 
