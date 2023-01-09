@@ -303,11 +303,11 @@ export default function BurnsTable() {
   function renderAllActionsDropdown({ myburn }) {
     const items = [
       {
-        label: tranlastion.transfer,
+        label: translation.transfer,
         onClick: () => setModalTransferBurnData(myburn),
       },
       {
-        label: tranlastion.sell,
+        label: translation.sell,
         onClick: () => setModalSellBurnData({ myburn }),
       },
     ];
