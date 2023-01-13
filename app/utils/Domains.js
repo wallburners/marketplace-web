@@ -29,7 +29,7 @@ function redirectToDomain(dataDNS, host) {
 
 const data = {
   CGV_URL: (host) => {
-    const cleanDomain = dataDNS.split('.').slice(-2).join('.');
+    const cleanDomain = host.split('.').slice(-2).join('.');
     return `https://${cleanDomain}/cgu_fr`;
   },
   MMASK_DAPP_URL: (host) => `https://metamask.app.link/dapp/${host}`,
