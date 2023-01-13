@@ -15,7 +15,7 @@ export async function getServerSideProps(context) {
       context?.req?.cookies?.Authorization,
     );
   } catch (error) {
-    if (error.response.status === 404) {
+    if (error.response?.status === 404) {
       return {notFound: true};
     }
     console.error(error);

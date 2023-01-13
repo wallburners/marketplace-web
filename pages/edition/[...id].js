@@ -37,7 +37,7 @@ export async function getServerSideProps(context) {
     }
     [edition] = work.editions.filter((e) => e.id === id.toString());
   } catch (error) {
-    if (error.response.status === 404) {
+    if (error.response?.status === 404) {
       return { notFound: true };
     }
     console.error(error);

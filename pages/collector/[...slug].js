@@ -37,7 +37,7 @@ export async function getServerSideProps(context) {
     }
     works = await userService.getCollectorWorks(collectorId, authorizationToken, language);
   } catch (error) {
-    if (error.response.status === 404) {
+    if (error.response?.status === 404) {
       return { notFound: true };
     }
     console.error(error);

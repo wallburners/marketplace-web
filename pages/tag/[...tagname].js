@@ -13,7 +13,7 @@ export async function getServerSideProps(context) {
   try {
     tag = await tagService.getTag(tagname, language);
   } catch (error) {
-    if (error.response.status !== 404) {
+    if (error.response?.status !== 404) {
       console.error("Can't fetch tag's informations", error);
     }
   }
