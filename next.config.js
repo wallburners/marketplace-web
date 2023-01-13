@@ -15,10 +15,5 @@ module.exports = {
     locales: ["en", "fr"],
     defaultLocale: "fr",
     localeDetection: true,
-    domains: [
-      { domain: "int.99cameras.club", defaultLocale: "en", locales: "en" },
-      { domain: "pp.99cameras.club", defaultLocale: "en", locales: "en" },
-      { domain: "mp.99cameras.club", defaultLocale: "en", locales: "en" },
-    ],
   },
 };
