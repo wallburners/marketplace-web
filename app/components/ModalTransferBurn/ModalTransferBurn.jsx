@@ -111,7 +111,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
           {qrCodeData && (
             <img
               className={style.image}
-              src={`${Routes.API_URL}/qr?d=${encodeURIComponent(qrCodeData)}&s=256`}
+              src={`${Routes.API_URL()}/qr?d=${encodeURIComponent(qrCodeData)}&s=256`}
             />
           )}
         </div>

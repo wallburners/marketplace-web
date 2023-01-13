@@ -7,10 +7,11 @@ import { ProvideAuth, SkinContext } from "app/context";
 import { ToastContainer } from "react-toastify";
 import { useEffect } from "react";
 import App from "next/app";
-import { Domains } from "app/utils";
+import { Domains, Routes } from "app/utils";
 
 export default function Wallburners({ Component, pageProps, skin }) {
   useEffect(() => {
+    Routes.API_URL(Domains.getConstant("API_URL"));
     document.getElementById("__next").className = skin;
   }, []);
 
@@ -25,6 +26,8 @@ export default function Wallburners({ Component, pageProps, skin }) {
 }
 
 Wallburners.getInitialProps = async (context) => {
+  const { host } = context.ctx.req.headers;
   const props = await App.getInitialProps(context);
-  return { skin: Domains.getSkin(context.ctx.req.headers.host), ...props };
+  Routes.API_URL(Domains.getConstant("API_URL", host));
+  return { skin: Domains.getSkin(host), ...props };
 };

@@ -1,11 +1,12 @@
-import getConfig from "next/config";
-
-const { publicRuntimeConfig } = getConfig();
-
-const API_URL = publicRuntimeConfig.apiURL;
+let API_URL;
 
 export default {
-  API_URL,
+  API_URL: (url) => {
+    if (url !== undefined) {
+      API_URL = url;
+    }
+    return API_URL;
+  },
   URL_BURN: (editionId, burnRank) => `${API_URL}/burn/${editionId}/${burnRank}`,
   URL_BURN_MINT: (editionId, rank) =>
     `${API_URL}/burn/${editionId}/${rank}/mint`,
@@ -13,7 +14,7 @@ export default {
     `${API_URL}/purchase/square/token/${editionId}/${rank}`,
   URL_UNREVEALED_BURN_SQUARE_PURCHASE_TOKEN: (workId) =>
     `${API_URL}/purchase/square/unrevealed/token/${workId}`,
-  URL_SQUARE_PURCHASE_PAYMENT: `${API_URL}/purchase/square/payment`,
+  URL_SQUARE_PURCHASE_PAYMENT: () => `${API_URL}/purchase/square/payment`,
   URL_BURN_PURCHASE_TOKEN: (editionId, burnRank) =>
     `${API_URL}/burn/${editionId}/${burnRank}/purchasetoken`,
   URL_UNREVEALED_BURN_PURCHASE_TOKEN: (workId) =>
@@ -22,10 +23,10 @@ export default {
     `${API_URL}/burn/${editionId}/${burnRank}/putonsale`,
   URL_BURN_STOP_SALE: (editionId, burnRank) =>
     `${API_URL}/burn/${editionId}/${burnRank}/stopsale`,
-  URL_LOGIN: `${API_URL}/login`,
-  URL_CREATE_COLLECTOR: `${API_URL}/collector`,
-  URL_EMAIL: `${API_URL}/email`,
-  URL_ATTACH_WALLET: `${API_URL}/collector/attachwallet`,
+  URL_LOGIN: () => `${API_URL}/login`,
+  URL_CREATE_COLLECTOR: () => `${API_URL}/collector`,
+  URL_EMAIL: () => `${API_URL}/email`,
+  URL_ATTACH_WALLET: () => `${API_URL}/collector/attachwallet`,
   URL_GET_COLLECTOR: collectorId => `${API_URL}/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR: collectorId => `${API_URL}/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR_SM: (collectorId, media) =>
@@ -41,7 +42,7 @@ export default {
   URL_GET_ARTIST_WORKS: artistId => `${API_URL}/artist/${artistId}/works`,
   URL_GET_CURATOR: curatorId => `${API_URL}/curator/${curatorId}`,
   URL_GET_CURATOR_WORKS: curatorId => `${API_URL}/curator/${curatorId}/works`,
-  URL_GET_MY_BURNS: API_URL + "/myburns",
+  URL_GET_MY_BURNS: () => `${API_URL}/myburns`,
   URL_TRANSFER_BURN: (editionId, rank) =>
     `${API_URL}/burntransfer/${editionId}/${rank}`,
   URL_SHOWOWNER_BURN: (editionId, rank) =>

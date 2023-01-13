@@ -33,9 +33,17 @@ const data = {
     return `https://${cleanDomain}/cgu_fr`;
   },
   MMASK_DAPP_URL: (host) => `https://metamask.app.link/dapp/${host}`,
+  API_URL: (host) => {
+    if (host.indexOf('dev') === 0) {
+      const cleanDomain = host.split('.').slice(-2).join('.')
+        .replace(/:[0-9]+$/, '');
+      return `https://int.${cleanDomain}/api/v2`;
+    } else {
+      return `https://${host}/api/v2`;
+    }
+  },
 };
-function getConstant(key) {
-  const host = window?.location?.host ?? 'wallburners.art';
+function getConstant(key, host = window?.location?.host ?? 'wallburners.art') {
   return data[key](host);
 }
 

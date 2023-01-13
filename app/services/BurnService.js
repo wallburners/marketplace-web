@@ -53,7 +53,7 @@ class BurnService {
 
   async completeCreditCardBuy(purchaseAndCardInfo) {
     try {
-      const url = Routes.URL_SQUARE_PURCHASE_PAYMENT;
+      const url = Routes.URL_SQUARE_PURCHASE_PAYMENT();
       const response = await Api().post(url, purchaseAndCardInfo);
       return response.data;
     } catch (error) {

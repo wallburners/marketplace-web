@@ -73,13 +73,13 @@ class UserService {
   }
 
   async getMeBurns() {
-    let request = await Api().get(Routes.URL_GET_MY_BURNS);
+    let request = await Api().get(Routes.URL_GET_MY_BURNS());
     return request?.data?.works;
   }
 
   async createCollector(data) {
     try {
-      const request = await Api().post(Routes.URL_CREATE_COLLECTOR, data);
+      const request = await Api().post(Routes.URL_CREATE_COLLECTOR(), data);
       return request?.data;
     } catch (err) {
       if (err.response?.status === 409
@@ -117,7 +117,7 @@ class UserService {
       throw Error("Unable to get MM account to authenticate.");
     }
     try {
-      const loginRequest = await Api().get(Routes.URL_LOGIN);
+      const loginRequest = await Api().get(Routes.URL_LOGIN());
       userId = loginRequest?.data?.collectorId;
     } catch (error) {
       console.debug(error);
@@ -137,7 +137,7 @@ class UserService {
         const cookies = new Cookies();
         cookies.set("Authorization", token, { path: "/" });
         try {
-          const loginRequest2 = await Api().get(Routes.URL_LOGIN);
+          const loginRequest2 = await Api().get(Routes.URL_LOGIN());
           userId = loginRequest2?.data?.collectorId;
         } catch (error2) {
           if (error2.response && error2.response.status === 403) {
@@ -155,7 +155,7 @@ class UserService {
   }
 
   async loginWithPassword(email, password) {
-    const loginResp = await Api().post(Routes.URL_LOGIN, {email, password});
+    const loginResp = await Api().post(Routes.URL_LOGIN(), {email, password});
     localStorage.setItem(Constants.WB_AUTH_TOKEN, loginResp?.data?.header);
     const cookies = new Cookies();
     cookies.set("Authorization", loginResp?.data?.header, { path: "/" });
@@ -177,14 +177,14 @@ class UserService {
   }
 
   async attachWallet() {
-    const { data: { challenge } } = await Api().get(Routes.URL_ATTACH_WALLET);
+    const { data: { challenge } } = await Api().get(Routes.URL_ATTACH_WALLET());
     const account = await this.getCurrentWalletAddress();
     if (!account) {
       throw new Error(this.NO_METAMASK);
     }
     const signature = await Web3.eth.personal.sign(challenge, account, "");
     try {
-      const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET, {
+      const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET(), {
         challenge,
         signature,
       });

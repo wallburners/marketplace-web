@@ -8,7 +8,7 @@ class EmailService {
     } else {
       reqBody.tag = id;
     }
-    let request = await Api().put(Routes.URL_EMAIL, reqBody);
+    let request = await Api().put(Routes.URL_EMAIL(), reqBody);
     return request?.data;
   }
 }

@@ -9,6 +9,8 @@ class WorkService {
     return request?.data;
   }
   async getWorkByEdition(editionId, language, authorizationToken) {
+  console.log(Routes.URL_GET_WORK_BY_EDITION(editionId));
+  console.log(`Will call at ${Routes.URL_GET_WORK_BY_EDITION(editionId)}`);
     let request = await Api({
       language,
       authorizationToken,
