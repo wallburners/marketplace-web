@@ -60,7 +60,7 @@ export default function useTranslation() {
 }
 
 export function getAvailableLanguages(host) {
-  const res = resources[Domains.getSkin(host)];
-  const [firstLang] = Object.keys(res);
+  const res = resources[Domains.getSkin(host)] ?? resources;
+  const [firstLang] = Object.keys(res).filter((k) => k.length === 2);
   return res[firstLang].availableLanguages;
 }

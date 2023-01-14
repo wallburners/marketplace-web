@@ -3,6 +3,7 @@ import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
 import useTranslation from "../../i18n";
 import { Constants, Domains } from "app/utils";
+import { redirectToLanguage } from "pages/utils";
 
 export async function getServerSideProps(context) {
   let artist = {};
@@ -13,11 +14,14 @@ export async function getServerSideProps(context) {
   }
 
   try {
-    let { slug } = context.params;
-    let language = context.locale;
+    const { params: { slug }, req: { headers: { host } } } = context;
     let artistId = slug[0];
+    const {
+      language,
+      prefix,
+      url,
+    } = redirectToLanguage(context, `/artist/${artistId}`);
     artist = await artistService.getArtist(artistId, language);
-    const { host } = context.req.headers;
     const newDNS = Domains.redirectToDomain(artist.dns, host);
     if (newDNS) {
       return { redirect: {
@@ -25,11 +29,14 @@ export async function getServerSideProps(context) {
         destination: `${Constants.PROTOCOL}://${newDNS}/artist/${artistId}`,
       } };
     }
+    if (url) {
+      return { redirect: { permanent: true, destination: url } };
+    }
     let artistCuratedName = curateName(artist.name);
     if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
       return {
         redirect: {
-          destination: `/${language}/artist/${artistId}/${artistCuratedName}`,
+          destination: `${prefix}/artist/${artistId}/${artistCuratedName}`,
           permanent: false,
         },
       };

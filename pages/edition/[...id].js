@@ -1,16 +1,16 @@
 import { Header } from "pagesComponents";
 import { EditionScreen } from "app/screens";
-import { editionService } from "../../app/services";
-import { workService } from "../../app/services";
-import useTranslation from "../../i18n";
+import { editionService, workService } from "app/services";
+import useTranslation from "i18n";
 import { Constants, Domains } from "app/utils";
+import { redirectToLanguage } from "pages/utils";
 
 export async function getServerSideProps(context) {
   let work = {};
   let edition = {};
   try {
-    const { id } = context.params;
-    const language = context.locale;
+    const { params: { id }, req: { headers: { host } } } = context;
+    const { language, url } = redirectToLanguage(context, `/edition/${id}`);
 
     //  This way work has all editions, which is needed for
     // purchasing unrevealed burns.
@@ -22,18 +22,20 @@ export async function getServerSideProps(context) {
     if (work.revealtimestamp > 0) {
       return {
         redirect: {
-          destination: `/work/${work.id}`,
+          destination: `${prefix}/work/${work.id}`,
           permanent: false,
         },
       }
     }
-    const { host } = context.req.headers;
     const newDNS = Domains.redirectToDomain(work.dns, host);
     if (newDNS) {
       return { redirect: {
         permanent: true,
         destination: `${Constants.PROTOCOL}://${newDNS}/edition/${id}`,
       } };
+    }
+    if (url) {
+      return { redirect: { permanent: true, destination: url } };
     }
     [edition] = work.editions.filter((e) => e.id === id.toString());
   } catch (error) {

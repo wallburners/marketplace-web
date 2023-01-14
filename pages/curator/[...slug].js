@@ -2,6 +2,7 @@ import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { curatorService } from "app/services";
 import useTranslation from "../../i18n";
+import { redirectToLanguage } from "pages/utils";
 
 export async function getServerSideProps(context) {
   let curator = {};
@@ -12,17 +13,19 @@ export async function getServerSideProps(context) {
   }
 
   try {
-    let { slug } = context.params;
-    let language = context.locale;
-    let curatorId = slug[0];
+    const { params: { slug }, req: { headers: { host } } } = context;
+    const curatorId = slug[0];
+    const { language, url } = redirectToLanguage(context, `/curator/${curatorId}`);
     curator = await curatorService.getCurator(curatorId, language);
-    const { host } = context.req.headers;
     const newDNS = Domains.redirectToDomain(curator.dns, host);
     if (newDNS) {
       return { redirect: {
         permanent: true,
         destination: `${Constants.PROTOCOL}://${newDNS}/curator/${curatorId}`,
       } };
+    }
+    if (url) {
+      return { redirect: { permanent: true, destination: url } };
     }
     let curatorCuratedName = curateName(curator.name);
     if (slug.length === 1 || curatorCuratedName !== curateName(slug[1])) {

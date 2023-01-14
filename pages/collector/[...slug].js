@@ -3,6 +3,7 @@ import { ExploreScreen } from "app/screens";
 import { userService } from "app/services";
 import useTranslation from "../../i18n";
 import { Constants, Domains } from "app/utils";
+import { redirectToLanguage } from "pages/utils";
 
 export async function getServerSideProps(context) {
   let collector = {};
@@ -13,18 +14,23 @@ export async function getServerSideProps(context) {
   }
 
   try {
-    let authorizationToken = context.req.cookies?.Authorization;
-    let { slug } = context.params;
-    let language = context.locale;
+    const { params: { slug }, req: { headers: { host } } } = context;
     let collectorId = slug[0];
+    const {
+      language,
+      prefix,
+      url,
+    } = redirectToLanguage(context, `/collector/${collectorId}`);
     collector = await userService.getCollector(collectorId, language);
-    const { host } = context.req.headers;
     const newDNS = Domains.redirectToDomain(collector.dns, host);
     if (newDNS) {
       return { redirect: {
         permanent: true,
         destination: `${Constants.PROTOCOL}://${newDNS}/collector/${collectorId}`,
       } };
+    }
+    if (url) {
+      return { redirect: { permanent: true, destination: url } };
     }
     let collectorCuratedName = curateName(collector.name);
     if (slug.length === 1 || collectorCuratedName !== curateName(slug[1])) {
@@ -35,6 +41,7 @@ export async function getServerSideProps(context) {
         },
       };
     }
+    const authorizationToken = context.req.cookies?.Authorization;
     works = await userService.getCollectorWorks(collectorId, authorizationToken, language);
   } catch (error) {
     if (error.response?.status === 404) {
