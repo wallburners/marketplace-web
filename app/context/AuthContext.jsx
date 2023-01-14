@@ -14,7 +14,7 @@ export function useAuth() {
 
 function useProvideAuth() {
   // The current user object
-  const [user, setAuthUser] = useState();
+  const [user, setUser] = useState();
   const { locale } = useRouter();
 
   useEffect(() => {
@@ -26,11 +26,11 @@ function useProvideAuth() {
           let ethAddr = await userService.getCurrentWalletAddress();
 
           if (ethAddr && _user.ethAddr.toLowerCase() === ethAddr.toLowerCase()) {
-            setAuthUser(_user);
+            setUser(_user);
           }
         } else if (_user?.id) {
           // This is an email/password user.
-          setAuthUser(_user);
+          setUser(_user);
         }
       } catch (error) {
         console.error("Can't retrieve user from local storage", error);
@@ -48,13 +48,6 @@ function useProvideAuth() {
       window.ethereum.on("networkChanged", disconnectWallet);
     }
   }, []);
-
-  function setUser(newUser) {
-    if (user?.id === newUser?.id) {
-      newUser.email = user.email;
-    }
-    setAuthUser(newUser);
-  }
 
   return {
     user,
@@ -91,7 +84,7 @@ export function ProvideAuth({ children }) {
       setDisabled(true);
       setLoading(true);
       const user = await userService.loginWithPassword(
-        auth.user.email,
+        userService.getStoredUser().email,
         loginData.password,
       );
       auth.setUser(user);
