@@ -27,6 +27,7 @@ export default function SocialButtons({ socials }) {
         {...computeSocialProps(key, socials[key])}
         type="small-outlined-muted"
         iconSize={16}
+        key={key}
       />
     );
   });
