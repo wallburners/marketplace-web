@@ -7,18 +7,14 @@ import pnftEnLocale from "./pnft-io-en";
 import camsEnLocale from "./cameras-club-en";
 
 function mergeLocale(fullLocale, localeOverride) {
-  let res;
-  if (Array.isArray(fullLocale)) {
-    res = [];
-  } else {
-    res = {};
-  }
+  const res = {};
   Object.keys(fullLocale).forEach((k) => {
     if (typeof localeOverride[k] === 'undefined') {
       res[k] = fullLocale[k];
     } else if (
       typeof fullLocale[k] === 'object'
       && typeof localeOverride[k] === 'object'
+      && !Array.isArray(fullLocale[k])
     ) {
       res[k] = mergeLocale(fullLocale[k], localeOverride[k]);
     } else {
