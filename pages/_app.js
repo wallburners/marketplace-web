@@ -17,16 +17,17 @@ export default function Wallburners({ Component, pageProps, wbr }) {
   }, []);
 
   return (
-    <ProvideAuth>
-      <SkinContext.Provider value={wbr.skin}>
+    <SkinContext.Provider value={wbr.skin}>
+      <ProvideAuth>
         <ToastContainer theme="colored" />
         <Component {...pageProps} />
-      </SkinContext.Provider>
-    </ProvideAuth>
+      </ProvideAuth>
+    </SkinContext.Provider>
   );
 }
 
 Wallburners.getInitialProps = async (context) => {
+  console.debug('Wallburners.getInitialProps');
   const { host } = context.ctx.req.headers;
   const props = await App.getInitialProps(context);
   const apiURL = Routes.API_URL(Domains.getConstant("API_URL", host));
