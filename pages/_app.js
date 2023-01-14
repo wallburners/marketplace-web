@@ -28,7 +28,7 @@ export default function Wallburners({ Component, pageProps, wbr }) {
 
 Wallburners.getInitialProps = async (context) => {
   console.debug('Wallburners.getInitialProps');
-  const { host } = context.ctx.req.headers;
+  const { host } = context.ctx?.req?.headers;
   const props = await App.getInitialProps(context);
   const apiURL = Routes.API_URL(Domains.getConstant("API_URL", host));
   return { wbr: { skin: Domains.getSkin(host), api: apiURL }, ...props };

@@ -21,6 +21,7 @@ import Image from "next/image";
 
 export default function ProfileScreen() {
   const { user, setUser } = useAuth();
+  const [ loaded, setLoaded ] = useState(false);
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
@@ -32,31 +33,18 @@ export default function ProfileScreen() {
   }
 
   useEffect(() => {
-    (async () => {
-      try {
-        const me = await userService.getMe();
-        if (!me) {
-          goHome();
-          return;
-        }
-        me.img = me.img + "?v=" + Utils.random(8);
-        setUser(me);
-      } catch (error) {
-        console.error("Can't get current collector information", error);
-      }
-    })();
-  }, []);
-
-  useEffect(() => {
     if (user && Object.keys(user).length === 0) {
       // Changed metamask user resulting in a reset of user.
       goHome();
+    }
+    if (!loaded) {
+      setLoaded(true);
+      load();
     }
   }, [user]);
 
   async function load() {
     const me = await userService.getMe();
-    me.img = me.img + "?v=" + Utils.random(8);
     setUser(me);
   }
  
