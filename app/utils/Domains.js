@@ -43,7 +43,11 @@ const data = {
     }
   },
 };
-function getConstant(key, host = window?.location?.host ?? 'wallburners.art') {
+
+function getConstant(
+  key,
+  host = globalThis?.window?.location?.host ?? 'wallburners.art',
+) {
   return data[key](host);
 }
 

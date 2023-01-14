@@ -9,15 +9,16 @@ import { useEffect } from "react";
 import App from "next/app";
 import { Domains, Routes } from "app/utils";
 
-export default function Wallburners({ Component, pageProps, skin }) {
+export default function Wallburners({ Component, pageProps, wbr }) {
+  Routes.API_URL(wbr.api);
+
   useEffect(() => {
-    Routes.API_URL(Domains.getConstant("API_URL"));
-    document.getElementById("__next").className = skin;
+    document.getElementById("__next").className = wbr.skin;
   }, []);
 
   return (
     <ProvideAuth>
-      <SkinContext.Provider value={skin}>
+      <SkinContext.Provider value={wbr.skin}>
         <ToastContainer theme="colored" />
         <Component {...pageProps} />
       </SkinContext.Provider>
@@ -28,6 +29,6 @@ export default function Wallburners({ Component, pageProps, skin }) {
 Wallburners.getInitialProps = async (context) => {
   const { host } = context.ctx.req.headers;
   const props = await App.getInitialProps(context);
-  Routes.API_URL(Domains.getConstant("API_URL", host));
-  return { skin: Domains.getSkin(host), ...props };
+  const apiURL = Routes.API_URL(Domains.getConstant("API_URL", host));
+  return { wbr: { skin: Domains.getSkin(host), api: apiURL }, ...props };
 };

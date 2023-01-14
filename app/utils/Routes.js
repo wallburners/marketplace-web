@@ -3,6 +3,7 @@ let API_URL;
 export default {
   API_URL: (url) => {
     if (url !== undefined) {
+      console.debug(`Setting API endpoint to ${url}`);
       API_URL = url;
     }
     return API_URL;
