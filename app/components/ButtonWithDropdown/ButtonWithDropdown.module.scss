@@ -20,7 +20,7 @@
     background: $white;
   }
   div[data-headlessui-state="active"] * {
-    color: var(--pnft-highlight-text);
+    color: rgb(var(--pnft-highlight-text));
   }
   span {
     padding: 2px 10px;
