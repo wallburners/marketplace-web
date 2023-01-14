@@ -1,7 +1,6 @@
 import Head from "next/head";
 import { useState } from "react";
-import { ModalTransferBurn } from "app/components";
-import { Modal } from "app/components";
+import { Modal, ModalTransferBurn } from "app/components";
 import useTranslation from "i18n";
 
 export async function getServerSideProps(context) {

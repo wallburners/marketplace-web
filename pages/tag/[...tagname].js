@@ -1,7 +1,7 @@
 import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { tagService } from "app/services";
-import useTranslation from "../../i18n";
+import useTranslation from "i18n";
 
 export async function getServerSideProps(context) {
   let { tagname } = context.params;
