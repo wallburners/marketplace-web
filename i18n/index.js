@@ -1,8 +1,10 @@
 import { useRouter } from "next/router";
 import { useSkin } from "app/context";
+import { Domains } from "app/utils";
 import enLocale from "./en";
 import frLocale from "./fr";
 import pnftEnLocale from "./pnft-io-en";
+import camsEnLocale from "./cameras-club-en";
 
 function mergeLocale(fullLocale, localeOverride) {
   let res;
@@ -26,6 +28,14 @@ function mergeLocale(fullLocale, localeOverride) {
   return res;
 }
 
+/**
+ * Adds list of language availables for a translation.
+ * This data is replicated for each language so that it is available whatever
+ * the current lanugage is. For example, for Wallburners, it will be set on
+ * both the en and fr resources. The idea is to make is available on the
+ * translation object that is already available.
+ *  The structure is therefore: resources.pnft-io.en.availableLanguages
+ */
 function addLanguageAvailability(res) {
   const avail = [];
   Object.keys(res).forEach((k) => {
@@ -43,6 +53,7 @@ const resources = addLanguageAvailability({
   en: enLocale,
   fr: frLocale,
   "pnft-io": { en: mergeLocale(enLocale, pnftEnLocale) },
+  "cameras-club": { en: mergeLocale(enLocale, camsEnLocale) },
 });
 
 export default function useTranslation() {
@@ -50,4 +61,10 @@ export default function useTranslation() {
   const skin = useSkin();
   const resrc = resources[skin] ?? resources;
   return resrc[locale] ?? resrc["en"];
+}
+
+export function getAvailableLanguages(host) {
+  const res = resources[Domains.getSkin(host)];
+  const [firstLang] = Object.keys(res);
+  return res[firstLang].availableLanguages;
 }
