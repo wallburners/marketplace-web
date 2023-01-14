@@ -306,10 +306,6 @@ export default function BurnsTable() {
         label: translation.transfer,
         onClick: () => setModalTransferBurnData(myburn),
       },
-      {
-        label: translation.sell,
-        onClick: () => setModalSellBurnData({ myburn }),
-      },
     ];
     if (myburn.nftid) {
       items.push({
