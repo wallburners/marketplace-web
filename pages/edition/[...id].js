@@ -2,8 +2,7 @@ import { Header } from "pagesComponents";
 import { EditionScreen } from "app/screens";
 import { editionService, workService } from "app/services";
 import useTranslation from "i18n";
-import { Constants, Domains } from "app/utils";
-import { redirectToLanguage } from "pages/utils";
+import { Constants, Domains, redirectToLanguage } from "app/utils";
 
 export async function getServerSideProps(context) {
   let work = {};

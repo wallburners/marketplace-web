@@ -1,8 +1,8 @@
 import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { curatorService } from "app/services";
-import useTranslation from "../../i18n";
-import { redirectToLanguage } from "pages/utils";
+import useTranslation from "i18n";
+import { redirectToLanguage } from "app/utils";
 
 export async function getServerSideProps(context) {
   let curator = {};
