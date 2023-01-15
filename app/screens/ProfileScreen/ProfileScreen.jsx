@@ -45,7 +45,11 @@ export default function ProfileScreen() {
 
   async function load() {
     const me = await userService.getMe();
-    setUser(me);
+    if (me === undefined) {
+      goHome();
+    } else {
+      setUser(me);
+    }
   }
  
   async function handleOnEditSuccess() {
