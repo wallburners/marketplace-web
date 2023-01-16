@@ -22,7 +22,8 @@ function redirectToDomain(dataDNS, host) {
   // To redirect to dev even if data comes from int.
   const [hostname, port] = host.split(':');
   const prefix = hostname.split('.').slice(0, -2).join('.');
-  const targetDNS = [[prefix, cleanDomain].join('.'), port].join(':');
+  const targetDNS = [[prefix, cleanDomain].join('.'), port].filter(x =>x)
+    .join(':');
   console.log(`${dataDNS} on ${host} => ${targetDNS}`);
   return targetDNS;
 }
