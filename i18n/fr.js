@@ -59,7 +59,7 @@ const app = {
     noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
     formEthInput: "La saisie doit être numérique, séparée par des points",
     formEmailInput: "L'adresse saisie n'est pas valide",
-    formPasswordSize: "12 caractères minimum",
+    formPasswordSize: "8 caractères minimum",
     invalidLogin: "Email/mot de passe invalide",
     emailAlreadyInUse: "Cet email est déjà pris. Merci d'en utiliser un autre.",
     walletAlreadyInUse: "Cette addresse ETH est déjà rattachée à un autre compte. Merci d'en utiliser une autre.",
