@@ -1,4 +1,5 @@
 const app = {
+  cgv: "https://wallburners.art/cgu_fr",
   artworks: "oeuvre(s)",
   gettingStarted: "",
   login: "Se connecter",

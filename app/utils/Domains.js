@@ -1,3 +1,5 @@
+import { translation } from "i18n";
+
 function getSkin(host) {
   if (host.match(/99cameras\.club/)) {
     return 'cameras-club';
@@ -30,8 +32,7 @@ function redirectToDomain(dataDNS, host) {
 
 const data = {
   CGV_URL: (host) => {
-    const cleanDomain = host.split('.').slice(-2).join('.');
-    return `https://${cleanDomain}/cgu_fr`;
+    return translation(getSkin(host)).cgv;
   },
   MMASK_DAPP_URL: (host) => `https://metamask.app.link/dapp/${host}`,
   API_URL: (host) => {

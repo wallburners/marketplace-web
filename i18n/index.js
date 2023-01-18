@@ -64,3 +64,8 @@ export function getAvailableLanguages(host) {
   const [firstLang] = Object.keys(res).filter((k) => k.length === 2);
   return res[firstLang].availableLanguages;
 }
+
+export function translation(skin, locale) {
+  const resrc = resources[skin] ?? resources;
+  return resrc[locale ?? 'en'] ?? resrc["en"];
+}
