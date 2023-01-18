@@ -24,8 +24,17 @@ function redirectToDomain(dataDNS, host) {
   // To redirect to dev even if data comes from int.
   const [hostname, port] = host.split(':');
   const prefix = hostname.split('.').slice(0, -2).join('.');
-  const targetDNS = [[prefix, cleanDomain].join('.'), port].filter(x =>x)
-    .join(':');
+  let targetDNS;
+  if (prefix === 'dev') {
+    // Ports only in dev
+    targetDNS = [[prefix, cleanDomain].join('.'), port].join(':');
+  } else if (['int', 'pp'].includes(prefix)) {
+    targetDNS = [prefix, cleanDomain].join('.');
+  } else if (cleanDomain === '99cameras.club') {
+    targetDNS = ['mp', cleanDomain].join('.');
+  } else {
+    targetDNS = cleanDomain;
+  }
   console.log(`${dataDNS} on ${host} => ${targetDNS}`);
   return targetDNS;
 }
