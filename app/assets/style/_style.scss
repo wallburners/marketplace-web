@@ -21,7 +21,8 @@ html.app, body.app {
     background: rgba(var(--pnft-highlight-text), 0.8);
   }
 }
-a {
+
+.app a {
   text-decoration: none !important;
 }
 
@@ -38,7 +39,7 @@ a {
   --pnft-background: 255, 255, 255;
 }
 
-::marker {
+.app ::marker {
   color: rgb(var(--pnft-text));
 }
 
@@ -65,7 +66,7 @@ body.menuOpened {
   box-sizing: border-box;
 }
 
-hr {
+.app hr {
   margin: 10px 0;
   border: none;
 }
