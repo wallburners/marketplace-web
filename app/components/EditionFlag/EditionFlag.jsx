@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Text } from "app/components";
 import PropTypes from "prop-types";
 import Burn from "app/assets/img/rareness/burn.svg";
-import Camera from "app/assets/img/rareness/camera.svg";
 import PNFT from "app/assets/img/rareness/pnft.svg";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
@@ -12,7 +11,6 @@ export default function EditionFlag({ type, text, multiline }) {
   const translation = useTranslation();
   const skin = useSkin();
   const icon = {
-    'cameras-club': Camera,
     'pnft-io': PNFT,
   }[skin] ?? Burn;
 
