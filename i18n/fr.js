@@ -148,6 +148,12 @@ J'ai trouvé cette oeuvre de ${work.artists[0].name} sur Wall Burners (https://w
 
 A bientôt,`,
   },
+  modalVerifyEmail: {
+    title: "Verification de l'email",
+    before: "Nous allons vous envoyer un message contenant un lien valable 15 minutes. Cliquez sur ce lien pour valider votre email et qu'il apparaisse comme tel sur votre profil.",
+    sendEmail: "Envoyer",
+    messageSent: "Le message a été envoyé. Vérifiez votre boite aux lettres et cliquez sur le lien.",
+  },
   button: {
     editProfile: "Editer le profil",
     cancel: "Annuler",

@@ -198,6 +198,9 @@ class UserService {
     }
   }
 
+  async sendValidationEmail() {
+    await Api().get(Routes.URL_SEND_VALIDATION_EMAIL());
+  }
 }
 
 export default new UserService();

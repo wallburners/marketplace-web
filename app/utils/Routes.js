@@ -51,4 +51,5 @@ export default {
   URL_PRINT_FORMATS: (editionId, rank) =>
     `${API_URL}/signedcopy/${editionId}/${rank}`,
   URL_PRINT_ORDER: txHash => `${API_URL}/signedcopy/order/${txHash}`,
+  URL_SEND_VALIDATION_EMAIL: () => `${API_URL}/collector/sendvalidationemail`,
 };

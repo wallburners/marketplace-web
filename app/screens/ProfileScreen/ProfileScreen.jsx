@@ -6,7 +6,9 @@ import {
   Container,
   Description,
   Header,
+  Icon,
   Modal,
+  ModalVerifyEmail,
   SocialButtons,
   Text,
 } from "app/components";
@@ -21,10 +23,11 @@ import Image from "next/image";
 
 export default function ProfileScreen() {
   const { user, setUser } = useAuth();
-  const [ loaded, setLoaded ] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
   const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
+  const [showModalVerifyEmail, setShowModalVerifyEmail] = useState(false);
   const { isMetaMaskInstalled } = useMetaMask();
   const [error, setError] = useState();
 
@@ -60,6 +63,10 @@ export default function ProfileScreen() {
   async function handleCollectorSaved() {
     setShowModalCreateCollector(false);
     await load();
+  }
+
+  async function triggerEmailVerif() {
+    setShowModalVerifyEmail(true);
   }
 
   function renderEmpty() {
@@ -125,7 +132,14 @@ export default function ProfileScreen() {
                   </div>
                   <div className={style.nameContainer}>
                     <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
-                    <Text>{Utils.truncate(user.email, 30)}</Text>
+                    <Text>
+                      {Utils.truncate(user.email, 30)}
+                      { user.emailvalid
+                        ? <Icon name="check" />
+                        : <Icon name="unsafe-icon" pointer="true"
+                                onClick={triggerEmailVerif}/>
+                      }
+                    </Text>
                     <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
                   </div>
                 </div>
@@ -169,6 +183,7 @@ export default function ProfileScreen() {
     <div className={style.container}>
       <Header mode="grey" />
       {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
+      {showModalVerifyEmail && <ModalVerifyEmail onClose={() => setShowModalVerifyEmail(false)} />}
       {error &&
         <Modal onClose={ () => setError() }>
           <Text>{error}</Text>

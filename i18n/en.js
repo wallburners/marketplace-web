@@ -151,7 +151,13 @@ I ran into this artwork by ${work.artists[0].name} at Wall Burners (https://wall
 
 Cheers,`,
   },
-  button: {
+  modalVerifyEmail: {
+    title: "Verify your email",
+    before: "You will be sent an email with a validation link. Once you click on the link, your email will be verified and appear as such in your profile.",
+    sendEmail: "Send",
+    messageSent: "The message has been sent. Check your inbox (including your spams) and click on the link.",
+  },
+   button: {
     editProfile: "Edit profile",
     cancel: "Cancel",
     close: "Close",
