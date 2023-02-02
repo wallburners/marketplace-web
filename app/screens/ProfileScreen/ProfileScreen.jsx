@@ -8,7 +8,7 @@ import {
   Header,
   Icon,
   Modal,
-  ModalVerifyEmail,
+  ModalSimpleAction,
   SocialButtons,
   Text,
 } from "app/components";
@@ -182,8 +182,17 @@ export default function ProfileScreen() {
   return (
     <div className={style.container}>
       <Header mode="grey" />
-      {showModalCreateCollector && <ModalCreateCollector onClose={() => setShowModalCreateCollector(false)} />}
-      {showModalVerifyEmail && <ModalVerifyEmail onClose={() => setShowModalVerifyEmail(false)} />}
+      {showModalCreateCollector && <ModalCreateCollector
+        onClose={() => setShowModalCreateCollector(false)}
+      />}
+      {showModalVerifyEmail && <ModalSimpleAction
+        title={translation.modalVerifyEmail.title}
+        msgBefore={translation.modalVerifyEmail.before}
+        msgOK={translation.modalVerifyEmail.messageSent}
+        actionButtonText={translation.modalVerifyEmail.sendEmail}
+        onAction={userService.sendValidationEmail}
+        onClose={() => setShowModalVerifyEmail(false)}
+      />}
       {error &&
         <Modal onClose={ () => setError() }>
           <Text>{error}</Text>

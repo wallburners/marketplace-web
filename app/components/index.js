@@ -28,4 +28,4 @@ export { default as InputSelect } from "./InputSelect/InputSelect";
 export { default as PurchaseUnrevealedBloc } from "./PurchaseUnrevealedBloc/PurchaseUnrevealedBloc";
 export { default as Menu } from "./Menu/Menu";
 export { default as ButtonLike } from "./ButtonLike/ButtonLike";
-export { default as ModalVerifyEmail } from "./ModalVerifyEmail/ModalVerifyEmail";
+export { default as ModalSimpleAction } from "./ModalSimpleAction/ModalSimpleAction";

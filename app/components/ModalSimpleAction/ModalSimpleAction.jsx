@@ -1,7 +1,6 @@
 import { Loader, Modal, Text, Button } from "app/components";
-import style from "./ModalVerifyEmail.module.scss";
-import { useEffect, useState } from "react";
-import { userService } from "app/services";
+import style from "./ModalSimpleAction.module.scss";
+import { useState } from "react";
 import { Routes } from "app/utils";
 import useTranslation from "i18n";
 
@@ -11,11 +10,17 @@ const STATE = {
   ERROR: 3,
   OK: 4,
 };
-export default function ModalVerifyEmail({ myburn, onClose }) {
-  const translation = useTranslation();
+export default function ModalVerifyEmail({
+  title,
+  msgBefore,
+  msgOK,
+  actionButtonText,
+  onAction,
+  onClose,
+}) {
   const [state, setState] = useState(STATE.BEFORE);
   const [error, setError] = useState();
-  const title = translation.modalVerifyEmail.title;
+  const translation = useTranslation();
 
   function handleOnClose() {
     if (typeof onClose === 'function') {
@@ -26,7 +31,7 @@ export default function ModalVerifyEmail({ myburn, onClose }) {
   async function handleSendButton() {
     setState(STATE.LOADING);
     try {
-      await userService.sendValidationEmail();
+      await onAction();
       setState(STATE.OK);
     } catch (err) {
       setError(err.message);
@@ -38,9 +43,9 @@ export default function ModalVerifyEmail({ myburn, onClose }) {
     <Modal onClose={handleOnClose} title={title}>
       <div>
         { [STATE.BEFORE, STATE.LOADING].includes(state)
-          ? <Text>{translation.modalVerifyEmail.before}</Text>
+          ? <Text>{msgBefore}</Text>
           : state === STATE.OK
-            ? <Text>{translation.modalVerifyEmail.messageSent}</Text>
+            ? <Text>{msgOK}</Text>
             : <Text color="red">{error}</Text>
         }
       </div>
@@ -53,7 +58,7 @@ export default function ModalVerifyEmail({ myburn, onClose }) {
                 {translation.button.cancel}
               </Button>
               <Button type="small" onClick={handleSendButton}>
-                {translation.modalVerifyEmail.sendEmail}
+                {actionButtonText}
               </Button>
             </>)
             : <Button type="small" onClick={handleOnClose}>
