@@ -1,6 +1,8 @@
 import { translation } from "i18n";
 
-function getSkin(host) {
+function getSkin(
+  host = globalThis?.window?.location?.host ?? 'wallburners.art',
+) {
   if (host.match(/99cameras\.club/)) {
     return 'cameras-club';
   }
