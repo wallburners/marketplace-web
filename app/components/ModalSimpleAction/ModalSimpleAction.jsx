@@ -10,7 +10,7 @@ const STATE = {
   ERROR: 3,
   OK: 4,
 };
-export default function ModalVerifyEmail({
+export default function ModalSimpleAction({
   title,
   msgBefore,
   msgOK,
