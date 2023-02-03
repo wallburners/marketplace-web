@@ -52,4 +52,6 @@ export default {
     `${API_URL}/signedcopy/${editionId}/${rank}`,
   URL_PRINT_ORDER: txHash => `${API_URL}/signedcopy/order/${txHash}`,
   URL_SEND_VALIDATION_EMAIL: () => `${API_URL}/collector/sendvalidationemail`,
+  URL_SEND_LOST_PASSWORD_EMAIL: () => `${API_URL}/collector/lostpassword`,
+  URL_RESET_PASSWORD: () => `${API_URL}/collector/resetpassword`,
 };

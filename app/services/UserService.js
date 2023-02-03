@@ -22,6 +22,8 @@ class UserService {
     this.NO_METAMASK = "NO_METAMASK";
     this.DUPLICATE_EMAIL = "DUPLICATE_EMAIL";
     this.DUPLICATE_WALLET = "DUPLICATE_WALLET";
+    this.UNKNOWN_EMAIL = "UNKNOWN_EMAIL";
+    this.INVALID_TOKEN = "INVALID_TOKEN";
   }
 
   async getCurrentWalletAddress() {
@@ -198,8 +200,32 @@ class UserService {
     }
   }
 
-  async sendValidationEmail() {
+  async sendValidationEmail(email) {
     await Api().get(Routes.URL_SEND_VALIDATION_EMAIL());
+  }
+
+  async sendLostPasswordEmail(email) {
+    try {
+      await Api().post(Routes.URL_SEND_LOST_PASSWORD_EMAIL(), { email });
+    } catch (err) {
+      if (err.response?.status === 404) {
+        throw Error(this.UNKNOWN_EMAIL);
+      }
+    }
+  }
+
+  async resetPassword(token, password) {
+    try {
+      const res = await Api().post(
+        Routes.URL_RESET_PASSWORD(),
+        { token, password },
+      );
+      return res.data;
+    } catch (err) {
+      if (err.response?.status === 403) {
+        throw Error(this.INVALID_TOKEN);
+      }
+    }
   }
 }
 

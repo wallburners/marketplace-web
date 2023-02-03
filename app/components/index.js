@@ -29,3 +29,6 @@ export { default as PurchaseUnrevealedBloc } from "./PurchaseUnrevealedBloc/Purc
 export { default as Menu } from "./Menu/Menu";
 export { default as ButtonLike } from "./ButtonLike/ButtonLike";
 export { default as ModalSimpleAction } from "./ModalSimpleAction/ModalSimpleAction";
+export {
+  default as ModalLostPassword
+} from "./ModalLostPassword/ModalLostPassword";
