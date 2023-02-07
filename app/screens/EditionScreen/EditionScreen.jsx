@@ -115,22 +115,18 @@ export default function EditionScreen({ work, edition }) {
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
 
-  function renderProfileAndRareness() {
-    if (edition.profileimg) {
-      return (<>
-        <div>
-          <img className={style.image} src={edition.img} width="100%" />
-        </div>
-        <div className={style.rarenessContainer}>
-          <EditionFlag type={edition.rarenesscode} />
-        </div>
-      </>);
-    }
-    return (
-      <div className={style.rarenessContainer}>
-        <EditionFlag type={edition.rarenesscode} />
+  function renderRareness() {
+    return (<div className={style.rarenessContainer}>
+      <EditionFlag type={edition.rarenesscode} />
+    </div>);
+  }
+
+  function renderProfile() {
+    return (edition.profileimg
+      ? <div>
+        <img className={style.image} src={edition.img} width="100%" />
       </div>
-    );
+      : <></>);
   }
 
   let mainImg;
@@ -161,8 +157,9 @@ export default function EditionScreen({ work, edition }) {
             <Text linkTo={`/work/${work.id}`} type="h1">
               {work.name}
             </Text>
+            { renderRareness() }
             { renderPurchaseSummary() }
-            { renderProfileAndRareness() }
+            { renderProfile() }
           </div>
           <div className={style.containerTextDescription}>
             <Description truncHeight={200}>{edition.techdetails}</Description>
@@ -197,10 +194,13 @@ export default function EditionScreen({ work, edition }) {
                   {translation.backToWork}
                 </Text>
               </div>
+              { renderRareness() }
               { renderPurchaseSummary() }
-              { renderProfileAndRareness() }
             </div>
             <div className={style.scrollable}>
+              <div className={style.profileContainer}>
+                { renderProfile() }
+              </div>
               <div className={style.containerTextDescription}>
                 <Description truncHeight={200}>
                   {edition.techdetails}

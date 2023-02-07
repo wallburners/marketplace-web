@@ -8,6 +8,10 @@
   }
 }
 
+.profileContainer {
+  padding : 0 $rightContainerPadding;
+}
+
 .containerLeft {
   width: 100%;
   @include breakpoint(lg) {
@@ -70,12 +74,14 @@
     }
   }
 }
+
 .containerRight {
-  display: flex;
   background-color: $carbon-80;
+  display: none;
 
   @include breakpoint(lg) {
     width: $rightContainerWidth;
+    display: flex;
   }
 
   .wrapperRight {
