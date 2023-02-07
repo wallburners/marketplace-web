@@ -290,7 +290,7 @@ export default function BurnsTable() {
               </Text>
             </div>
           )}
-          <Image layout="fill" objectFit="cover" src={myburn.img} />
+          <Image layout="fill" objectFit="contain" src={myburn.img} />
         </div>
         <div className={style.infoContainer}>
           <Text linkTo={link}>{myburn.name}</Text>
