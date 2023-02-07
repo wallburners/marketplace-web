@@ -117,16 +117,14 @@ export default function EditionScreen({ work, edition }) {
 
   function renderProfileAndRareness() {
     if (edition.profileimg) {
-      return (
-        <div className={style.profileAndRarenessContainer}>
-          <div>
-            <img className={style.image} src={edition.img} width="100" height="100" />
-          </div>
-          <div className={style.rarenessContainer}>
-            <EditionFlag type={edition.rarenesscode} multiline={true} />
-          </div>
+      return (<>
+        <div>
+          <img className={style.image} src={edition.img} width="100%" />
         </div>
-      );
+        <div className={style.rarenessContainer}>
+          <EditionFlag type={edition.rarenesscode} />
+        </div>
+      </>);
     }
     return (
       <div className={style.rarenessContainer}>
@@ -160,14 +158,14 @@ export default function EditionScreen({ work, edition }) {
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerTitle}>
-            { renderProfileAndRareness() }
             <Text linkTo={`/work/${work.id}`} type="h1">
               {work.name}
             </Text>
+            { renderPurchaseSummary() }
+            { renderProfileAndRareness() }
           </div>
           <div className={style.containerTextDescription}>
             <Description truncHeight={200}>{edition.techdetails}</Description>
-            { renderPurchaseSummary() }
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
             <ImageWithVisualizer src={mainImg} border="true">
@@ -191,7 +189,6 @@ export default function EditionScreen({ work, edition }) {
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerTitle}>
-              { renderProfileAndRareness() }
               <Text linkTo={`/work/${work.id}`} type="h2">
                 {work.name}
               </Text>
@@ -200,6 +197,8 @@ export default function EditionScreen({ work, edition }) {
                   {translation.backToWork}
                 </Text>
               </div>
+              { renderPurchaseSummary() }
+              { renderProfileAndRareness() }
             </div>
             <div className={style.scrollable}>
               <div className={style.containerTextDescription}>
@@ -207,7 +206,6 @@ export default function EditionScreen({ work, edition }) {
                   {edition.techdetails}
                 </Description>
               </div>
-              { renderPurchaseSummary() }
               { work.droptimestamp === undefined && burnsList.length > 0 && (<>
                 <div className={style.containerTitleBurnList}>
                   <Text type="h3">

@@ -34,13 +34,11 @@
     }
   }
   .containerTitle {
-    padding: 30px 0;
     @include breakpoint(lg) {
      display: none;
     }
   }
   .containerTextDescription {
-    padding: 30px 0;
     @include breakpoint(lg) {
      display: none;
     }
@@ -55,21 +53,15 @@
   }
 }
 
-.profileAndRarenessContainer {
-  display:flex;
-  flex-direction: row;
-  gap: 10px;
-}
-
 .rarenessContainer {
-  padding-top: $rightContainerPadding;
-  margin-bottom: 20px;
+  padding-top: 10px;
 }
 
 .purchaseSummary {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  margin: 10px 0;
   .available {
     display: flex;
     flex-direction: column;
@@ -92,8 +84,7 @@
     width: 100%;
 
     .containerTitle {
-      padding: $rightContainerPadding;
-      padding-top: 0;
+      padding: 0 $rightContainerPadding;
       display: none;
       @include breakpoint(lg) {
        display: initial;
