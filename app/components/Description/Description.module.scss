@@ -6,6 +6,9 @@
     position: absolute;
     visibility: hidden;
   }
+  p {
+    margin-block: 0px;
+  }
 }
 .container {
   word-break: normal;
