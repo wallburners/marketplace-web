@@ -77,13 +77,10 @@
   font-size: 14px;
 }
 
-.normal, .normal * {
+.normal {
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
   font-weight: normal;
-  h2, h3 {
-    margin: 0;
-  }
 }
 
 .bold, .bold * {

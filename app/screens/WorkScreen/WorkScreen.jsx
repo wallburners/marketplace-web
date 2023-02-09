@@ -70,7 +70,7 @@ export default function WorkScreen({ work = {} }) {
     const lg = `${Math.abs(work.long).toFixed(4)}° ${work.long > 0 ? 'E' : 'W'}`;
     return (
       <div>
-        <Text><h2>{lat + ", " + lg}</h2></Text>
+        <h2><Text>{lat + ", " + lg}</Text></h2>
       </div>
     );
   }
@@ -79,9 +79,7 @@ export default function WorkScreen({ work = {} }) {
     if (work.timestamp > 0) {
       return (
         <div>
-          <Text>
-            <h2>{Utils.toFancyDate(work.timestamp)}</h2>
-          </Text>
+          <h2><Text>{Utils.toFancyDate(work.timestamp)}</Text></h2>
         </div>
       );
     }
@@ -105,7 +103,7 @@ export default function WorkScreen({ work = {} }) {
     if (work.name) {
       return (
         <div className={style.titleContainer}>
-          <Text type="h1"><h1>{work.name}</h1></Text>
+          <h1><Text type="h1">{work.name}</Text></h1>
         </div>
       );
     }
@@ -121,9 +119,7 @@ export default function WorkScreen({ work = {} }) {
               <img src={work.artists[0].img} alt={work.artists[0].name} />
               <div className={style.info}>
                 <div>
-                  <Text type="bold">
-                    <h2>{work.artists[0].name}</h2>
-                  </Text>
+                  <h2><Text type="bold">{work.artists[0].name}</Text></h2>
                 </div>
                 <div>
                   <Text type="small">

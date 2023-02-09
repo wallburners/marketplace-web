@@ -1,6 +1,9 @@
 @import "app/assets/style/variables";
 
 .container {
+  h3 {
+    margin: 0;
+  }
   display: flex;
   align-items: top;
   gap: 10px;
