@@ -53,10 +53,10 @@ export default function Header({ mode = "" }) {
         <div className={style.inner}>
           <a className={style.containerLogo} href={translation.homeUrl}>
             <div className={style.logoDesktop}>
-              <Image src={Logo} layout="fill" objectFit="contain" objectPosition="bottom" />
+              <Image src={Logo} />
             </div>
             <div className={style.logoMobile}>
-              <Image src={LogoMobile} layout="fill" objectFit="contain" objectPosition="bottom" />
+              <Image src={LogoMobile} />
             </div>
           </a>
           <div className={style.containerRight}>
