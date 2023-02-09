@@ -50,6 +50,9 @@ const data = {
     if (host.indexOf('dev') === 0) {
       const cleanDomain = host.split('.').slice(-2).join('.')
         .replace(/:[0-9]+$/, '');
+      if (cleanDomain === 'personalnft.io') {
+        return 'https://int.wallburners.art/api/v2';
+      }
       return `https://int.${cleanDomain}/api/v2`;
     } else {
       return `https://${host}/api/v2`;
