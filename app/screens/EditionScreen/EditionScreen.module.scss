@@ -38,6 +38,7 @@
     }
   }
   .containerTitle {
+    padding-top: 10px;
     @include breakpoint(lg) {
      display: none;
     }
