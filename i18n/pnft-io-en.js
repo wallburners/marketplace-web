@@ -11,8 +11,8 @@ const app = {
     myBurns: "My NFTs",
     myBurnsOnSale: "My NFTs on sale",
   },
-  loginForm: {
-    title: "Connect to Personal NFT",
+  modalBuyBurn: {
+    titleLogin: "Connect to Personal NFT",
   },
   seo: {
     artwork: {

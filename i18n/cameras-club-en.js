@@ -54,6 +54,9 @@ const app = {
   modalBuyBurn: {
     success: "You successfully purchased a collectible. Congratulations !",
     secondarySaleNotFiat: "This collectible can only be purchased in ETH. Please connect a wallet.",
+    titleLogin: "Connect to 99 Cameras",
+    note1: "If you connect/sign-up via Metamask, your purchase will be in ETH. Your collectible will be minted on the Ethereum chain.",
+    note2: "If you do not have a Metamask wallet, your purcahse will be in Euros. Your collectible will be safely stored in your account and you will be able to mint it anytime.",
   },
   modalMint: {
     title: "Mint your collectible",
@@ -85,11 +88,6 @@ Cheers,`,
   cgu: {
     text1: "By clicking this box, I accept the ",
     text2: "99 Cameras terms and conditions",
-  },
-  loginForm: {
-    title: "Connect to 99 Cameras",
-    note1: "If you connect/sign-up via Metamask, your purchase will be in ETH. Your collectible will be minted on the Ethereum chain.",
-    note2: "If you do not have a Metamask wallet, your purcahse will be in Euros. Your collectible will be safely stored in your account and you will be able to mint it anytime.",
   },
   seo: {
     artwork: {

@@ -254,40 +254,42 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
 
   function renderLoginForm() {
     return (<>
-      <Text type="h4">{translation.loginForm.title}</Text>
+      <Text type="h4">{translation.modalBuyBurn.titleLogin}</Text>
       <ul>
         <li>
-          <Text>{translation.loginForm.connect1}</Text>
+          <Text>{translation.modalBuyBurn.connect1}</Text>
           <Text linkTo={Domains.getConstant("MMASK_DAPP_URL") + router.asPath}
                 color='orange'>
-            {translation.loginForm.installmmask}
+            {translation.modalBuyBurn.installmmask}
           </Text>
-          <Text>{translation.loginForm.connect2}</Text>
+          <Text>{translation.modalBuyBurn.connect2}</Text>
           <hr />
         </li>
         <li>
-          <Text>{translation.loginForm.hasAccount}</Text>
+          <Text>{translation.modalBuyBurn.hasAccount}</Text>
           <form onSubmit={handleLogin}>
             <div className={style.containerLoginForm}>
               <LoginForm onChange={data => setLoginData(data)} />
               <Button type='large' submit >
-                {translation.loginForm.signin}
+                {translation.modalBuyBurn.signin}
               </Button>
             </div>
           </form>
         </li>
       </ul>
       <hr className="hr" />
-      <Text>{translation.loginForm.noWallet}</Text>
-      <Text onClick={handleSignup} color="orange">{translation.loginForm.signup}</Text>
+      <Text>{translation.modalBuyBurn.noWallet}</Text>
+      <Text onClick={handleSignup} color="orange">
+        {translation.modalBuyBurn.signup}
+      </Text>
       <hr />
-      <Text type="h4">{translation.loginForm.importantNote}</Text>
+      <Text type="h4">{translation.modalBuyBurn.importantNote}</Text>
       <ul>
         <li>
-          <Text>{translation.loginForm.note1}</Text>
+          <Text>{translation.modalBuyBurn.note1}</Text>
         </li>
         <li>
-          <Text>{translation.loginForm.note2}</Text>
+          <Text>{translation.modalBuyBurn.note2}</Text>
         </li>
       </ul>
    </>);
