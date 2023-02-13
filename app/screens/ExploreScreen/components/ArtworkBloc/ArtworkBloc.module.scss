@@ -7,6 +7,8 @@
   border-radius: 4px;
   box-sizing: border-box;
   border-right : solid 5px $carbon-90;
+  margin-bottom: 5px;
+
   &.selected {
     border-right : solid 5px $fire;
   }
