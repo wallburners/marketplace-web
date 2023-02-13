@@ -58,7 +58,7 @@ export default function CreateCollectorForm({ onChange, withPassword }) {
           />
         </div>
       </div>
-      <hr />
+      <hr className={style.hr} />
       <div className={style.cguContainer}>
         <input
           required
