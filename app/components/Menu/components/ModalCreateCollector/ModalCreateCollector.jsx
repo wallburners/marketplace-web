@@ -1,4 +1,4 @@
-import { Button, Text, Modal } from "app/components";
+import { Button, Description, Modal } from "app/components";
 import style from "./ModalCreateCollector.module.scss";
 import { useState } from "react";
 import { userService } from "app/services";
@@ -27,10 +27,10 @@ export default function ModalCreateCollector({ onClose }) {
 
   return (
     <Modal onClose={onClose} title={translation.modalCreateCollector.title}>
-      <Text>{hasWallet
+      <Description>{hasWallet
         ? translation.modalCreateCollector.walletText
         : translation.modalCreateCollector.noWalletText
-      }</Text>
+      }</Description>
       <form onSubmit={handleOnCreateCollector}>
         <CreateCollectorForm
           onChange={data => setData(data)}
