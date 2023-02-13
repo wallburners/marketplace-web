@@ -157,6 +157,10 @@ Cheers,`,
     sendEmail: "Send",
     messageSent: "The message has been sent. Check your inbox (including your spams) and click on the link.",
   },
+  modalCreateCollector: {
+    title: "Account creation",
+    createAccountButton: "Create account",
+  },
   button: {
     editProfile: "Edit profile",
     cancel: "Cancel",

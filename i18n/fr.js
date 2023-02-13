@@ -154,6 +154,10 @@ A bientôt,`,
     sendEmail: "Envoyer",
     messageSent: "Le message a été envoyé. Vérifiez votre boite aux lettres et cliquez sur le lien.",
   },
+  modalCreateCollector: {
+    title: "Création de compte",
+    createAccountButton: "Créer un compte",
+  },
   button: {
     editProfile: "Editer le profil",
     cancel: "Annuler",
