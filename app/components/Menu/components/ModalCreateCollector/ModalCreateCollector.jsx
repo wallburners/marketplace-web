@@ -1,4 +1,4 @@
-import { Button, Description, Modal } from "app/components";
+import { Button, Description, Modal, Text } from "app/components";
 import style from "./ModalCreateCollector.module.scss";
 import { useState } from "react";
 import { userService } from "app/services";
@@ -10,6 +10,7 @@ import useTranslation from "i18n";
 export default function ModalCreateCollector({ onClose }) {
   const { setUser } = useAuth();
   const [data, setData] = useState();
+  const [message, setMessage] = useState();
   const translation = useTranslation();
   const hasWallet = userService.isWalletAuthentified();
 
@@ -22,7 +23,17 @@ export default function ModalCreateCollector({ onClose }) {
       onClose();
     } catch (error) {
       console.error(error);
+      if (error.message === userService.DUPLICATE_EMAIL) {
+        setMessage(translation.message.emailAlreadyInUse);
+      } else {
+        setMessage(error.message);
+      }
     }
+  }
+
+  function handleDataChange(_data) {
+    setMessage();
+    setData(_data);
   }
 
   return (
@@ -33,9 +44,10 @@ export default function ModalCreateCollector({ onClose }) {
       }</Description>
       <form onSubmit={handleOnCreateCollector}>
         <CreateCollectorForm
-          onChange={data => setData(data)}
+          onChange={handleDataChange}
           withPassword={!hasWallet}
         />
+        {message && <Text color="red">{message}</Text>}
         <div className={style.buttonContainer}>
           <Button type="large" submit>
             {translation.modalCreateCollector.createAccountButton}

@@ -227,6 +227,10 @@ Cheers,`,
   loginForm: {
     lostPassword: "Lost password ?",
   },
+  menuLogin: {
+    signupText: "No account yet ? ",
+    signupLink: "Create one.",
+  },
   copy: "Copy",
   copied: "Copied",
   notForSale: "Locked",

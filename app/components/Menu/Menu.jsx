@@ -158,6 +158,13 @@ export default function Menu({ onClose, getPageForLn }) {
                   <Text type="bold" color={lbTextColor}>{translation.login}</Text>
                 </span>
               </div>
+              { loginForm && (<div className={style.createAccount}>
+                <Text>{translation.menuLogin.signupText}</Text>
+                <Text onClick={() => setShowModalCreateCollector(true)}
+                      color="orange">
+                  {translation.menuLogin.signupLink}
+                </Text>
+              </div>)}
             </>
           )}
         </div>
