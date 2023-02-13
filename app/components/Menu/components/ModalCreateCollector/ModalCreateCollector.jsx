@@ -1,4 +1,4 @@
-import { Button, Modal } from "app/components";
+import { Button, Text, Modal } from "app/components";
 import style from "./ModalCreateCollector.module.scss";
 import { useState } from "react";
 import { userService } from "app/services";
@@ -11,6 +11,7 @@ export default function ModalCreateCollector({ onClose }) {
   const { setUser } = useAuth();
   const [data, setData] = useState();
   const translation = useTranslation();
+  const hasWallet = userService.isWalletAuthentified();
 
   async function handleOnCreateCollector(event) {
     event.preventDefault();
@@ -26,8 +27,15 @@ export default function ModalCreateCollector({ onClose }) {
 
   return (
     <Modal onClose={onClose} title={translation.modalCreateCollector.title}>
+      <Text>{hasWallet
+        ? translation.modalCreateCollector.walletText
+        : translation.modalCreateCollector.noWalletText
+      }</Text>
       <form onSubmit={handleOnCreateCollector}>
-        <CreateCollectorForm onChange={data => setData(data)} />
+        <CreateCollectorForm
+          onChange={data => setData(data)}
+          withPassword={!hasWallet}
+        />
         <div className={style.buttonContainer}>
           <Button type="large" submit>
             {translation.modalCreateCollector.createAccountButton}

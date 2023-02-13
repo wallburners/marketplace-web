@@ -80,6 +80,7 @@ export default function Menu({ onClose, getPageForLn }) {
         setUser(user);
       } catch (error) {
         if (error.message === userService.NO_COLLECTOR) {
+          console.log(userService.isWalletAuthentified());
           setShowModalCreateCollector(true);
         } else {
           console.log(
