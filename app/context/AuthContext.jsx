@@ -22,7 +22,7 @@ function useProvideAuth() {
     (async function () {
       try {
         let _user = userService.getStoredUser();
-        if (_user?.ethAddr) {
+        if (_user?.ethAddr && userService.isWalletAuthentified()) {
           let ethAddr = await userService.getCurrentWalletAddress();
 
           if (ethAddr && _user.ethAddr.toLowerCase() === ethAddr.toLowerCase()) {
