@@ -167,6 +167,9 @@ class UserService {
   }
 
   isWalletAuthentified() {
+    if (typeof localStorage === 'undefined') {
+      return false;
+    }
     const token = localStorage.getItem(Constants.WB_AUTH_TOKEN);
     return token && token.startsWith("Bearer wbr.");
   }
