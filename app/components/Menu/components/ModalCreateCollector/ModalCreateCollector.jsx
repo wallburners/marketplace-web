@@ -17,9 +17,14 @@ export default function ModalCreateCollector({ onClose }) {
   async function handleOnCreateCollector(event) {
     event.preventDefault();
     try {
-      let collector = await userService.createCollector(data);
-      localStorage.setItem(Constants.WB_USER, JSON.stringify(collector));
-      setUser(collector);
+      await userService.createCollector(data);
+      // Make sure the user is logged.
+      const user = await userService.loginWithPassword(
+        data.email,
+        data.password,
+      );
+      localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
+      setUser(user);
       onClose();
     } catch (error) {
       console.error(error);
