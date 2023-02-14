@@ -172,7 +172,7 @@ Cheers,`,
     title: "Account creation",
     createAccountButton: "Create account",
     walletText: "Before you can access, we need to know a few more things about you.",
-    noWalletText: "To access this service without a wallet, you must provide a few more things, including a password and an email. After you create the account, we will send you an email with a link. You must click on the link so we can verify your email. If you don't, we won't be able to help you recover your password if you ever lose it.",
+    noWalletText: "<p>To access this service without a wallet, you must provide a few more things, including a password and an email.</p><p>After you create the account, we will send you an email with a link. You must click on the link so we can verify your email.<p>If we are unable to verify your email:<ul><li>We won't be able to help you recover your password</li><li>If your email was added to a whitelist, we won't be able to show you the whitelisted items and prices.</li></ul></p>",
   },
   button: {
     editProfile: "Edit profile",
