@@ -21,7 +21,6 @@ import { Web3 } from "app/utils";
 const BREAKPOINT_LG = 900;
 
 export default function EditionScreen({ work, edition }) {
-  console.log(edition.burns[6].pricetag);
   const translation = useTranslation();
   const containerLeftRef = useRef();
   const containerRightRef = useRef();
