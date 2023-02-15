@@ -10,7 +10,7 @@ instance.interceptors.response.use(
     return response;
   },
   async function (error) {
-    const isLogin = error.response?.config?.url === Routes.URL_LOGIN;
+    const isLogin = error.response?.config?.url === Routes.URL_LOGIN();
     if (401 === error.response?.status && !isLogin) {
       const currentToken = error.config.headers["Authorization"];
       console.debug(`401 with ${currentToken}, trying to log again.`);
