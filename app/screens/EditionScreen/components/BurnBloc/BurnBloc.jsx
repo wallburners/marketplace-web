@@ -46,7 +46,10 @@ export default function BurnBloc({ burn, onClickBuy }) {
       );
     }
     if (burn.price) {
-      return <Text type="bold">{burn.pricetag}</Text>;
+      return (<>
+        <div><Text type="bold">{burn.pricetag}</Text></div>
+        <div><Text type="small">{burn.pricetageuro}</Text></div>
+      </>);
     }
   }
 

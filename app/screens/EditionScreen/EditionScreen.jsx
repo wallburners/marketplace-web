@@ -75,7 +75,7 @@ export default function EditionScreen({ work, edition }) {
         <div>
           <Button stretch type="small"
                   onClick={() => handleOnClickBuy(sellBurn)}>
-            {buyText} - {sellBurn.pricetag}
+            {buyText} - {sellBurn.pricetag}/{sellBurn.pricetageuro}
           </Button>
         </div>
       </div>);
