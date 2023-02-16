@@ -371,7 +371,11 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           const ccBuy = burn
             ? await burnService.prepareCreditCardBuy(edition.id, burn.rank)
             : await burnService.prepareCreditCardUnrevealedBuy(work.id);
-          setPricetag(ccBuy.pricetag);
+          if (ccBuy.pricetageuro) {
+            setPricetag(`${ccBuy.pricetag} / ${ccBuy.pricetageuro}`);
+          } else {
+            setPricetag(ccBuy.pricetag);
+          }
           setWhitelisted(ccBuy.whitelisted);
           const paymentsApi = window.Square.payments(
             ccBuy.applicationid,
