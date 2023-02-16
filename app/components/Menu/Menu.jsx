@@ -1,12 +1,13 @@
 import style from "./Menu.module.scss";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "app/context";
-import { Icon, Loader, Text } from "app/components";
+import { Description, Icon, Loader, Text } from "app/components";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import useTranslation from "i18n";
 import { userService } from "app/services";
 import { useMetaMask } from "app/hooks";
-import { Utils } from "app/utils";
+import { Domains, Utils } from "app/utils";
 import { LoginForm } from "app/forms";
 import { LanguageSwitch, ModalCreateCollector } from "./components";
 
@@ -23,6 +24,7 @@ export default function Menu({ onClose, getPageForLn }) {
   const { user, setUser } = useAuth();
   const translation = useTranslation();
   const { isMetaMaskInstalled } = useMetaMask();
+  const router = useRouter();
 
   useEffect(() => {
     setMenuStyle({ right: 0 });
@@ -130,11 +132,19 @@ export default function Menu({ onClose, getPageForLn }) {
     const lbStyle = loginData.valid === false ? style.loginButtonDisabled
       : style.loginButton;
     const lbTextColor = loginData.valid === false ? 'grey' : undefined;
+    const mmaskUrl = Domains.getConstant("MMASK_DAPP_URL") + router.asPath;
     return (
       <>
-        <div className={style.emptyAvatar}>
-          <Icon name="user" size={32} />
-        </div>
+        { loginForm
+          ? <div className={style.noWalletDetected}>
+            <Description>
+              {translation.menuLogin.noWalletDetected(mmaskUrl)}
+            </Description>
+          </div>
+          : <div className={style.emptyAvatar}>
+            <Icon name="user" size={32} />
+          </div>
+        }
         <div className={style.connexionContainer}>
           {loading ? (
             <Loader />
