@@ -134,12 +134,16 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     }
   }
 
-  function handleError(error, _whitelisted) {
+  function handleError(error, _whitelist) {
     setClosable(true);
     setTransactionStatus("ERROR");
     const err = translation.modalBuyBurn.errors[error.code];
     const msg = (err ? err : error.message)
-      + (_whitelisted ? translation.modalBuyBurn.banFromWL.ethError : "");
+      + (_whitelist ? `. ${translation.modalBuyBurn.banFromWL.error}` : "");
+    if (_whitelist) {
+      // No need to ask user for confirmation, he does not have any other option
+      setWhitelisted(false);
+    }
     setMessage(msg);
   }
 
@@ -371,33 +375,37 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           const ccBuy = burn
             ? await burnService.prepareCreditCardBuy(edition.id, burn.rank)
             : await burnService.prepareCreditCardUnrevealedBuy(work.id);
-          if (ccBuy.pricetageuro) {
-            setPricetag(`${ccBuy.pricetag} / ${ccBuy.pricetageuro}`);
-          } else {
-            setPricetag(ccBuy.pricetag);
-          }
-          setWhitelisted(ccBuy.whitelisted);
-          const paymentsApi = window.Square.payments(
-            ccBuy.applicationid,
-            ccBuy.locationid,
-          );
-          const card = await paymentsApi.card({
-            style: creditCardStyle,
-          });
-          card.addEventListener("errorClassAdded", () => {
+          try {
+            if (ccBuy.pricetageuro) {
+              setPricetag(`${ccBuy.pricetag} / ${ccBuy.pricetageuro}`);
+            } else {
+              setPricetag(ccBuy.pricetag);
+            }
+            setWhitelisted(ccBuy.whitelisted);
+            const paymentsApi = window.Square.payments(
+              ccBuy.applicationid,
+              ccBuy.locationid,
+            );
+            const card = await paymentsApi.card({
+              style: creditCardStyle,
+            });
+            card.addEventListener("errorClassAdded", () => {
+              setConfirmButtonDisabled(true);
+            });
+            card.addEventListener("errorClassRemoved", () => {
+              setConfirmButtonDisabled(false);
+            });
             setConfirmButtonDisabled(true);
-          });
-          card.addEventListener("errorClassRemoved", () => {
+            await card.attach('#card-container'); 
             setConfirmButtonDisabled(false);
-          });
-          setConfirmButtonDisabled(true);
-          await card.attach('#card-container'); 
-          setConfirmButtonDisabled(false);
-          setCreditCardData({
-            creditCardBuyPrep: ccBuy,
-            squareCard: card,
-            paymentsApi,
-          });
+            setCreditCardData({
+              creditCardBuyPrep: ccBuy,
+              squareCard: card,
+              paymentsApi,
+            });
+          } catch (err) {
+            handleError(err, ccBuy.whitelisted);
+          }
         } catch (e) {
           handleError(e);
         }

@@ -121,8 +121,8 @@ const app = {
     error: "There was an error : ",
     squareTokenizeError: "The credit card information provided is invalid. Please try again.",
     errors: {
-      "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction. ",
-      "4001": "You decided to reject the transaction. ",
+      "-32000": "You do not have enough funds (price + gas) in your account to complete the transaction",
+      "4001": "You decided to reject the transaction",
     },
     priceChange: "You are in a whitelist and benefit from a better price. It is reflected below.",
     success: "You successfully bought the burn. Congratulations !",
@@ -142,14 +142,14 @@ const app = {
       text: "If you cancel your purchase now, you will be temporarily removed from the whitelist for 10 minutes for security reasons.",
       banMe: "I understand, take me off the whitelist",
       continuePurchase: "Continue with my purchase",
-      ethError: "For security reasons you have been taken off the whitelist for 10 minutes.",
+      error: "For security reasons you have been taken off the whitelist for 10 minutes.",
     },
   },
   modalMint: {
     title: "Mint your burn",
     error: "There was an error : ",
     errors: {
-      "-32000": "You do not have enough funds in your account to pay the gas fees.",
+      "-32000": "You do not have enough funds in your account to pay the gas fees",
     },
     success: "You successfully minted the burn. Congratulations !",
   },
