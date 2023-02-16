@@ -118,7 +118,8 @@ const app = {
     error: "Une erreur est survenue : ",
     squareTokenizeError: "Les informations de carte de paiement fournies ne sont pas valides. Merci de ré-essayer.",
     errors: {
-      "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
+      "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas). ",
+      "4001": "Vous n'avez pas validé la transaction. ",
     },
     priceChange: "Vous bénéficiez d'une réduction pour cet achat. Elle est prise en compte dans le prix ci-dessous.",
     success: "Le burn a bien été acheté !",
@@ -135,9 +136,10 @@ const app = {
     note1: "Si vous vous connectez avec Metamask, votre achat se fera en ETH. Votre burn sera minté sur la chaine Ethereum.",
     note2: "Si vous n'avez pas de wallet Metamask, votre achat se fera en Euros. Votre burn sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
     banFromWL: {
-      text: "Si vous interrompez votre achat maintenant vous n'aurez plus accès aux bénéfices de la whitelist pour 20 minutes environ.",
+      text: "Si vous interrompez votre achat maintenant vous n'aurez plus accès aux bénéfices de la whitelist pour 10 minutes environ.",
       banMe: "OK, retirez-moi temporairement de la whitelist",
       continuePurchase: "Finaliser mon achat",
+      ethError: "Pour des raisons de sécurité vous avez été retiré de la whitelist pour 10 minutes.",
     },
   },
   modalMint: {

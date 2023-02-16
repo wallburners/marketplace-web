@@ -39,6 +39,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   // or an unrevealed one (only work defined)
   const img = edition ? edition.img : work.img;
   const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
+  const [whitelisted, setWhitelisted] = useState(false);
   const [confirmWLCancel, setConfirmWLCancel] = useState(false);
 
   useEffect(() => {
@@ -72,6 +73,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   }, []);
 
   function runBlockchainBuy(prepare) {
+    console.debug(prepare);
     prepare.buyCall
       .send(prepare.payload)
       .on("transactionHash", function (hash) {
@@ -91,7 +93,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         setReceipt(receipt);
       })
       .on("error", function (error, receipt) {
-        handleError(error);
+        handleError(error, prepare.whitelisted);
       });
   }
 
@@ -132,15 +134,17 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     }
   }
 
-  function handleError(error) {
+  function handleError(error, _whitelisted) {
     setClosable(true);
     setTransactionStatus("ERROR");
-    let err = translation.modalBuyBurn.errors[error.code];
-    setMessage(err || error.message);
+    const err = translation.modalBuyBurn.errors[error.code];
+    const msg = (err ? err : error.message)
+      + (_whitelisted ? translation.modalBuyBurn.banFromWL.ethError : "");
+    setMessage(msg);
   }
 
   function handleClose() {
-    if (buyPrep?.whitelisted) {
+    if (whitelisted) {
       setConfirmWLCancel(true);
     } else {
       onClose();
@@ -368,6 +372,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
             ? await burnService.prepareCreditCardBuy(edition.id, burn.rank)
             : await burnService.prepareCreditCardUnrevealedBuy(work.id);
           setPricetag(ccBuy.pricetag);
+          setWhitelisted(ccBuy.whitelisted);
           const paymentsApi = window.Square.payments(
             ccBuy.applicationid,
             ccBuy.locationid,
