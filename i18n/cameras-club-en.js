@@ -62,6 +62,9 @@ const app = {
     title: "Mint your collectible",
     success: "You successfully minted the collectible. Congratulations !",
   },
+  modalCreateCollector: {
+    noWalletText: "<p>Your account lets you manage Digital Collectibles without a Wallet.</p><p>Please note:<ul><li>You can connect a Wallet at any moment if you want to mint your Digital Collectibles as NFTs.</li><li><strong>Only validated email addresses are eligible to whitelists.</strong> You will soon receive an email with a link to validate your email address.</li></ul></p>",
+  },
   modalShare: {
     emailSubject: artwork => `99 Cameras - ${artwork.name}`,
     emailBody: work => `Hello,

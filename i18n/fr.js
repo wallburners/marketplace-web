@@ -177,6 +177,7 @@ A bientôt,`,
     createAccountButton: "Créer un compte",
     walletText: "Pour pouvoir accéder au service, nous avons besoin que vous nous fournissiez quelques informations complémentaires.",
     noWalletText: "<p>Pour accéder à ce service sans un wallet, vous devez définir un mot de passe et un email.</p><p>Lorsque vous aurez cliqué sur le bouton ci-dessous, nous vous enverrons un mail avec un lien de validation. Il vous faudra cliquer sur ce lien pour valider cet email.</p><p>Si vous ne le faites pas:<ul><li>Nous ne serons pas en mesure de vous aider si vous perdez votre mot de passe.</li><li>Si cet email a été associé à une whitelist, les produits dans cette whitelist vous apparaitront comme n'étant pas en vente ou vous ne pourrez pas profiter de la réduction.</li></ul></p>",
+    noWalletText: "<p>Votre compte vous permet de gérer vos burns sans Wallet.</p><p>Important:<ul><li>Vous pourrez associer votre Wallet à votre compte à tout moment si vous souhaitez faire de vos burns des NFTs.</li><li><strong>Uniquement les adresses mail valides sont elligibles aux whitelists.</strong> Vous allez bientôt recevoir un mail contenant un lien vous permettant de valider votre adresse mail.</li></ul></p>",
   },
   button: {
     editProfile: "Editer le profil",
