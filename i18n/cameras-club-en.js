@@ -16,6 +16,8 @@ const app = {
   burnsList: "Collectible(s)",
   burnCount: c => "collectible" + (c > 1 ? "s" : ""),
   backToWork: "Back to collectible",
+  editionBuy: "Select this edition",
+  seeBurnsList: "Select this edition",
   burningIn: {
     description: `<p>Collectibles in this collection are not yet on sale.
       Quantities, exclusive content & prices will be announced at the drop.</p>
