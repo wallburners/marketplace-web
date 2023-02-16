@@ -39,6 +39,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   // or an unrevealed one (only work defined)
   const img = edition ? edition.img : work.img;
   const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
+  const [confirmWLCancel, setConfirmWLCancel] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -136,6 +137,14 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     setTransactionStatus("ERROR");
     let err = translation.modalBuyBurn.errors[error.code];
     setMessage(err || error.message);
+  }
+
+  function handleClose() {
+    if (buyPrep?.whitelisted) {
+      setConfirmWLCancel(true);
+    } else {
+      onClose();
+    }
   }
 
   function renderIdle() {
@@ -481,10 +490,28 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     );
   }
 
+  function renderConfirmWLCancel() {
+    if (!confirmWLCancel) {
+      return <></>;
+    }
+    return <Modal>
+      <Text>{translation.modalBuyBurn.banFromWL.text}</Text>
+      <div className={style.containerMultipleButton}>
+        <Button onClick={onClose} type="small">
+          {translation.modalBuyBurn.banFromWL.banMe}
+        </Button>
+        <Button onClick={() => setConfirmWLCancel(false)} type="small">
+          {translation.modalBuyBurn.banFromWL.continuePurchase}
+        </Button>
+      </div>
+    </Modal>;
+  }
+
   const showModal = user?.id || collectorFormMode !== CollectorFormMode.OFF
     || showLoginForm || creditCardData !== undefined;
   return (<>{ showModal &&
-    <Modal closable={closable} onClose={onClose} title={translation.modalBuyBurn.title}>
+    <Modal closable={closable} onClose={handleClose}
+           title={translation.modalBuyBurn.title}>
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>
@@ -494,6 +521,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           {renderStatus()}
         </div>
       )}
+      {renderConfirmWLCancel()}
     </Modal>
   }</>);
 }

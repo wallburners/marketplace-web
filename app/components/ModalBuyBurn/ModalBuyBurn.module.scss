@@ -44,6 +44,11 @@
 .containerButton {
   text-align: center;
 }
+.containerMultipleButton {
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+}
 .containerLoginForm {
   display: flex;
   align-items: flex-end;

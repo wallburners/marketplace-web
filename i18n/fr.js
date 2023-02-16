@@ -134,6 +134,11 @@ const app = {
     importantNote: "Note importante:",
     note1: "Si vous vous connectez avec Metamask, votre achat se fera en ETH. Votre burn sera minté sur la chaine Ethereum.",
     note2: "Si vous n'avez pas de wallet Metamask, votre achat se fera en Euros. Votre burn sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
+    banFromWL: {
+      text: "Si vous interrompez votre achat maintenant vous n'aurez plus accès aux bénéfices de la whitelist pour 20 minutes environ.",
+      banMe: "OK, retirez-moi temporairement de la whitelist",
+      continuePurchase: "Finaliser mon achat",
+    },
   },
   modalMint: {
     title: "Mint de votre burn",
