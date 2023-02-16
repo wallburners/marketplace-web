@@ -41,18 +41,19 @@ export default function EditionBloc({ right = false, work, edition }) {
   }
   
   function renderPrice() {
+    const priceString = edition.pricetag
+      ? [edition.pricetag, edition.pricetageuro].join("/")
+      : "";
     if (work.revealtimestamp) {
       return <></>;
     }
     if (work.whitelisted) {
       return (<>
-        <Text type="h3" color="fire">
-          {edition.pricetag}/{edition.pricetageuro}&nbsp;
-        </Text>
+        <Text type="h3" color="fire">{priceString}</Text>
         <Text type="h4" color="fire">{translation.whitelistPrice}</Text>
       </>);
     }
-    return <Text type="h3">{edition.pricetag}/{edition.pricetageuro}</Text>;
+    return <Text type="h3">{priceString}</Text>;
   }
   function renderInfo() {
     if (work.droptimestamp) {
