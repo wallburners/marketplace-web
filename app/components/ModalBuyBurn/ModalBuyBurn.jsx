@@ -511,8 +511,10 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     if (!confirmWLCancel) {
       return <></>;
     }
-    return <Modal>
-      <Text>{translation.modalBuyBurn.banFromWL.text}</Text>
+    return <Modal closable={false}>
+      <div className={style.modalContainerText}>
+        <Text>{translation.modalBuyBurn.banFromWL.text}</Text>
+      </div>
       <div className={style.containerMultipleButton}>
         <Button onClick={onClose} type="small">
           {translation.modalBuyBurn.banFromWL.banMe}
