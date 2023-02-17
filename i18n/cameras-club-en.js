@@ -1,5 +1,5 @@
 const app = {
-  cgv: "https://99cameras.club/cgu_fr",
+  cgv: "https://99cameras.club/terms",
   artworks: "collectible(s)",
   theArtworks: "Collectibles",
   // Work page
