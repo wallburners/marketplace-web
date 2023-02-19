@@ -54,6 +54,8 @@ const data = {
         return 'https://int.wallburners.art/api/v2';
       }
       return `https://int.${cleanDomain}/api/v2`;
+    } else if (host.indexOf('localhost') === 0) {
+      return 'https://int.wallburners.art/api/v2';
     } else {
       return `https://${host}/api/v2`;
     }
