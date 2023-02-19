@@ -189,6 +189,7 @@ Cheers,`,
     confirm: "Confirm",
     confirmSell: "Confirm sale",
     attachWallet: "Attach your wallet",
+    verifEmail: "Validate email",
   },
   profileBurnTable: {
     noBurns: "You do not have any burn",

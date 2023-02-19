@@ -156,6 +156,11 @@ export default function ProfileScreen() {
                   >
                     {translation.button.editProfile}
                   </ButtonWithIcon>
+                  { !user.emailvalid &&
+                    <Button type="small-outlined" onClick={triggerEmailVerif}>
+                      {translation.button.verifEmail}
+                    </Button>
+                  }
                   { !user.ethAddr &&
                     <Button
                       type="small-outlined"

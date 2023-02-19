@@ -187,7 +187,7 @@ A bientôt,`,
     confirm: "Confirmer",
     confirmSell: "Confirmer la mise en vente",
     attachWallet: "Associer son wallet",
-    lostPassword: "Mot de passe oublié ?",
+    verifEmail: "Valider mon email",
   },
   profileBurnTable: {
     noBurns: "Vous ne possédez aucun burn pour le moment",
