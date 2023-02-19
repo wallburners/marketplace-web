@@ -47,7 +47,7 @@ export default function EditionBloc({ right = false, work, edition }) {
     if (work.revealtimestamp) {
       return <></>;
     }
-    if (work.whitelisted) {
+    if (edition.burns.some((b) => b.whitelisted)) {
       return (<>
         <Text type="h3" color="fire">{priceString}</Text>
         <Text type="h4" color="fire">{translation.whitelistPrice}</Text>
