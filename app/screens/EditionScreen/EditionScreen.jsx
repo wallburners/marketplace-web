@@ -156,6 +156,11 @@ export default function EditionScreen({ work, edition }) {
             <Text linkTo={`/work/${work.id}`} type="h1">
               {work.name}
             </Text>
+            <div>
+              <Text linkTo={`/work/${work.id}`}>
+                {translation.backToWork}
+              </Text>
+            </div>
             { renderRareness() }
             { renderPurchaseSummary() }
             { renderProfile() }
