@@ -59,6 +59,7 @@
   display: flex;
   justify-content: space-between;
   flex-direction: row-reverse;
+  gap: 5px;
   h2, h3 {
     margin: 0;
   }
@@ -67,12 +68,18 @@
   }
 
   .tagsContainer {
-    > *:not(:first-child) {
-      margin-left: 20px;
-    }
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
     @include breakpoint( md ) {
       text-align: right;
     }
+  }
+}
+
+.coordinates {
+  span {
+    white-space: nowrap;
   }
 }
 

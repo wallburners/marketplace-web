@@ -69,8 +69,8 @@ export default function WorkScreen({ work = {} }) {
     const lat = `${Math.abs(work.lat).toFixed(4)}° ${work.lat > 0 ? 'N' : 'S'}`;
     const lg = `${Math.abs(work.long).toFixed(4)}° ${work.long > 0 ? 'E' : 'W'}`;
     return (
-      <div>
-        <h2><Text>{lat + ", " + lg}</Text></h2>
+      <div className={style.coordinates}>
+        <h2><Text>{lat + ","}</Text> <Text>{lg}</Text></h2>
       </div>
     );
   }
