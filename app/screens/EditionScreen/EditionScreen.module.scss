@@ -78,11 +78,10 @@
 
 .containerRight {
   background-color: $carbon-80;
-  display: none;
+  display: flex;
 
   @include breakpoint(lg) {
     width: $rightContainerWidth;
-    display: flex;
   }
 
   .wrapperRight {
