@@ -26,11 +26,9 @@ const app = {
       <a href='https://discord.gg/wallburners'>Discord</a> channel.</p>`,
   },
   menu: [
-    { url: "/about_en/", label: "About" },
-    { url: "/team_en/", label: "the team" },
-    { url: "/contact_en/", label: "contact" },
+    { url: "https://99cameras.club/discover-the-99-cameras", label: "The collection" },
   ],
-  homeUrl: "/home_en",
+  homeUrl: "https://99cameras.club/",
   message: {
     noMetaMask: "You must install Metamask to access 99 Cameras",
   },
