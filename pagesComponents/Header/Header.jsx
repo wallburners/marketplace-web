@@ -1,7 +1,28 @@
 import Head from "next/head";
 import getConfig from 'next/config';
+import { useSkin } from "app/context";
 
-export default function Header({ title, description, imageUrl, pageUrl }) {
+const SKIN_FAVICON = {
+  default: {
+    web: "https://wallburners.art/wp-content/uploads/2021/10/favicon.png",
+    apple: "https://wallburners.art/wp-content/uploads/2021/10/apple-touch-icon.png",
+  },
+  'cameras-club': {
+    web: "https://i0.wp.com/99cameras.club/wp-content/uploads/2022/09/cropped-99C_favicon.png?fit=32%2C32&ssl=1",
+    apple: "https://i0.wp.com/99cameras.club/wp-content/uploads/2022/09/cropped-99C_favicon.png?fit=180%2C180&ssl=1",
+  },
+};
+
+const ANALYTICS_ID = {
+  default: "G-K29321BFM7",
+  'cameras-club': "G-15MFFBC818",
+};
+
+export default function Header(context) {
+  const skin = useSkin();
+  const favicon = SKIN_FAVICON[skin] ?? SKIN_FAVICON.default;
+  const analytics = ANALYTICS_ID[skin] ?? ANALYTICS_ID.default;
+  const { title, description, imageUrl, pageUrl } = context;
   const { publicRuntimeConfig } = getConfig();
   const sqEnv = publicRuntimeConfig.APP_ENV === 'PROD' ? '' : 'sandbox.';
   return (
@@ -15,15 +36,16 @@ export default function Header({ title, description, imageUrl, pageUrl }) {
       <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:description" content={description} />
       <meta property="og:site_name" content="Wallburners" />
-      <link rel="shortcut icon" href="https://wallburners.art/wp-content/uploads/2021/10/favicon.png" type="image/x-icon" />
-      <link rel="apple-touch-icon" sizes="152x152" href="https://wallburners.art/wp-content/uploads/2021/10/apple-touch-icon.png" />
+      <link rel="shortcut icon" href={favicon.web} type="image/x-icon" />
+      <link rel="apple-touch-icon" sizes="152x152" href={favicon.apple} />
       <script async
-              src="https://www.googletagmanager.com/gtag/js?id=G-K29321BFM7" />
+              src={`https://www.googletagmanager.com/gtag/js?id=${analytics}`}
+      />
       <script dangerouslySetInnerHTML={{
           __html: `window.dataLayer = window.dataLayer || [];
                    function gtag(){dataLayer.push(arguments);}
                    gtag('js', new Date());
-                   gtag('config', 'G-K29321BFM7');`,
+                   gtag('config', '${analytics}');`,
         }}
       />
       <script async src={`https://${sqEnv}web.squarecdn.com/v1/square.js`} />
