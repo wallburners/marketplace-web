@@ -18,6 +18,7 @@ const app = {
   backToWork: "Back to collectible",
   editionBuy: "Select this edition",
   seeBurnsList: "Select this edition",
+  burnNotAvailable: "",
   burningIn: {
     description: `<p>Collectibles in this collection are not yet on sale.
       Quantities, exclusive content & prices will be announced at the drop.</p>
