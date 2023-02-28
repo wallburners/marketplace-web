@@ -255,7 +255,7 @@ A bientôt,`,
   seeLess: "Voir moins ▲",
   seo: {
     artwork: {
-      title: (artwork, artist) => `Wall Burners - NFTs street-art - ${artwork} de ${artist}`,
+      title: (artwork, artist) => `Wall Burners - NFTs street-art - ${artwork}${artist ? ' de' : ''} ${artist}`,
       description: (artwork, artist, creationDate, gpsCoordinates) =>
         `Ce burn (NFT street-art officiel) de ${artwork} by ${artist} créé le ${creationDate} (localisation: ${gpsCoordinates}) est disponible à la vente uniquement sur Wall Burners. Achetez le maintenant !`,
     },

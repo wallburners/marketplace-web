@@ -16,7 +16,7 @@ const app = {
   },
   seo: {
     artwork: {
-      title: (artwork, artist) => `Personal NFT - ${artwork} by ${artist}`,
+      title: (artwork, artist) => `Personal NFT - ${artwork}${artist ? ' by' : ''} ${artist}`,
       description: (artwork, artist, creationDate, gpsCoordinates) =>
         `This Personal NFT of ${artwork} by ${artist} (location: ${gpsCoordinates}) was created on ${creationDate} and is available for sale on Personal NFT only. Buy it now !`,
     },

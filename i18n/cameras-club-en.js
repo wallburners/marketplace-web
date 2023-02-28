@@ -99,7 +99,7 @@ Cheers,`,
   },
   seo: {
     artwork: {
-      title: (artwork, artist) => `99 Cameras - ${artwork} by ${artist}`,
+      title: (artwork, artist) => `99 Cameras - ${artwork}${artist ? ' by' : ''} ${artist}`,
       description: (artwork, artist, creationDate, gpsCoordinates) =>
         `This NFT collectible of ${artwork} by ${artist} (location: ${gpsCoordinates}) was created on ${creationDate} and is available for sale on 99 Cameras only. Buy it now !`,
     },
@@ -109,7 +109,7 @@ Cheers,`,
         `Discover all NFT collectibles of ${artist} cameras available for sale only at 99 Cameras Club. Buy one now !`,
     },
     collector: {
-      title: collector => `99 Cameras Club - ${collector}'s collaction`,
+      title: collector => `99 Cameras Club - ${collector}'s collection`,
       description: collector =>
         `Discover all the collectibles owned by ${collector} on 99 Cameras Club. Buy one now !`,
     },
@@ -120,7 +120,7 @@ Cheers,`,
     },
     edition: {
       title: (artwork, rarenessCommaSeparated) =>
-        `99 Cameras - burns ${artwork} - ${rarenessCommaSeparated}`,
+        `99 Cameras - collectibles ${artwork} - ${rarenessCommaSeparated}`,
       description: (artwork, rarenessCommaSeparated, artist) =>
         `The ${rarenessCommaSeparated} collectibles of ${artwork} by ${artist} are for sale exclusively at 99 Cameras. Buy one now !`,
     },

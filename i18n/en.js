@@ -257,7 +257,7 @@ Cheers,`,
   seeLess: "See less ▲",
   seo: {
     artwork: {
-      title: (artwork, artist) => `Wall Burners - street-art NFTs - burn ${artwork} by ${artist}`,
+      title: (artwork, artist) => `Wall Burners - street-art NFTs - burn ${artwork}${artist ? ' by' : ''} ${artist}`,
       description: (artwork, artist, creationDate, gpsCoordinates) =>
         `This burn (official street-art NFT) of ${artwork} by ${artist} (location: ${gpsCoordinates}) was created on ${creationDate} and is available for sale on Wall Burners only. Buy it now !`,
     },
