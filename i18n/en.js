@@ -194,6 +194,7 @@ Cheers,`,
   profileBurnTable: {
     noBurns: "You do not have any burn",
     noBurnsButton: "Buy a burn",
+    noBurnsURL: "/",
     myBurns: "My burns",
     myBurnsOnSale: "My burns on sale",
     artwork: "Artwork",

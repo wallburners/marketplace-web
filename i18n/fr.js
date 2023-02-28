@@ -192,6 +192,7 @@ A bientôt,`,
   profileBurnTable: {
     noBurns: "Vous ne possédez aucun burn pour le moment",
     noBurnsButton: "Acheter un burn",
+    noBurnsURL: "/",
     myBurns: "Mes burns",
     myBurnsOnSale: "Mes burns en vente",
     artwork: "Oeuvre",

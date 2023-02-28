@@ -76,6 +76,7 @@ Cheers,`,
   profileBurnTable: {
     noBurns: "You do not have any collectible",
     noBurnsButton: "Buy a collectible",
+    noBurnsURL: "/en/edition/47",
     myBurns: "My collectibles",
     myBurnsOnSale: "My collectibles on sale",
     artwork: "Camera",

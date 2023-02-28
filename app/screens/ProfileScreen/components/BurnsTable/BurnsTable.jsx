@@ -105,7 +105,11 @@ export default function BurnsTable() {
         <div className={style.emptyContainer}>
           <Text type="h4">{translation.profileBurnTable.noBurns}</Text>
           <div className={style.buttonContainer}>
-            <Button onClick={() => (window.location = "/")}>{translation.profileBurnTable.noBurnsButton}</Button>
+            <Button onClick={() =>
+              (window.location = translation.profileBurnTable.noBurnsURL)
+            }>
+              {translation.profileBurnTable.noBurnsButton}
+            </Button>
           </div>
         </div>
       );
