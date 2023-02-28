@@ -103,7 +103,8 @@ $paddingHorizontal : 50px;
 }
 
 .center {
-  text-align: center;
+  display: flex;
+  justify-content: center;
 }
 
 .artworkContainer {
