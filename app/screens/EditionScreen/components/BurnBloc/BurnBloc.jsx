@@ -36,7 +36,7 @@ export default function BurnBloc({ burn, onClickBuy }) {
       );
     }
 
-    if (burn.collector.id) {
+    if (burn.collector?.id) {
       return <Link href={`/collector/${burn.collector.id}`}><a>
         <UserWithIcon name={burn.collector?.name} image={burn.collector?.img} />
       </a></Link>;
