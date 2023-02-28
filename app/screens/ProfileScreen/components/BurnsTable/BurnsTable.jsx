@@ -2,6 +2,7 @@ import {
   Button,
   ButtonWithDropdown,
   Container,
+  Description,
   Icon,
   Loader,
   Text,
@@ -128,7 +129,7 @@ export default function BurnsTable() {
 
   function renderHeader() {
     if (myBurnsList?.length) {
-      return (
+      return (<>
         <div className={style.titleContainer}>
           <div className={`${style.title} ${mode === MODE.ALL && style.active}`} onClick={() => setMode(MODE.ALL)}>
             <Text type="h4" color={mode === MODE.ALL ? "orange" : ""}>
@@ -146,7 +147,23 @@ export default function BurnsTable() {
             </div>
           )}
         </div>
-      );
+        <Text type="small">
+          {translation.profileBurnTable.preamble.beforeIcon}
+        </Text>
+        <Icon name="more-vertical" size="16" />
+        <Text type="small">
+          {translation.profileBurnTable.preamble.afterIcon}
+        </Text>
+        <Text type="small" color="orange"
+              linkTo={translation.profileBurnTable.preamble.iOSAppURL}>
+          {translation.profileBurnTable.preamble.iOSAppText}
+        </Text>
+        <Text type="small"
+              linkTo={translation.profileBurnTable.preamble.androidAppURL}>
+          {translation.profileBurnTable.preamble.androidAppText}
+        </Text>
+        <Text type="small">{translation.profileBurnTable.preamble.end}</Text>
+      </>);
     }
   }
 

@@ -74,6 +74,10 @@ I ran into this collectible by ${work.artists[0].name} on 99 Cameras (https://wa
 Cheers,`,
   },
   profileBurnTable: {
+    preamble: {
+      afterIcon: "menu and scan the QRcode with the Personal NFT application available ",
+      iOSAppURL: "https://apps.apple.com/fr/app/personal-nft-reader/id1626551399?l=en",
+    },
     noBurns: "You do not have any collectible",
     noBurnsButton: "Buy a collectible",
     noBurnsURL: "/en/edition/47",
