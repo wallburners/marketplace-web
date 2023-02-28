@@ -19,7 +19,7 @@ const app = {
     allSold: d => `All burns sold. Reveal on ${d}`,
   },
   editionBuy: "View full content - Buy",
-  transfer: "Transfer",
+  transfer: "Transfer to device",
   sell: "Sell",
   burnAvailable: c => "available",
   burnNotAvailable: "Not available",
