@@ -32,7 +32,7 @@ export default function ProfileScreen() {
   const [error, setError] = useState();
 
   function goHome() {
-    window.location.href = "/";
+    window.location.href = translation.homeUrl;
   }
 
   useEffect(() => {
