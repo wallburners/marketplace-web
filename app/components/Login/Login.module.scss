@@ -1,0 +1,20 @@
+.loginButtonContainer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  .loginButton, .loginButtonDisabled {
+    border: 1px solid rgba(var(--pnft-text), 0.2);
+    box-sizing: border-box;
+    border-radius: 8px;
+    padding : 6px 10px;
+  }
+  .loginButton {
+    cursor: pointer;
+    &:hover {
+      background-color: rgba(var(--pnft-text), 0.2);
+    }
+  }
+  .loginButtonDisabled {
+    cursor: default;
+  }
+}
