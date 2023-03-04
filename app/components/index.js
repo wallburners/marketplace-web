@@ -32,3 +32,6 @@ export { default as ModalSimpleAction } from "./ModalSimpleAction/ModalSimpleAct
 export {
   default as ModalLostPassword
 } from "./ModalLostPassword/ModalLostPassword";
+export {
+  default as ModalCreateCollector
+} from "./ModalCreateCollector/ModalCreateCollector";

@@ -1,7 +1,13 @@
 import style from "./Menu.module.scss";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "app/context";
-import { Description, Icon, Loader, Text } from "app/components";
+import {
+  Description,
+  Icon,
+  Loader, 
+  ModalCreateCollector, 
+  Text,
+} from "app/components";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import useTranslation from "i18n";
@@ -9,7 +15,7 @@ import { userService } from "app/services";
 import { useMetaMask } from "app/hooks";
 import { Domains, Utils } from "app/utils";
 import { LoginForm } from "app/forms";
-import { LanguageSwitch, ModalCreateCollector } from "./components";
+import { LanguageSwitch } from "./components";
 
 export default function Menu({ onClose, getPageForLn }) {
   const [menuStyle, setMenuStyle] = useState({});
