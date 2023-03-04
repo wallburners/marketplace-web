@@ -93,7 +93,7 @@ export default function Login({ onDone }) {
       { loginForm
         ? <div className={style.noWalletDetected}>
           <Description>
-            {translation.menuLogin.noWalletDetected(mmaskUrl)}
+            {translation.loginComponent.noWalletDetected(mmaskUrl)}
           </Description>
         </div>
         : <></>
@@ -122,10 +122,10 @@ export default function Login({ onDone }) {
               </span>
             </div>
             { loginForm && (<div className={style.createAccount}>
-              <Text>{translation.menuLogin.signupText}</Text>
+              <Text>{translation.loginComponent.signupText}</Text>
               <Text onClick={() => setShowModalCreateCollector(true)}
                     color="orange">
-                {translation.menuLogin.signupLink}
+                {translation.loginComponent.signupLink}
               </Text>
             </div>)}
           </>

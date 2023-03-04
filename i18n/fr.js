@@ -243,7 +243,7 @@ A bientôt,`,
   loginForm: {
     lostPassword: "Mot de passe oublié ?",
   },
-  menuLogin: {
+  loginComponent: {
     noWalletDetected: url => `<p>Aucun Wallet detecté.</p><p>Merci de vous connecter avec votre compte ou <a href=${url}>d'installer Metamask</a></p>`,
     signupText: "",
     signupLink: "Créer un compte.",

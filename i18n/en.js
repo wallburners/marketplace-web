@@ -245,7 +245,7 @@ Cheers,`,
   loginForm: {
     lostPassword: "Lost password ?",
   },
-  menuLogin: {
+  loginComponent: {
     noWalletDetected: url => `<p>No Wallet detected.</p><p>Please connect with your account or <a href=${url}>install Metamask</a></p>`,
     signupText: "No account and no Wallet ? ",
     signupLink: "Create an account.",
