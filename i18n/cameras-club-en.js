@@ -27,6 +27,7 @@ const app = {
       <a href='https://discord.gg/wallburners'>Discord</a> channel.</p>`,
   },
   menu: [
+    { url: "/en/edition/47", label: "Membership card" },
     { url: "https://99cameras.club/discover-the-99-cameras", label: "The collection" },
   ],
   homeUrl: "https://99cameras.club/",
