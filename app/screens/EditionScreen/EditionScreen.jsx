@@ -8,6 +8,7 @@ import {
   Header,
   Icon,
   ImageWithVisualizer,
+  Login,
   ModalBuyBurn,
   Text
 } from "app/components";
@@ -32,6 +33,10 @@ export default function EditionScreen({ work, edition }) {
   const [wrapperCenterWidth, setWrapperCenterWidth] = useState("50vh");
 
   const { user, setUser } = useAuth();
+  // There are two buttons (mobile and desktop) but only one is visible
+  // and therefore able to trigger a login process.
+  //  0=no login, 1=signin 1 pressed, 2=signin 2 pressed.
+  const [loginInProgress, setLoginInProgress] = useState(0);
   const burnsList = edition.burns;
 
   async function handleOnClickBuy(burn) {
@@ -51,7 +56,12 @@ export default function EditionScreen({ work, edition }) {
     return false;
   }
 
-  function renderPurchaseSummary() {
+  // TODO: make it better.
+  function hasWhitelist(edition) {
+    return edition.techdetails.match(/Whitelist Only/);
+  }
+
+  function renderPurchaseSummary(loginProgressId) {
     if (work.revealtimestamp) {
       return <></>;
     }
@@ -79,6 +89,29 @@ export default function EditionScreen({ work, edition }) {
           </Button>
         </div>
       </div>);
+    } else if (user?.id === undefined && hasWhitelist(edition)) {
+      return (<>
+        { loginInProgress === loginProgressId
+          ? <Login onDone={() => setLoginInProgress(0)} />
+          :
+          <div className={style.whitelistContainer}>
+            <div className={style.whitelistText}>
+              <Text>
+                {translation.edition.areYouInWL}
+              </Text>
+              <Text>
+                {translation.edition.pleaseSignin}
+              </Text>
+            </div>
+            <div>
+                <Button type="small"
+                        onClick={() => setLoginInProgress(loginProgressId)}>
+                  {translation.login}
+                </Button>
+            </div>
+          </div>
+        }
+      </>);
     } else {
       return <></>;
     }
@@ -162,7 +195,7 @@ export default function EditionScreen({ work, edition }) {
               </Text>
             </div>
             { renderRareness() }
-            { renderPurchaseSummary() }
+            { renderPurchaseSummary(1) }
             { renderProfile() }
           </div>
           <div className={style.containerTextDescription}>
@@ -199,7 +232,7 @@ export default function EditionScreen({ work, edition }) {
                 </Text>
               </div>
               { renderRareness() }
-              { renderPurchaseSummary() }
+              { renderPurchaseSummary(2) }
             </div>
             <div className={style.scrollable}>
               <div className={style.profileContainer}>

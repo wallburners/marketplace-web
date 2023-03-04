@@ -51,6 +51,10 @@ const app = {
     badEmail: "Your email does not seem correct.",
     warn: "Alert me",
   },
+  edition: {
+    areYouInWL: "On the Whitelist ?",
+    pleaseSignin: "Please sign in",
+  },
   whitelisted: "in whitelist",
   menu: [
     { url: "/about_en/", label: "About" },

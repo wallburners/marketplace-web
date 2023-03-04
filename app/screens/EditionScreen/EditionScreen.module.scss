@@ -67,11 +67,26 @@
   flex-direction: row;
   justify-content: space-between;
   margin: 10px 0;
+  gap: 5px;
   .available {
     display: flex;
     flex-direction: column;
     span:first-child {
-      font-weight: 600;
+      font-weight: bolder;
+    }
+  }
+}
+
+.whitelistContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 10px 0;
+  .whitelistText {
+    display: flex;
+    flex-direction: column;
+    span:first-child {
+      font-weight: bolder;
     }
   }
 }
