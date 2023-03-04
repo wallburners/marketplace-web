@@ -18,7 +18,6 @@ import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
 import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
-import { ModalCreateCollector } from "app/components/Menu/components";
 import Image from "next/image";
 
 export default function ProfileScreen() {
@@ -26,7 +25,6 @@ export default function ProfileScreen() {
   const [loaded, setLoaded] = useState(false);
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
-  const [showModalCreateCollector, setShowModalCreateCollector] = useState(false);
   const [showModalVerifyEmail, setShowModalVerifyEmail] = useState(false);
   const { isMetaMaskInstalled } = useMetaMask();
   const [error, setError] = useState();
@@ -60,19 +58,8 @@ export default function ProfileScreen() {
     await load();
   }
 
-  async function handleCollectorSaved() {
-    setShowModalCreateCollector(false);
-    await load();
-  }
-
   async function triggerEmailVerif() {
     setShowModalVerifyEmail(true);
-  }
-
-  function renderEmpty() {
-    return (<>{showModalCreateCollector &&
-      <ModalCreateCollector onClose={handleCollectorSaved} />
-    }</>);
   }
 
   function renderDescriptionAndSocial() {
@@ -187,9 +174,6 @@ export default function ProfileScreen() {
   return (
     <div className={style.container}>
       <Header mode="grey" />
-      {showModalCreateCollector && <ModalCreateCollector
-        onClose={() => setShowModalCreateCollector(false)}
-      />}
       {showModalVerifyEmail && <ModalSimpleAction
         title={translation.modalVerifyEmail.title}
         msgBefore={translation.modalVerifyEmail.before}
@@ -203,7 +187,6 @@ export default function ProfileScreen() {
           <Text>{error}</Text>
         </Modal>
       }
-      {renderEmpty()}
       {renderProfile()}
     </div>
   );
