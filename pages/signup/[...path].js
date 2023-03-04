@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Header } from "pagesComponents";
-import { Loader } from "app/components";
-import ModalCreateCollector from "app/components/Menu/components/ModalCreateCollector/ModalCreateCollector";
+import { Loader, ModalCreateCollector } from "app/components";
 import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import { userService } from "app/services";
