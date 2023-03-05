@@ -56,9 +56,8 @@ export default function EditionScreen({ work, edition }) {
     return false;
   }
 
-  // TODO: make it better.
   function hasWhitelist(edition) {
-    return edition.techdetails.match(/Whitelist Only/);
+    return edition.haswhitelist;
   }
 
   function renderPurchaseSummary(loginProgressId) {
