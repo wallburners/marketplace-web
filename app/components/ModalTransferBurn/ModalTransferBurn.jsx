@@ -15,7 +15,12 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
   );
 
   useEffect(() => {
-    setIOS(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream);
+    setIOS(
+      !window.MSStream && (
+        /iPad|iPhone|iPod/.test(navigator.userAgent)
+        || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
+      )
+    );
     if (!qrCodeData) {
       (async function () {
         try {
