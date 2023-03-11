@@ -3,9 +3,10 @@
 @import "_breakpoints.scss";
 
 html {
-  --pnft-highlight-text: 255, 138, 0;
-  --pnft-text: 255, 255, 255;
-  --pnft-background: 0, 0, 0;
+  --pnft-highlight-text: 100%, 50%, 0%;
+  --pnft-text: 100%, 100%, 100%;
+  --pnft-background: 0%, 0%, 0%;
+  --pnft-menu-background: 20%, 20%, 20%;
 }
 
 html.app, body.app {

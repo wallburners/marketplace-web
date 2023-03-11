@@ -6,13 +6,13 @@
 
   button {
     &[data-headlessui-state="open"] {
-      background: rgba(var(--pnft-text), 0.2);
+      background: rgb(var(--pnft-menu-background));
     }
     background: none;
     border: none;
   }
   div[role="menu"] {
-    background: rgba(var(--pnft-text), 0.2);
+    background: rgb(var(--pnft-menu-background));
     display:flex;
     flex-direction: column;
     position: absolute;
