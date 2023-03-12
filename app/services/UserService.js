@@ -24,6 +24,8 @@ class UserService {
     this.DUPLICATE_WALLET = "DUPLICATE_WALLET";
     this.UNKNOWN_EMAIL = "UNKNOWN_EMAIL";
     this.INVALID_TOKEN = "INVALID_TOKEN";
+    this.WALLET_ALREADY_SET = "WALLET_ALREADY_SET";
+    this.INVALID_PASSWORD = "INVALID_PASSWORD";
   }
 
   async getCurrentWalletAddress() {
@@ -200,6 +202,27 @@ class UserService {
       ) {
         throw Error(this.DUPLICATE_WALLET);
       }
+    }
+  }
+
+  async attachWalletWithLogin(email, password) {
+    try {
+      const { data: user } = await Api().patch(
+        Routes.URL_ATTACH_WALLET_WITH_LOGIN(),
+        { email, password },
+      );
+      return user;
+    } catch (err) {
+      if (err.response?.status === 409) {
+        if (err.response?.data?.[0]?.message?.match(/Address .* in use/)) {
+          throw Error(this.DUPLICATE_WALLET);
+        } else if (err.response?.data?.[0]?.message?.match(/already set/)) {
+          throw Error(this.WALLET_ALREADY_SET);
+        }
+      } else if (err.response?.status === 403) {
+        throw Error(this.INVALID_PASSWORD);
+      }
+      throw err
     }
   }
 

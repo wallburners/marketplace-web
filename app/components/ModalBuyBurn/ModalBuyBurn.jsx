@@ -22,7 +22,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const { user, setUser } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
-  const [collectorData, setCollectorData] = useState();
   const [loginData, setLoginData] = useState();
   const [collectorFormMode, setCollectorFormMode] =
     useState(CollectorFormMode.OFF);
@@ -185,44 +184,20 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     }
   }
 
-  async function handleOnCreateCollector(event) {
-    event.preventDefault();
-    try {
-      const collector = await userService.createCollector(collectorData);
-      if (collectorFormMode === CollectorFormMode.WALLET) {
-        localStorage.setItem(Constants.WB_USER, JSON.stringify(collector));
-        setUser(collector);
-        return handleBuyBurn();
+  async function onCreated() {
+    if (collectorFormMode === CollectorFormMode.WALLET) {
+      return handleBuyBurn();
+    } else {
+      if (burn.id) {
+        setClosable(true);
+        setTransactionStatus("ERROR");
+        setMessage(translation.modalBuyBurn.secondarySaleNotFiat);
       } else {
-        const user = await userService.loginWithPassword(
-          collectorData.email,
-          collectorData.password,
-        );
-        localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
-        setUser(user);
-        if (burn.id) {
-          setClosable(true);
-          setTransactionStatus("ERROR");
-          setMessage(translation.modalBuyBurn.secondarySaleNotFiat);
-        } else {
-          setCreditCardData('init');
-          setConfirmButtonDisabled(true);
-          setCollectorFormMode(CollectorFormMode.OFF);
-        }
-      }
-    } catch (error) {
-      console.error(error);
-      if (error.message === userService.DUPLICATE_EMAIL) {
-        setMessage(translation.message.emailAlreadyInUse);
-      } else {
-        setMessage(error.message);
+        setCreditCardData('init');
+        setConfirmButtonDisabled(true);
+        setCollectorFormMode(CollectorFormMode.OFF);
       }
     }
-  }
-
-  function onCollectorDataChange(data) {
-    setMessage("");
-    setCollectorData(data);
   }
 
   function renderCollectorForm() {
@@ -230,20 +205,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       ? translation.modalBuyBurn.createAccountAndConfirm
       : translation.modalBuyBurn.createAccount;
     return (
-      <form onSubmit={handleOnCreateCollector}>
-        <div className={style.containerCreateCollectorForm}>
-          <CreateCollectorForm onChange={onCollectorDataChange}
-            withPassword={collectorFormMode === CollectorFormMode.PASSWORD} />
-        </div>
-        { message &&
-          <div>
-            <Text color="red">{message}</Text>
-          </div>
-        }
-        <div className={style.containerButton}>
-          <Button type="large" submit>{confirmText}</Button>
-        </div>
-      </form>
+      <CreateCollectorForm onCreated={onCreated} buttonText={confirmText} />
     );
   }
 

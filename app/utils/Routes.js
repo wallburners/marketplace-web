@@ -27,6 +27,8 @@ export default {
   URL_CREATE_COLLECTOR: () => `${API_URL}/collector`,
   URL_EMAIL: () => `${API_URL}/email`,
   URL_ATTACH_WALLET: () => `${API_URL}/collector/attachwallet`,
+  URL_ATTACH_WALLET_WITH_LOGIN: () =>
+    `${API_URL}/collector/attachwalletwithlogin`,
   URL_GET_COLLECTOR: collectorId => `${API_URL}/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR: collectorId => `${API_URL}/collector/${collectorId}`,
   URL_UPDATE_COLLECTOR_SM: (collectorId, media) =>
