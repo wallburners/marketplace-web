@@ -253,7 +253,7 @@ A bientôt,`,
     lostPassword: "Mot de passe oublié ?",
   },
   loginComponent: {
-    noWalletDetected: url => `<p>Aucun Wallet detecté.</p><p>Merci de vous connecter avec votre compte ou <a href=${url}>d'installer Metamask</a></p>`,
+    noWalletDetected: url => `<p>Aucun Wallet detecté.</p><p>Merci de vous connecter avec votre email ou <a href=${url}>d'installer Metamask</a></p>`,
     signupText: "",
     signupLink: "Créer un compte.",
   },
