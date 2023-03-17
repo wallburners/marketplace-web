@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Constants } from "app/utils";
 import { Icon, Menu, Text } from "app/components";
 import { useEffect, useState } from "react";
+import getConfig from 'next/config';
 import useTranslation from "i18n";
 import { useSkin } from "app/context";
 
@@ -30,8 +31,20 @@ export default function Header({ mode = "" }) {
     }
   }, []);
 
-  const Logo = require(`app/assets/img/logo/${skin}.png`);
-  const LogoMobile = require(`app/assets/img/logo/${skin}_mobile.png`);
+  const { publicRuntimeConfig } = getConfig();
+  const env = publicRuntimeConfig.APP_ENV;
+  let Logo = require(`app/assets/img/logo/${skin}.png`);
+  try {
+    Logo = require(`app/assets/img/logo/${env}-${skin}.png`);
+  } catch (err) {
+    // Logo not redefined for environement.
+  }
+  let LogoMobile = require(`app/assets/img/logo/${skin}_mobile.png`);
+  try {
+    LogoMobile = require(`app/assets/img/logo/${env}-${skin}_mobile.png`);
+  } catch (err) {
+    // Logo not redefined for environement.
+  }
   const styleMode = {
     grey: style.grey,
     greyOnComputer: style.greyOnComputer,
