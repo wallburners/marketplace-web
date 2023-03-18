@@ -12,11 +12,13 @@ export default function LoginForm({ onChange, withEmail = true }) {
     email: "",
     password: "",
   });
-  const [valid, setValid] = useState(false);
 
   useEffect(() => {
+    // Empty values are OK.
+    const valid = ( Regexp.password.test(data.password))
+      && ( !withEmail || Regexp.email.test(data.email) );
     onChange({valid, ...data});
-  }, [valid, data]);
+  }, [data]);
 
   return (<>
     { showLostPassword &&
@@ -27,9 +29,9 @@ export default function LoginForm({ onChange, withEmail = true }) {
         { withEmail &&
           <InputText
             required
+            autoComplete="email"
             label={translation.email}
             regexp={Regexp.email}
-            onError={ (isError) => setValid(!isError && data.email !== "") }
             error={translation.message.formEmailInput}
             {...getInputProps("email")}
           />
@@ -39,9 +41,9 @@ export default function LoginForm({ onChange, withEmail = true }) {
         <InputText
           required
           type="password"
+          autoComplete="current-password"
           label={translation.password}
           regexp={Regexp.password}
-          onError={ (isError) => setValid(!isError && data.password !== "") }
           error={translation.message.formPasswordSize}
           {...getInputProps("password")}
         />

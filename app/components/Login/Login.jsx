@@ -32,17 +32,19 @@ export default function Login({ onDone }) {
 
   async function handleLogin() {
     setLoading(true);
-    if (loginForm && loginData.valid === true) {
-      try {
-        const user = await userService.loginWithPassword(
-          loginData.email,
-          loginData.password,
-        );
-        setUser(user);
-        onDone();
-        setLoginForm(false);
-      } catch (error) {
-        setLoginMessage(translation.message.invalidLogin);
+    if (loginForm) {
+      if (loginData.valid === true) {
+        try {
+          const user = await userService.loginWithPassword(
+            loginData.email,
+            loginData.password,
+          );
+          setUser(user);
+          onDone();
+          setLoginForm(false);
+        } catch (error) {
+          setLoginMessage(translation.message.invalidLogin);
+        }
       }
     } else {
       try {
@@ -51,7 +53,6 @@ export default function Login({ onDone }) {
         onDone();
       } catch (error) {
         if (error.message === userService.NO_COLLECTOR) {
-          console.log(userService.isWalletAuthentified());
           setShowModalCreateCollector(true);
         } else {
           console.log(
@@ -99,6 +100,7 @@ export default function Login({ onDone }) {
         : <></>
       }
       <div className={style.connexionContainer}>
+      <form onSubmit={handleLogin}>
         {loading ? (
           <Loader />
         ) : (
@@ -130,6 +132,7 @@ export default function Login({ onDone }) {
             </div>)}
           </>
         )}
+      </form>
       </div>
     </>
   );
