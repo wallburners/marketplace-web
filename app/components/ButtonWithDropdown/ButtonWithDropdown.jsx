@@ -21,7 +21,7 @@ function ButtonWithDropdown({ icon, label, items }) {
         <Menu.Items>
           {items.map((item) => (
             <Menu.Item key={item.label}>
-              <div><Text onClick={item.onClick}>{item.label}</Text></div>
+              <div onClick={item.onClick}><Text>{item.label}</Text></div>
             </Menu.Item>
           ))}
         </Menu.Items>
