@@ -143,7 +143,7 @@ const app = {
     installmmask: "install Metamask",
     connect2: " on this browser and click \"buy\" again.",
     hasAccount: "If you already have an account with us:",
-    signin: "Signin",
+    signin: "Connect",
     noWallet: "You don't have a crypto wallet ? ",
     signup: "Create an account to pay in Euros.",
     importantNote: "Important note:",
