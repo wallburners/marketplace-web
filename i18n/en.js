@@ -1,9 +1,11 @@
 const app = {
   cgv: "https://wallburners.art/cgu_fr",
+  iOSAppURL: "https://apps.apple.com/fr/app/wall-burners-reader/id1606913976?l=en",
+  androidAppURL: "https://play.google.com/store/apps/details?id=art.wallburners.view",
   artworks: "artwork(s)",
   theArtworks: "Artworks",
   gettingStarted: "",
-  login: "Sign in",
+  login: "Connect",
   logout: "Sign out",
   gallery: "Gallery",
   share: "Share",
@@ -53,7 +55,7 @@ const app = {
   },
   edition: {
     areYouInWL: "On the Whitelist ?",
-    pleaseSignin: "Please sign in",
+    pleaseSignin: "Please connect",
   },
   whitelisted: "in whitelist",
   menu: [
