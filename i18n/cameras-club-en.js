@@ -40,7 +40,7 @@ const app = {
     title: "Sell a collectible",
     amountLabel: "Set a sell price",
     description:
-      "<p>You set price in ETH without the gas fees. Once you put your Burn on sale any offer matching your price will be accepted.</p><p>99 Cameras will take a 5% transaction fee. You will thus only receive 95% of the sales price on your wallet.</p>",
+      "<p>You set price in ETH without the gas fees. Once you put your collectible on sale any offer matching your price will be accepted.</p><p>99 Cameras will take a 5% transaction fee. You will thus only receive 95% of the sales price on your wallet.</p>",
   },
   modalTransferBurn: {
     step1: "Download the 99 Cameras Club application on the ",
@@ -63,14 +63,14 @@ const app = {
     title: "Mint your collectible",
     success: "You successfully minted the collectible. Congratulations !",
   },
-  modalCreateCollector: {
+  createCollector: {
     noWalletText: "<p>Your account lets you manage Digital Collectibles without a Wallet.</p><p>Please note:<ul><li>You can connect a Wallet at any moment if you want to mint your Digital Collectibles as NFTs.</li><li><strong>Only validated email addresses are eligible to whitelists.</strong> You will soon receive an email with a link to validate your email address.</li></ul></p>",
   },
   modalShare: {
     emailSubject: artwork => `99 Cameras - ${artwork.name}`,
     emailBody: work => `Hello,
 
-I ran into this collectible by ${work.artists[0].name} on 99 Cameras (https://wallburners.art/work/${work.id}) and thought you might be interested.
+I ran into this collectible by ${work.artists[0].name} on 99 Cameras (https://mp.99cameras.club/work/${work.id}) and thought you might be interested.
 
 Cheers,`,
   },
