@@ -9,13 +9,13 @@ function ButtonWithDropdown({ icon, label, items }) {
   return (
     <div className={style.menuContainer}>
       <Menu>
-        <Menu.Button>
+        <Menu.Button className={style.label}>
           { icon
             ? <Icon name={icon} pointer />
-            : <Button>
+            : <>
                 <span className={style.label}>{label}</span>
                 <Icon name="chevron-down" size={16} />
-              </Button>
+              </>
           }
         </Menu.Button>
         <Menu.Items>
