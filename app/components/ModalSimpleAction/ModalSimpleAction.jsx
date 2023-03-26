@@ -49,7 +49,7 @@ export default function ModalSimpleAction({
             : <Text color="red">{error}</Text>
         }
       </div>
-      <div class={style.buttonContainer}>
+      <div className={style.buttonContainer}>
         { state === STATE.LOADING
           ? <Loader size={24} />
           : state === STATE.BEFORE
