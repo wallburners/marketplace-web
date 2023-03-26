@@ -20,6 +20,7 @@
   }
   div[role="menuitem"] {
     padding: 3px 10px;
+    white-space: nowrap;
   }
   div[data-headlessui-state="active"] {
     background: rgb(var(--pnft-text));
