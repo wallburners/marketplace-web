@@ -80,9 +80,9 @@ export default function EditionBloc({ right = false, work, edition }) {
   return (
     <div className={`${right && style.containerRight}`}>
       <div className={style.imageContainer}>
-        <ImageWithVisualizer src={edition.img} border="true">
+        <div className={style.imgWithBorder}>
           <img src={edition.img} />
-        </ImageWithVisualizer>
+        </div>
       </div>
       {renderInfo()}
     </div>

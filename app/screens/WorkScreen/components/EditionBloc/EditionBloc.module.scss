@@ -32,3 +32,12 @@
   }
 }
 
+.imgWithBorder {
+  img {
+    width: 100%;
+    height: auto;
+  }  
+  padding: 7%;
+  background-color: rgb(var(--pnft-text));
+  box-shadow: inset 0px 0px 20px 2px rgb(var(--pnft-background), 0.3);
+}
