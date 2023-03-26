@@ -32,8 +32,17 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
     if (fieldName === "timestamp") {
       return (a, b) => (a[fieldName] < b[fieldName] ? -order : order);
     } else {
-      // Cannot use Integer because wei can overflow it
-      return (a, b) => (a[fieldName].padStart(30, "0") < b[fieldName].padStart(30, "0") ? -order : order);
+      return (a, b) => {
+        // Not for sale always come last (cheapest or most expensive first)
+        if (a[fieldName] === undefined) {
+          return 1;
+        }
+        if (b[fieldName] === undefined) {
+          return -1;
+        }
+        // Cannot use Integer because wei can overflow it
+        return vA.padStart(30, "0") < vB.padStart(30, "0") ? -order : order;
+      };
     }
   }
 
