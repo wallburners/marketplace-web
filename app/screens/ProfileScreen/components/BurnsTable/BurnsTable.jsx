@@ -320,7 +320,9 @@ export default function BurnsTable() {
           {myburn.rank && (<>
             <div style={{display:"flex", gap:"10px"}}>
               <Text type="mute">N° {myburn.rank}</Text>
-              <Etherscan burn={myburn} />
+              <Etherscan
+                burn={{id:myburn.nftid, contractaddr: myburn.contractaddr}}
+              />
             </div>
           </>)}
         </div>
