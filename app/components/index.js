@@ -36,3 +36,4 @@ export {
   default as ModalCreateCollector
 } from "./ModalCreateCollector/ModalCreateCollector";
 export { default as Login } from "./Login/Login";
+export { default as Etherscan } from "./Etherscan/Etherscan";

@@ -3,6 +3,7 @@ import {
   ButtonWithDropdown,
   Container,
   Description,
+  Etherscan,
   Icon,
   Loader,
   Text,
@@ -316,7 +317,12 @@ export default function BurnsTable() {
         </div>
         <div className={style.infoContainer}>
           <Text linkTo={link}>{myburn.name}</Text>
-          {myburn.rank && <Text type="mute">N° {myburn.rank}</Text>}
+          {myburn.rank && (<>
+            <div style={{display:"flex", gap:"10px"}}>
+              <Text type="mute">N° {myburn.rank}</Text>
+              <Etherscan burn={myburn} />
+            </div>
+          </>)}
         </div>
       </div>
     );
