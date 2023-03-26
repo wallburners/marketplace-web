@@ -1,4 +1,6 @@
 const app = {
+  iOSAppURL: "https://apps.apple.com/gb/app/99-cameras-club-reader/id6446199709",
+  androidAppURL: "https://play.google.com/store/apps/details?id=club.ninetyninecameras.view",
   cgv: "https://99cameras.club/terms",
   artworks: "collectible(s)",
   theArtworks: "Collectibles",
@@ -24,7 +26,7 @@ const app = {
       Quantities, exclusive content & prices will be announced at the drop.</p>
       <p>Get early
       whitelist access on our
-      <a href='https://discord.gg/wallburners'>Discord</a> channel.</p>`,
+      <a href='https://discord.com/invite/rxmTFw4VWx'>Discord</a> channel.</p>`,
   },
   menu: [
     { url: "/en/edition/47", label: "Membership card" },
@@ -41,12 +43,9 @@ const app = {
       "<p>You set price in ETH without the gas fees. Once you put your Burn on sale any offer matching your price will be accepted.</p><p>99 Cameras will take a 5% transaction fee. You will thus only receive 95% of the sales price on your wallet.</p>",
   },
   modalTransferBurn: {
-    step: "Step",
-    step1: "Download the 99 Cameras application on the Apple Store",
-    step2: "Open the QR code scanner in the application",
-    step3: "Scan this QR code",
-    ifAppInstalled: "Requires 99 Cameras Reader application",
-    appNotInstalled: "Application 99 Cameras not installed. Please install.",
+    step1: "Download the 99 Cameras Club application on the ",
+    ifAppInstalled: "Requires the 99 Cameras Club application",
+    appNotInstalled: "The 99 Cameras Club application is not installed. You can install it from the ",
   },
   modalStopSellBurn: {
     title: "Do you wish to stop your sale ?",
@@ -77,8 +76,7 @@ Cheers,`,
   },
   profileBurnTable: {
     preamble: {
-      afterIcon: "menu and scan the QRcode with the Personal NFT application available ",
-      iOSAppURL: "https://apps.apple.com/fr/app/personal-nft-reader/id1626551399?l=en",
+      afterIcon: "menu and scan the QRcode with the 99 Cameras Club application available ",
     },
     noBurns: "You do not have any collectible",
     noBurnsButton: "Buy a collectible",

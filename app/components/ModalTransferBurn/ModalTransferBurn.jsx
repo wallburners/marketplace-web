@@ -10,9 +10,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
   const [error, setError] = useState();
   const translation = useTranslation();
   const [isIOS, setIOS] = useState(false);
-  const [msg, setMsg] = useState(
-    transferPage ? translation.modalTransferBurn.appNotInstalled : null
-  );
+  const [notInstalled, setNotInstalled] = useState(transferPage);
 
   useEffect(() => {
     setIOS(
@@ -67,60 +65,85 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
     : translation.modalTransferBurn.transferToAnyDevice;
 
   return (<>
-    { msg && (
-      <Modal title={msg} onClose={() => setMsg(null)} />
-    )}
-    { msg === null && (<Modal onClose={handleOnClose} title={title}>
-      <div className={style.container}>
-        { isIOS && qrCodeData && (
-          <div className={style.transferToThisDevice}>
-            <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
-            <div>
-              <Button onClick={handleTransferButton} >
-                <Text>
-                  {translation.modalTransferBurn.transferToThisDevice}
-                </Text>
-              </Button>
-            </div>
+    { notInstalled
+      ? (<Modal closable={false}>
+        <div>
+          <Text>{translation.modalTransferBurn.appNotInstalled}</Text>
+          <Text color="orange" linkTo={translation.iOSAppURL}>
+            {translation.modalTransferBurn.appleStore}
+          </Text>
+          <Text>{translation.modalTransferBurn.or}</Text>
+          <Text color="orange" linkTo={translation.androidAppURL}>
+            {translation.modalTransferBurn.playStore}
+          </Text>
+          <Text>.</Text>
+          <div>
+            <Button type="small" onClick={() => setNotInstalled(false)}>
+              {translation.button.close}
+            </Button>
           </div>
-        )}
-        <div className={style.containerLeft}>
+        </div>
+      </Modal>)
+      : (<Modal onClose={handleOnClose} title={title}>
+        <div className={style.container}>
           { isIOS && qrCodeData && (
-            <div className={style.centerContainer}>
-              <Text>{translation.modalTransferBurn.ifAppNotInstalled}</Text>
-              <Text type="h4">{translation.modalTransferBurn.transferToAnotherDevice}</Text>
+            <div className={style.transferToThisDevice}>
+              <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
+              <div>
+                <Button onClick={handleTransferButton} >
+                  <Text>
+                    {translation.modalTransferBurn.transferToThisDevice}
+                  </Text>
+                </Button>
+              </div>
             </div>
           )}
-          <div>
-            <Text type="h5">{translation.modalTransferBurn.step} 1</Text>
+          <div className={style.containerLeft}>
+            { isIOS && qrCodeData && (
+              <div className={style.centerContainer}>
+                <Text>{translation.modalTransferBurn.ifAppNotInstalled}</Text>
+                <Text type="h4">{translation.modalTransferBurn.transferToAnotherDevice}</Text>
+              </div>
+            )}
             <div>
-              <Text>{translation.modalTransferBurn.step1}</Text>
+              <Text type="h5">{translation.modalTransferBurn.step} 1</Text>
+              <div>
+                <Text>{translation.modalTransferBurn.step1}</Text>
+                <Text color="orange" linkTo={translation.iOSAppURL}>
+                  {translation.modalTransferBurn.appleStore}
+                </Text>
+                <Text>{translation.modalTransferBurn.or}</Text>
+                <Text color="orange" linkTo={translation.androidAppURL}>
+                  {translation.modalTransferBurn.playStore}
+                </Text>
+                <Text>.</Text>
+              </div>
+            </div>
+            <div>
+              <Text type="h5">{translation.modalTransferBurn.step} 2</Text>
+              <div>
+                <Text>{translation.modalTransferBurn.step2}</Text>
+              </div>
+            </div>
+            <div>
+              <Text type="h5">{translation.modalTransferBurn.step} 3</Text>
+              <div>
+                <Text>{translation.modalTransferBurn.step3}</Text>
+              </div>
             </div>
           </div>
-          <div>
-            <Text type="h5">{translation.modalTransferBurn.step} 2</Text>
-            <div>
-              <Text>{translation.modalTransferBurn.step2}</Text>
-            </div>
-          </div>
-          <div>
-            <Text type="h5">{translation.modalTransferBurn.step} 3</Text>
-            <div>
-              <Text>{translation.modalTransferBurn.step3}</Text>
-            </div>
+          <div className={style.containerRight}>
+            {!error && !qrCodeData && <Loader size={48} />}
+            {error && <Text type="small">{error}</Text>}
+            {qrCodeData && (
+              <img
+                className={style.image}
+                src={`${Routes.API_URL()}/qr?d=${encodeURIComponent(qrCodeData)}&s=256`}
+              />
+            )}
           </div>
         </div>
-        <div className={style.containerRight}>
-          {!error && !qrCodeData && <Loader size={48} />}
-          {error && <Text type="small">{error}</Text>}
-          {qrCodeData && (
-            <img
-              className={style.image}
-              src={`${Routes.API_URL()}/qr?d=${encodeURIComponent(qrCodeData)}&s=256`}
-            />
-          )}
-        </div>
-      </div>
-    </Modal>)}
+      </Modal>)
+    }
   </>);
 }

@@ -154,15 +154,16 @@ export default function BurnsTable() {
         <Text type="small">
           {translation.profileBurnTable.preamble.afterIcon}
         </Text>
-        <Text type="small" color="orange"
-              linkTo={translation.profileBurnTable.preamble.iOSAppURL}>
+        <Text type="small" color="orange" linkTo={translation.iOSAppURL}>
           {translation.profileBurnTable.preamble.iOSAppText}
         </Text>
-        <Text type="small"
-              linkTo={translation.profileBurnTable.preamble.androidAppURL}>
+        <Text type="small">
+          {translation.profileBurnTable.preamble.betweenPlatforms}
+        </Text>
+        <Text type="small" color="orange" linkTo={translation.androidAppURL}>
           {translation.profileBurnTable.preamble.androidAppText}
         </Text>
-        <Text type="small">{translation.profileBurnTable.preamble.end}</Text>
+        <Text type="small">.</Text>
       </>);
     }
   }
