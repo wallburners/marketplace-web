@@ -16,6 +16,7 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
 
   const [activeWork, setActiveWork] = useState();
   const [works, setWorks] = useState(_works);
+  const mapNeeded = works.works.some((w) => w.lat && w.long);
   const [display, setDisplay] = useState({
     type: DISPLAY.LIST,
     scroll: 0,
@@ -111,14 +112,16 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
             </div>
           </div>
         </div>
-        <div className={`${style.mapContainer} ${display.type === DISPLAY.MAP ? style.selected : ""}`}>
-          <Map works={works} activeWork={activeWork} />
-        </div>
-        <div className={style.switchButtonContainer}>
-          <Button onClick={handleOnClickSwitchButton} type="large">
-            {translation.explorer[display.type === DISPLAY.MAP ? "switchList" : "switchMap"]}
-          </Button>
-        </div>
+        { mapNeeded && (<>
+          <div className={`${style.mapContainer} ${display.type === DISPLAY.MAP ? style.selected : ""}`}>
+            <Map works={works} activeWork={activeWork} />
+          </div>
+          <div className={style.switchButtonContainer}>
+            <Button onClick={handleOnClickSwitchButton} type="large">
+              {translation.explorer[display.type === DISPLAY.MAP ? "switchList" : "switchMap"]}
+            </Button>
+          </div>
+        </>)}
       </div>
     </div>
   );
