@@ -321,6 +321,7 @@ Cheers,`,
   country: "Country",
   phone: "Phone",
   total: "Total",
+  seeItOnEtherscan: "See your NFT on Etherscan: ",
 };
 
 export default app;

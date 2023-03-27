@@ -1,4 +1,4 @@
-import { Button, Loader, Modal, Text } from "app/components";
+import { Button, Etherscan, Loader, Modal, Text } from "app/components";
 import style from "./ModalMint.module.scss";
 import { burnService } from "app/services";
 import Image from "next/image";
@@ -129,6 +129,15 @@ export default function ModalMint({ myburn, onClose, onSuccess }) {
         <div className={style.containerTextAndLoader}>
           <Text>{translation.modalMint.success}</Text>
         </div>
+        { receipt?.events?.Transfer?.returnValues?.tokenId &&
+          <div className={style.containerTextAndLoader}>
+            <Text>{translation.seeItOnEtherscan}</Text>
+            <Etherscan burn={{
+              contractaddr: receipt.events.Transfer.address,
+              id: receipt.events.Transfer.returnValues.tokenId,
+            }} />
+          </div>
+        }
         <div className={style.containerButtonSuccess}>
           <Button type="small" onClick={() => onSuccess(myburn)}>
             {translation.button.close}

@@ -319,6 +319,7 @@ A bientôt,`,
   country: "Pays",
   phone: "Téléphone",
   total: "Total",
+  seeItOnEtherscan: "Voir votre NFT sur Etherscan: ",
 };
 
 export default app;

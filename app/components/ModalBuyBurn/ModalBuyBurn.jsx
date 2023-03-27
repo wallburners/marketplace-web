@@ -1,4 +1,4 @@
-import { Button, Loader, Modal, Text } from "app/components";
+import { Button, Etherscan, Loader, Modal, Text } from "app/components";
 import style from "./ModalBuyBurn.module.scss";
 import creditCardStyle from "./CreditCardStyle.js";
 import { burnService, userService } from "app/services";
@@ -45,7 +45,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     (async () => {
       console.debug(user);
       if (user && Object.keys(user).length !== 0) {
-        if (!user.ethAddr) {
+        if (!userService.isWalletAuthentified()) {
           if (burn.id) {
             setClosable(true);
             setTransactionStatus("ERROR");
@@ -452,6 +452,15 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     return (
       <div>
         <Text>{translation.modalBuyBurn.success}</Text>
+        { receipt?.events?.Transfer?.returnValues?.tokenId && (
+          <div>
+            <Text>{translation.seeItOnEtherscan} </Text>
+            <Etherscan burn={{
+              contractaddr: receipt.events.Transfer.address,
+              id: receipt.events.Transfer.returnValues.tokenId,
+            }} />
+          </div>
+        )}
         <div className={style.containerButtonSuccess}>
           <Button type="small" onClick={() => onSuccess(burn)}>
             {translation.button.close}
