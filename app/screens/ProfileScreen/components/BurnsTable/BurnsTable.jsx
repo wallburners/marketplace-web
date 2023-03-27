@@ -343,7 +343,7 @@ export default function BurnsTable() {
         onClick: () => setModalSellBurnData({ myburn }),
       });
     }
-    if (!myburn.nftid && user.ethAddr) {
+    if (!myburn.nftid && userService.isWalletAuthentified()) {
       items.push({
         label: translation.mint,
         onClick: () => setModalMintData(myburn),
