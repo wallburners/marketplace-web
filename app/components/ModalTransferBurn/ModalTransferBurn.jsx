@@ -15,7 +15,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
   useEffect(() => {
     setIOS(
       !window.MSStream && (
-        /iPad|iPhone|iPod/.test(navigator.userAgent)
+        /iPad|iPhone|iPod|Android/.test(navigator.userAgent)
         || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
       )
     );
