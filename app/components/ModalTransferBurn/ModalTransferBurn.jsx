@@ -46,7 +46,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
   }
 
   function universalLink(qrCodeData) {
-    return `${location.protocol}//xfer.${location.host}/transfer/${encodeURIComponent(qrCodeData)}`;
+    return `${location.protocol}//xfer.${location.host.replace('xfer', '')}/transfer/${encodeURIComponent(qrCodeData)}`;
   }
 
   function handleTransferButton() {
