@@ -278,35 +278,38 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     event.preventDefault();
     try {
       setTransactionStatus("RUNNING");
-      const tokenResult = await creditCardData.squareCard.tokenize();
-      if (tokenResult.status !== 'OK') {
-        let msg = `Tokenization failed-status: ${tokenResult.status}`;
-        if (tokenResult.errors) {
-          msg += ` and errors: ${JSON.stringify(tokenResult.errors)}`;
+      const { eurocentprice } = creditCardData.creditCardBuyPrep;
+      const purchaseAndCardInfo = {
+        eurocentprice,
+        purchasetoken: creditCardData.creditCardBuyPrep.purchasetoken,
+      };
+      if (creditCardData.squareCard) {
+        //  A true purchase where the user entered his/her credit card.
+        const tokenResult = await creditCardData.squareCard.tokenize();
+        if (tokenResult.status !== 'OK') {
+          let msg = `Tokenization failed-status: ${tokenResult.status}`;
+          if (tokenResult.errors) {
+            msg += ` and errors: ${JSON.stringify(tokenResult.errors)}`;
+          }
+          console.error(msg);
+          handleError(new Error(translation.modalBuyBurn.squareTokenizeError));
+        } else {
+          const verificationDetails = {
+            amount: (eurocentprice / 100).toString(),
+            billingContact: {},
+            currencyCode: 'EUR',
+            intent: 'CHARGE',
+          };
+          const verif = await creditCardData.paymentsApi.verifyBuyer(
+            tokenResult.token,
+            verificationDetails,
+          );
+          purchaseAndCardInfo.sourceid = tokenResult.token;
+          purchaseAndCardInfo.verificationtoken = verif.token;
         }
-        console.error(msg);
-        handleError(new Error(translation.modalBuyBurn.squareTokenizeError));
-      } else {
-        const { eurocentprice } = creditCardData.creditCardBuyPrep;
-        const verificationDetails = {
-          amount: (eurocentprice / 100).toString(),
-          billingContact: {},
-          currencyCode: 'EUR',
-          intent: 'CHARGE',
-        };
-        const verif = await creditCardData.paymentsApi.verifyBuyer(
-          tokenResult.token,
-          verificationDetails,
-        );
-        const purchaseAndCardInfo = {
-          sourceid : tokenResult.token,
-          eurocentprice,
-          purchasetoken: creditCardData.creditCardBuyPrep.purchasetoken,
-          verificationtoken: verif.token,
-        };
-        await burnService.completeCreditCardBuy(purchaseAndCardInfo);
-        setTransactionStatus("SUCCESS");
       }
+      await burnService.completeCreditCardBuy(purchaseAndCardInfo);
+      setTransactionStatus("SUCCESS");
     } catch (error) {
       handleError(error);
     }
@@ -344,6 +347,11 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
               setPricetag(ccBuy.pricetag);
             }
             setWhitelisted(ccBuy.whitelisted);
+            if (ccBuy.eurocentprice === 0) {
+              setConfirmButtonDisabled(false);
+              setCreditCardData({ creditCardBuyPrep: ccBuy });
+              return;
+            }
             const paymentsApi = window.Square.payments(
               ccBuy.applicationid,
               ccBuy.locationid,
