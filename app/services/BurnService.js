@@ -141,18 +141,8 @@ class BurnService {
 
   async transfer(editionId, rank, nftId) {
     const response = await Api().put(Routes.URL_TRANSFER_BURN(editionId, rank));
-    let signed = '';
-    if (nftId) {
-      const account = await userService.getCurrentWalletAddress();
-      if (account) {
-        signed = await Web3.eth.personal.sign(
-          response.data.hostnonce,
-          account,
-          "",
-        );
-      }
-    }
-    return response.data.hostnonce + "-" + signed;
+    // Final dash used to separate from wallet signature.
+    return response.data.hostnonce + "-";
   }
 
   async removeAssociatedDevice(editionId, rank) {
