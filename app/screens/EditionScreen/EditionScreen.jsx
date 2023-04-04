@@ -17,7 +17,6 @@ import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
-import { Web3 } from "app/utils";
 
 const BREAKPOINT_LG = 900;
 
@@ -67,9 +66,10 @@ export default function EditionScreen({ work, edition }) {
     const onSaleBurns = burnsList.filter(
       (b) => b.status === burnService.BURN_STATUS.forSale && ! mine(b),
     );
-    const [sellBurn] = onSaleBurns.sort(
-      (a, b) => Web3.utils.toBN(a.price).sub(Web3.utils.toBN(b.price)),
-    );
+    const [sellBurn] = onSaleBurns.sort((a, b) => {
+      const diff = BigInt(a.price) - BigInt(b.price);
+      return diff === 0n ? 0 : ( diff > 0n ? 1 : -1 );
+    });
     if (edition.left > 0 && sellBurn) {
       const buyText = sellBurn.id ? translation.buy : translation.mint;
       return (<div className={style.purchaseSummary}>
