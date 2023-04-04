@@ -13,32 +13,34 @@ export async function getServerSideProps({ params: { path } }) {
 
 export default function Signup({ finalPath }) {
   const router = useRouter();
-  const { setUser } = useAuth();
+  const { user, setUser } = useAuth();
   const { isMetaMaskInstalled } = useMetaMask();
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
-    userService.login().then((user) => {
-      if (user?.id) {
-        setUser(user);
-        router.push(finalPath);
-      } else {
-        setLoading(false);
-      }
-    }).catch((err) => {
-      if (err.message === userService.NO_COLLECTOR) {
-        setLoading(false);
-      } else {
-        console.log(err);
-        setLoading(false);
-      }
-    });
-  }, []);
+    if (user?.id === undefined) {
+      userService.login().then((_user) => {
+        if (_user?.id) {
+          setUser(_user);
+          router.push(finalPath);
+        } else {
+          setLoading(false);
+        }
+      }).catch((err) => {
+        if (err.message === userService.NO_COLLECTOR) {
+          setLoading(false);
+        } else {
+          console.log(err);
+          setLoading(false);
+        }
+      });
+    }
+  }, [user, setUser, router, finalPath]);
 
   return (<>
     <Header title="signup" />
     { loading
-      ? <Loader size="100%"/>
+      ? <Loader size="100px"/>
       : <ModalCreateCollector onClose={() => router.push(finalPath)} />
     }
   </>);

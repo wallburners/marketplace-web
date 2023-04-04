@@ -14,7 +14,7 @@ export default function Wallburners({ Component, pageProps, wbr }) {
 
   useEffect(() => {
     document.getElementById("__next").className = wbr.skin;
-  }, []);
+  }, [wbr.skin]);
 
   return (
     <SkinContext.Provider value={wbr.skin}>
