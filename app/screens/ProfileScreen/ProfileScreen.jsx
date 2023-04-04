@@ -123,7 +123,7 @@ export default function ProfileScreen() {
                       {Utils.truncate(user.email, 30)}
                       { user.emailvalid
                         ? <Icon name="check" />
-                        : <Icon name="unsafe-icon" pointer="true"
+                        : <Icon name="unsafe" pointer="true"
                                 onClick={triggerEmailVerif}/>
                       }
                     </Text>

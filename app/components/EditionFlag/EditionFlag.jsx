@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Text } from "app/components";
 import PropTypes from "prop-types";
-import Burn from "app/assets/img/rareness/burn.svg";
-import PNFT from "app/assets/img/rareness/pnft.svg";
+import Burn from "app/assets/img/rareness/burn.svg?url";
+import PNFT from "app/assets/img/rareness/pnft.svg?url";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 import { useSkin } from "app/context";
