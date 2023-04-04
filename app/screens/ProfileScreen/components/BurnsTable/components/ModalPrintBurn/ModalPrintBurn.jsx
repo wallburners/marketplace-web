@@ -343,7 +343,6 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>
-          {
           <div className={style.containerImage}>
             <Image src={myburn.img} layout="responsive" width={200} height={200} objectFit="contain" />
           </div>
