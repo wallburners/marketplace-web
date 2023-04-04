@@ -343,7 +343,7 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
       {renderIdle()}
       {transactionStatus !== "IDLE" && (
         <div className={style.containerStatus}>
-          {/*<Lottie loop animationData={lottieJson} play className={style.lottie} />*/}
+          {
           <div className={style.containerImage}>
             <Image src={myburn.img} layout="responsive" width={200} height={200} objectFit="contain" />
           </div>
