@@ -11,7 +11,6 @@ import { useAuth } from "app/context";
 import useTranslation from "i18n";
 import { burnService } from "app/services";
 import Link from "next/link";
-import { Web3 } from "app/utils";
 
 export default function BurnBloc({ burn, onClickBuy }) {
   const { user } = useAuth();

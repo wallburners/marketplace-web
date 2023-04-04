@@ -4,7 +4,6 @@ import { useState } from "react";
 import style from "./ModalSellBurn.module.scss";
 import { burnService } from "app/services";
 import useTranslation from "i18n";
-import { Web3 } from "app/utils";
 
 export default function ModalSellBurn({ myburn, onSuccess, onClose }) {
   const [data, setData] = useState({});
@@ -40,10 +39,7 @@ export default function ModalSellBurn({ myburn, onSuccess, onClose }) {
             <div className={style.sellFormContainer}>
               <SellBurnForm
                 initialState={{
-                  amount: Web3.utils.fromWei(
-                    myburn.price?.toString() || "",
-                    "ether",
-                  ),
+                  amount: ((myburn.price ?? 0) / 1e18).toString(),
                 }}
                 onChange={setData}
                 onError={setFormIsOnError}

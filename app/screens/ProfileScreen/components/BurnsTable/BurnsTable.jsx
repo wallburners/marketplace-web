@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
-import { Utils, Web3 } from "app/utils";
+import { Utils } from "app/utils";
 import { useAuth } from "app/context";
 import {
   BurnShowowner,
