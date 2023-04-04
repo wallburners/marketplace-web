@@ -4,7 +4,7 @@ import useTranslation from "i18n";
 import style from "./ModalPrintBurn.module.scss";
 import Image from "next/image";
 import { burnService } from "app/services";
-import { Constants, Web3 } from "app/utils";
+import { Constants } from "app/utils";
 import { AddressForm } from "app/forms";
 import { useAuth } from "app/context";
 
@@ -39,6 +39,7 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
     setClosable(false);
     try {
       setTransactionStatus("PENDING");
+      const Web3 = (await import('app/utils/Web3')).default;
       Web3.eth
         .sendTransaction({
           from: user.ethAddr,
@@ -116,7 +117,7 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
   }
 
   function computeFormatText(format) {
-    return `${format.width}x${format.height} : ${Web3.utils.fromWei(format.price?.toString() || "", "ether")} ETH`;
+    return `${format.width}x${format.height} : ${format.price / 1e18} ETH`;
   }
 
   function handleOnChangeFormat(name, formatId) {
@@ -252,7 +253,7 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
               <Text>N°{myburn.rank}</Text>
             </div>
             {mode === MODES.SUMMARY && (
-              <Text type="h2">{Web3.utils.fromWei(data.format.price?.toString() || "", "ether")} ETH</Text>
+              <Text type="h2">{data.format.price / 1e18} ETH</Text>
             )}
           </div>
           {renderForm()}

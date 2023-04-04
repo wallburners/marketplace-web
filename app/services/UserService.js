@@ -1,4 +1,4 @@
-import { Api, Constants, Routes, Web3 } from "app/utils";
+import { Api, Constants, Routes } from "app/utils";
 import Cookies from "universal-cookie";
 import { userService } from "./index";
 
@@ -37,6 +37,7 @@ class UserService {
         method: 'wallet_switchEthereumChain',
         params: [{ chainId: wishedChainId }],
       });
+      const Web3 = (await import('app/utils/Web3')).default;
       await Web3.eth.requestAccounts();
       let accounts = await Web3.eth.getAccounts();
       console.log(`Available accounts: ${accounts}`);
@@ -135,6 +136,7 @@ class UserService {
           error.response.headers[Constants.HEADER_AUTHENTICATE];
         const bearerStart = 'Bearer realm="wbr", challenge="';
         const challenge = authenticateHdr.slice(bearerStart.length, -1);
+        const Web3 = (await import('app/utils/Web3')).default;
         const signed = await Web3.eth.personal.sign(challenge, account, "");
         const token = `Bearer wbr.${challenge}.${signed}`;
         localStorage.setItem(Constants.WB_AUTH_TOKEN, token);
@@ -189,6 +191,7 @@ class UserService {
     if (!account) {
       throw new Error(this.NO_METAMASK);
     }
+    const Web3 = (await import('app/utils/Web3')).default;
     const signature = await Web3.eth.personal.sign(challenge, account, "");
     try {
       const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET(), {

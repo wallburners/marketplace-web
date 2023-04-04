@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Constants, Web3, Routes } from "app/utils";
+import { Constants, Routes } from "app/utils";
 import { userService } from "app/services";
 import Cookies from "universal-cookie";
 
@@ -30,6 +30,7 @@ instance.interceptors.response.use(
           error.response.headers[Constants.HEADER_AUTHENTICATE];
         let bearerStart = 'Bearer realm="wbr", challenge="';
         let challenge = authenticateHdr.slice(bearerStart.length, -1);
+        const Web3 = (await import('app/utils/Web3')).default;
         let signed = await Web3.eth.personal.sign(challenge, account, "");
         let token = `Bearer wbr.${challenge}.${signed}`;
         localStorage.setItem(Constants.WB_AUTH_TOKEN, token);

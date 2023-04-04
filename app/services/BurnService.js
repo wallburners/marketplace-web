@@ -1,4 +1,4 @@
-import { Api, Constants, Routes, Web3 } from "app/utils";
+import { Api, Constants, Routes } from "app/utils";
 import { userService } from "app/services";
 import WB from "../Wallburners.json";
 
@@ -13,6 +13,7 @@ class BurnService {
       const buyer = await userService.getCurrentWalletAddress();
       const response = await Api().get(Routes.URL_BURN_MINT(editionId, rank));
       const { params, contractaddr } = response.data;
+      const Web3 = (await import('app/utils/Web3')).default;
       const contract = new Web3.eth.Contract(WB.abi, contractaddr);
       const call = contract.methods.buyAtPrice(...params);
       const gasEstimate = await call.estimateGas({
@@ -73,6 +74,7 @@ class BurnService {
         params,
         contractaddr,
       } = response.data;
+      const Web3 = (await import('app/utils/Web3')).default;
       let contract = new Web3.eth.Contract(WB.abi, contractaddr);
       const buyCall = contract.methods.buyAtPrice(...params);
       const gasEstimate = await buyCall.estimateGas({
@@ -99,6 +101,7 @@ class BurnService {
       } = await Api().get(
         Routes.URL_UNREVEALED_BURN_PURCHASE_TOKEN(workId),
       );
+      const Web3 = (await import('app/utils/Web3')).default;
       const contract = new Web3.eth.Contract(WB.abi, contractaddr);
       const buyCall = contract.methods.buyAtPrice(...params);
       const gasEstimate = await buyCall.estimateGas({
@@ -119,9 +122,10 @@ class BurnService {
 
   async putOnSale(editionId, burnRank, price) {
     try {
-      let response = await Api().put(Routes.URL_BURN_PUT_ON_SALE(editionId, burnRank), {
-        price: Web3.utils.toWei(price.toString(), "ether"),
-      });
+      let response = await Api().put(
+        Routes.URL_BURN_PUT_ON_SALE(editionId, burnRank),
+        { price: price / 1e18 },
+      );
       return response.data?.price;
     } catch (error) {
       console.error("Can't put on sale", error);
