@@ -5,7 +5,7 @@ function getSkin(
 ) {
   const result = [
     { re: /99cameras\.club/, skin: 'cameras-club' },
-    { re: /personalnft\.io/, skin: 'personalnft-io' },
+    { re: /personalnft\.io/, skin: 'pnft-io' },
     { re: /moonspace\.io/, skin: 'moonspace-io' },
   ].find(({re}) => host.match(re));
   return result?.skin ?? 'wallburners-art';
