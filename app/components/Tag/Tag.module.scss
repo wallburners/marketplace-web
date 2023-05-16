@@ -1,21 +1,14 @@
 @import "app/assets/style/variables";
 
-.pnft-io.tag > a {
-  color: #0f0;
-  &:hover {
-    color: #0f0;
-  }
-}
-
 // Generic styles
-.tag, .tag * {
+.tag, .tag a {
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
-  color: $burn-50;
+  color: rgb(var(--pnft-highlight-text));
   white-space: nowrap;
   display: inline-block;
   &:hover {
-    color: $burn-50;
+    color: rgb(var(--pnft-highlight-text));
     text-decoration: underline !important;
   }
 }
