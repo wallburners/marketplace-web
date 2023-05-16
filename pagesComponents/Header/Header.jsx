@@ -18,10 +18,17 @@ const ANALYTICS_ID = {
   'cameras-club': "G-15MFFBC818",
 };
 
+const SITE_NAME = {
+  default: "Wallburners",
+  'cameras-club': "99 cameras club",
+  'moonspace-io': "Moonspace",
+};
+
 export default function Header(context) {
   const skin = useSkin();
   const favicon = SKIN_FAVICON[skin] ?? SKIN_FAVICON.default;
   const analytics = ANALYTICS_ID[skin] ?? ANALYTICS_ID.default;
+  const siteName = SITE_NAME[skin] ?? SITE_NAME.default;
   const { title, description, imageUrl, pageUrl } = context;
   const { publicRuntimeConfig } = getConfig();
   const sqEnv = publicRuntimeConfig.APP_ENV === 'PROD' ? '' : 'sandbox.';
@@ -35,7 +42,7 @@ export default function Header(context) {
       <meta property="og:image" content={imageUrl} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:description" content={description} />
-      <meta property="og:site_name" content="Wallburners" />
+      <meta property="og:site_name" content={siteName} />
       <link rel="shortcut icon" href={favicon.web} type="image/x-icon" />
       <link rel="apple-touch-icon" sizes="152x152" href={favicon.apple} />
       <script async

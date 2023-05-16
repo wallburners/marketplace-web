@@ -3,13 +3,12 @@ import { translation } from "i18n";
 function getSkin(
   host = globalThis?.window?.location?.host ?? 'wallburners.art',
 ) {
-  if (host.match(/99cameras\.club/)) {
-    return 'cameras-club';
-  }
-  if (host.match(/personalnft\.io/)) {
-    return 'pnft-io';
-  }
-  return 'wallburners-art';
+  const result = [
+    { re: /99cameras\.club/, skin: 'cameras-club' },
+    { re: /personalnft\.io/, skin: 'personalnft-io' },
+    { re: /moonspace\.io/, skin: 'moonspace-io' },
+  ].find(({re}) => host.match(re));
+  return result?.skin ?? 'wallburners-art';
 }
 
 /**
@@ -32,7 +31,7 @@ function redirectToDomain(dataDNS, host) {
     targetDNS = [[prefix, cleanDomain].join('.'), port].join(':');
   } else if (['int', 'pp'].includes(prefix)) {
     targetDNS = [prefix, cleanDomain].join('.');
-  } else if (cleanDomain === '99cameras.club') {
+  } else if (['99cameras.club', 'moonspace.io'].includes(cleanDomain)) {
     targetDNS = ['mp', cleanDomain].join('.');
   } else {
     targetDNS = cleanDomain;

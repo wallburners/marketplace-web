@@ -1,7 +1,7 @@
 const app = {
-  cgv: "https://wallburners.art/cgu_fr",
-  iOSAppURL: "https://apps.apple.com/fr/app/wall-burners-reader/id1606913976?l=fr",
-  androidAppURL: "https://play.google.com/store/apps/details?id=art.wallburners.view&hl=fr",
+  cgv: "https://DEFINE_ME",
+  iOSAppURL: "https://apps.apple.com/fr/app/DEFINE_ME",
+  androidAppURL: "https://play.google.com/store/apps/details?id=DEFINE_ME",
   artworks: "oeuvre(s)",
   gettingStarted: "",
   login: "Se connecter",
@@ -24,8 +24,8 @@ const app = {
   sell: "Vendre",
   burnAvailable: c => "disponible" + (c > 1 ? "s" : ""),
   burnNotAvailable: "Indisponible",
-  burnsList: "Burn(s)",
-  burnCount: c => "burn" + (c > 1 ? "s" : ""),
+  burnsList: "Collectibles(s)",
+  burnCount: c => "collectible" + (c > 1 ? "s" : ""),
   backToWork: "Retourner à l'oeuvre",
   seeBurnsList: "Voir tout le contenu",
   whitelistPrice: "Prix whitelist",
@@ -43,9 +43,9 @@ const app = {
     days: "jours",
     hours: "heures",
     minutes: "minutes",
-    description: `<p>Ces Burns ne sont pas encore en vente.  Les prix, les quantités et les contenus exclusifs seront affichés lors du drop.</p>
+    description: `<p>Ces oeuvres ne sont pas encore en vente.  Les prix, les quantités et les contenus exclusifs seront affichés lors du drop.</p>
       <p>Obtenez un accès prioritaire en whitelist sur notre
-      <a href=' https://discord.gg/wallburners'>Discord</a>.</p>`,
+      <a href='/'>site web</a>.</p>`,
     emailSaved: "Votre mail a bien été enregistré. Merci",
     badEmail: "Votre mail semble incorrect.",
     warn: "m'avertir",
@@ -56,19 +56,16 @@ const app = {
   },
   whitelisted: "en whitelist",
   menu: [
-    { url: "/about_fr/", label: "A propos" },
-    { url: "/team_fr/", label: "L'equipe" },
-    { url: "/backtothestreet_fr/", label: "back to the street" },
-    { url: "/contact_fr/", label: "contactez-nous" },
+    { url: "/", label: "Accueil" },
   ],
   homeUrl: "/",
   message: {
-    noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
+    noMetaMask: "Merci d'installer Metamask pour utiliser ce service",
     formEthInput: "La saisie doit être numérique, séparée par des points",
     formEmailInput: "L'adresse saisie n'est pas valide",
     formPasswordSize: "8 caractères minimum",
     invalidLogin: "Email/mot de passe invalide",
-    emailAlreadyInUse: "Cet email est déjà pris.",
+    emailAlreadyInUse: "Cet email est déjà utilisé.",
     walletAlreadyInUse: "Cette addresse ETH est déjà rattachée à un autre compte. Merci d'en utiliser une autre.",
     accountAlreadyHasWallet: "Ce compte a déjà un wallet associé.",
     likeRequiresAccount: "Pour liker, il faut être connecté.",
@@ -83,30 +80,30 @@ const app = {
     text: "Pour plus de sécurité, merci de fournir votre mot de passe pour finaliser cette opération.",
   },
   modalSellBurn: {
-    title: "Vendre un burn",
+    title: "Vendre un collectible",
     amountLabel: "Saisir le montant de la vente",
     description:
-      "<p>Le prix saisi n'inclut pas les gas fees qui seront à la charge de l'acheteur.</p><p>Toute offre correspondant au prix de vente sera immédiatment acceptée.</p><p>Wall Burners prend une transaction de 5% dont une partie revient à l'artiste original. Ainsi vous ne recevrez que 95% du montant indiqué ici.</p>",
+      "<p>Le prix saisi n'inclut pas les gas fees qui seront à la charge de l'acheteur.</p><p>Toute offre correspondant au prix de vente sera immédiatment acceptée.</p><p>Un frais de 5% s'applique dont une partie revient à l'artiste original. Ainsi vous ne recevrez que 95% du montant indiqué ici.</p>",
   },
   modalTransferBurn: {
     transferToAnyDevice: "Transférer sur un device",
     transferToThisDevice: "Transférer sur ce device",
     transferToAnotherDevice: "Transférer sur un autre device",
     step: "Etape",
-    step1: "Télécharger l’application Wall Burners sur l'",
+    step1: "Télécharger l’application sur l'",
     appleStore: "Apple Store",
     or: " ou sur le ",
     playStore: "Play Store",
     step2: "Ouvrir le scanner de QR code sur votre application",
     step3: "Scanner le QR code",
     error: "Une erreur est survenue, veuillez réitérer la procédure de transfer.",
-    ifAppInstalled: "Nécessite l'application Wall Burners",
-    appNotInstalled: "L'application Wall Burners n'est pas installée. Merci de l'installer sur l'",
+    ifAppInstalled: "Nécessite l'application",
+    appNotInstalled: "L'application n'est pas installée. Merci de l'installer sur l'",
   },
   modalStopSellBurn: {
-    title: "Souhaitez vous Retirer votre burn de la vente ? ",
+    title: "Souhaitez vous retirer votre collectible de la vente ? ",
     description:
-      "Votre burn sera retiré de la vente dès que vous aurez confirmé. Vous pourrez le remettre en vente à tout moment.",
+      "Votre collectible sera retiré de la vente dès que vous aurez confirmé. Vous pourrez le remettre en vente à tout moment.",
   },
   modalPrintBurn: {
     title: "Impression",
@@ -133,9 +130,9 @@ const app = {
       "4001": "Vous n'avez pas validé la transaction",
     },
     priceChange: "Vous bénéficiez d'une réduction pour cet achat. Elle est prise en compte dans le prix ci-dessous.",
-    success: "Le burn a bien été acheté !",
-    secondarySaleNotFiat: "Ce burn ne peut être acheté qu'en ETH. Merci de connecter votre wallet.",
-    titleLogin: "Se connecter à Wallburners",
+    success: "Le collectible a bien été acheté !",
+    secondarySaleNotFiat: "Ce collectible ne peut être acheté qu'en ETH. Merci de connecter votre wallet.",
+    titleLogin: "Se connecter",
     connect1: "Pour vous connecter avec un wallet crypto, merci ",
     installmmask: "d'installer Metamask",
     connect2: " sur ce navigateur et de cliquer sur \"acheter\" à nouveau.",
@@ -144,8 +141,8 @@ const app = {
     noWallet: "Pas de wallet crypto ? ",
     signup: "Créer un compte pour payer en Euros.",
     importantNote: "Note importante:",
-    note1: "Si vous vous connectez avec Metamask, votre achat se fera en ETH. Votre burn sera minté sur la chaine Ethereum.",
-    note2: "Si vous n'avez pas de wallet Metamask, votre achat se fera en Euros. Votre burn sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
+    note1: "Si vous vous connectez avec Metamask, votre achat se fera en ETH. Votre collectible sera minté sur la chaine Ethereum.",
+    note2: "Si vous n'avez pas de wallet Metamask, votre achat se fera en Euros. Votre collectible sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
     banFromWL: {
       text: "Si vous interrompez votre achat maintenant vous n'aurez plus accès aux bénéfices de la whitelist pour 10 minutes environ.",
       banMe: "OK, retirez-moi temporairement de la whitelist",
@@ -154,7 +151,7 @@ const app = {
     },
   },
   modalMint: {
-    title: "Mint de votre burn",
+    title: "Mint de votre collectible",
     error: "Une erreur est survenue : ",
     errors: {
       "-32000": "Vous n'avez pas assez de fonds pour payer les gas fees",
@@ -170,10 +167,10 @@ const app = {
   },
   modalShare: {
     title: "Partager",
-    emailSubject: artwork => `Wall Burners - own the street - ${artwork.name}`,
+    emailSubject: artwork => `${artwork.name} de ${work.artists[0].name}`,
     emailBody: work => `Bonjour,
 
-J'ai trouvé cette oeuvre de ${work.artists[0].name} sur Wall Burners (https://wallburners.art/work/${work.id}) et me suis dit que ça pourrait t'intéresser.
+J'ai trouvé cette oeuvre de ${work.artists[0].name} (https://DEFINE_ME/work/${work.id}) et me suis dit que ça pourrait t'intéresser.
 
 A bientôt,`,
   },
@@ -188,7 +185,6 @@ A bientôt,`,
     createAccountButton: "Créer un compte",
     walletText: "Pour pouvoir accéder au service, nous avons besoin que vous nous fournissiez quelques informations complémentaires.",
     noWalletText: "<p>Pour accéder à ce service sans un wallet, vous devez définir un mot de passe et un email.</p><p>Lorsque vous aurez cliqué sur le bouton ci-dessous, nous vous enverrons un mail avec un lien de validation. Il vous faudra cliquer sur ce lien pour valider cet email.</p><p>Si vous ne le faites pas:<ul><li>Nous ne serons pas en mesure de vous aider si vous perdez votre mot de passe.</li><li>Si cet email a été associé à une whitelist, les produits dans cette whitelist vous apparaitront comme n'étant pas en vente ou vous ne pourrez pas profiter de la réduction.</li></ul></p>",
-    noWalletText: "<p>Votre compte vous permet de gérer vos burns sans Wallet.</p><p>Important:<ul><li>Vous pourrez associer votre Wallet à votre compte à tout moment si vous souhaitez faire de vos burns des NFTs.</li><li><strong>Uniquement les adresses mail valides sont elligibles aux whitelists.</strong> Vous allez bientôt recevoir un mail contenant un lien vous permettant de valider votre adresse mail.</li></ul></p>",
     myEmail: "Si vous avez déjà créé un compte avec cet email, vous pouvez ",
     toAttach: " pour lui rattacher votre Walllet.",
     passwordTitle: "Rattacher votre wallet",
@@ -206,16 +202,16 @@ A bientôt,`,
   profileBurnTable: {
     preamble: {
       beforeIcon: "Pour accéder au contenu exclusif, cliquez sur \"Transférer vers un mobile\" depuis le menu",
-      afterIcon: " et scannez le QRcode avec l'application Wall Burners disponible ",
+      afterIcon: " et scannez le QRcode avec l'application disponible ",
       iOSAppText: "ici pour iOS",
       betweenPlatforms: " et ",
       androidAppText: "ici pour Android",
     },
-    noBurns: "Vous ne possédez aucun burn pour le moment",
-    noBurnsButton: "Acheter un burn",
+    noBurns: "Vous ne possédez aucun collectible pour le moment",
+    noBurnsButton: "Acheter un collectible",
     noBurnsURL: "/",
-    myBurns: "Mes burns",
-    myBurnsOnSale: "Mes burns en vente",
+    myBurns: "Mes collectibles",
+    myBurnsOnSale: "Mes collectibles en vente",
     artwork: "Oeuvre",
     artist: "Artiste",
     purchasePrice: "Prix d'achat",
@@ -250,7 +246,7 @@ A bientôt,`,
   socials: "Réseaux sociaux",
   cgu: {
     text1: "En cochant cette case, j’accepte les ",
-    text2: "conditions de vente de Wallburners",
+    text2: "conditions de vente",
   },
   loginForm: {
     lostPassword: "Mot de passe oublié ?",
@@ -267,35 +263,35 @@ A bientôt,`,
   seeLess: "Voir moins ▲",
   seo: {
     artwork: {
-      title: (artwork, artist) => `Wall Burners - NFTs street-art - ${artwork}${artist ? ' de' : ''} ${artist}`,
+      title: (artwork, artist) => `Collectibles NFT - ${artwork}${artist ? ' de' : ''} ${artist}`,
       description: (artwork, artist, creationDate, gpsCoordinates) =>
-        `Ce burn (NFT street-art officiel) de ${artwork} by ${artist} créé le ${creationDate} (localisation: ${gpsCoordinates}) est disponible à la vente uniquement sur Wall Burners. Achetez le maintenant !`,
+        `Ce collectible NFT de ${artwork} par ${artist} créé le ${creationDate} (localisation: ${gpsCoordinates}) est disponible à la vente. Achetez le maintenant !`,
     },
     artist: {
-      title: artist => `Wall Burners - NFTs street-art - oeuvres de ${artist}`,
+      title: artist => `Collectibles NFT - oeuvres de ${artist}`,
       description: artist =>
-        `Retrouvez tous les burns (NFTs street-art officiels) de ${artist} disponibles à la vente uniquement sur Wall Burners. Achetez-en un maintenant !`,
+        `Retrouvez tous les collectibles NFT de ${artist} disponibles à la vente. Achetez-en un maintenant !`,
     },
     collector: {
-      title: collector => `Wall Burners - NFTs street-art - burns de ${collector}`,
+      title: collector => `Collectibles NFT de ${collector}`,
       description: collector =>
-        `Retrouvez tous les burns (NFTs street-art officiels) achetés par ${collector} sur Wall Burners. Achetez-en un maintenant !`,
+        `Retrouvez tous les collectibles NFT achetés par ${collector}. Achetez-en un maintenant !`,
     },
     curator: {
-      title: curator => `Wall Burners - NFTs street-art - burns présentés par ${curator}`,
+      title: curator => `Collectibles NFTs présentés par ${curator}`,
       description: curator =>
-        `Retrouvez tous les burns (NFTs street-art officiels) présentés par ${curator} et disponibles uniquement sur Wall Burners. Achetez-en un maintenant !`,
+        `Retrouvez tous les collectibles NFT présentés par ${curator} et disponibles à la vente. Achetez-en un maintenant !`,
     },
     edition: {
       title: (artwork, rarenessCommaSeparated) =>
-        `Wall Burners - NFTs street-art - burns ${artwork} - ${rarenessCommaSeparated}`,
+        `Collectibles NFT - ${artwork} - ${rarenessCommaSeparated}`,
       description: (artwork, rarenessCommaSeparated, artist) =>
-        `Les burns ${rarenessCommaSeparated} de ${artwork} by ${artist} sont à la vente exclusivement sur Wall Burners. Achetez-en un maintenant !`,
+        `Les collectibles NFT ${rarenessCommaSeparated} de ${artwork} par ${artist} sont à la vente. Achetez-en un maintenant !`,
     },
     tag: {
-      title: tagname => `Wall Burners - NFTs street-art - ${tagname} - burns`,
+      title: tagname => `Collectibles NFTs - ${tagname}`,
       description: tagname =>
-        `${tagname} - des burns (NFT street-art officiels) à la vente exclusivement sur Wall Burners. Achetez-en un maintenant !`,
+        `${tagname} - des collectibles NFT disponibles à la vente. Achetez-en un maintenant !`,
     },
   },
   lostPassword: {

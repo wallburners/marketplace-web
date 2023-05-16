@@ -39,11 +39,16 @@ export default function Header({ mode = "" }) {
   } catch (err) {
     // Logo not redefined for environement.
   }
-  let LogoMobile = require(`app/assets/img/logo/${skin}_mobile.png`);
+  let LogoMobile = Logo;
   try {
     LogoMobile = require(`app/assets/img/logo/${env}-${skin}_mobile.png`);
   } catch (err) {
     // Logo not redefined for environement.
+  }
+  try {
+    LogoMobile = require(`app/assets/img/logo/${skin}_mobile.png`);
+  } catch (err) {
+    // No mobile specific logo. Generic one will be used
   }
   const styleMode = {
     grey: style.grey,

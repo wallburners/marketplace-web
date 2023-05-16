@@ -3,8 +3,12 @@ import { useSkin } from "app/context";
 import { Domains } from "app/utils";
 import enLocale from "./en";
 import frLocale from "./fr";
+import wbrEnLocale from "./wallburners-art-en";
+import wbrFrLocale from "./wallburners-art-fr";
 import pnftEnLocale from "./pnft-io-en";
 import camsEnLocale from "./cameras-club-en";
+import mnspcEnLocale from "./moonspace-io-en";
+import mnspcFrLocale from "./moonspace-io-fr";
 
 function mergeLocale(fullLocale, localeOverride) {
   const res = {};
@@ -48,6 +52,14 @@ function addLanguageAvailability(res) {
 const resources = addLanguageAvailability({
   en: enLocale,
   fr: frLocale,
+  "moonspace-io": {
+    en: mergeLocale(enLocale, mnspcEnLocale),
+    fr: mergeLocale(frLocale, mnspcFrLocale),
+  },
+  "wallburners-art": {
+    en: mergeLocale(enLocale, wbrEnLocale),
+    fr: mergeLocale(frLocale, wbrFrLocale),
+  },
   "pnft-io": { en: mergeLocale(enLocale, pnftEnLocale) },
   "cameras-club": { en: mergeLocale(enLocale, camsEnLocale) },
 });
