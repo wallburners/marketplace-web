@@ -3,13 +3,17 @@ import getConfig from 'next/config';
 import { useSkin } from "app/context";
 
 const SKIN_FAVICON = {
-  default: {
+  'wallburners-art': {
     web: "https://wallburners.art/wp-content/uploads/2021/10/favicon.png",
     apple: "https://wallburners.art/wp-content/uploads/2021/10/apple-touch-icon.png",
   },
   'cameras-club': {
     web: "https://i0.wp.com/99cameras.club/wp-content/uploads/2022/09/cropped-99C_favicon.png?fit=32%2C32&ssl=1",
     apple: "https://i0.wp.com/99cameras.club/wp-content/uploads/2022/09/cropped-99C_favicon.png?fit=180%2C180&ssl=1",
+  },
+  'moonspace-io': {
+    web: "/icon/moonspace-io-32.png",
+    apple: "/icon/moonspace-io-180.png",
   },
 };
 
