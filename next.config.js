@@ -3,7 +3,7 @@ module.exports = {
     domains: [
       "int.wallburners.art", "pp.wallburners.art", "wallburners.art",
       "int.99cameras.club", "pp.99cameras.club", "mp.99cameras.club",
-      "int.moonscpace.io", "pp.moonscpace.io", "mp.moonscpace.io",
+      "int.moonspace.io", "pp.moonspace.io", "mp.moonspace.io",
     ],
   },
   publicRuntimeConfig: {
