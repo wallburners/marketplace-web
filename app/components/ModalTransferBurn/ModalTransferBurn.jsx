@@ -2,22 +2,26 @@ import { Loader, Modal, Text, Button } from "app/components/index";
 import style from "./ModalTransferBurn.module.scss";
 import { useEffect, useState } from "react";
 import { burnService } from "app/services";
-import { Routes } from "app/utils";
+import { Routes, Domains } from "app/utils";
 import useTranslation from "i18n";
 
 export default function ModalTransferBurn({ myburn, transferPage = false, payload, onClose }) {
   const [qrCodeData, setQrCodeData] = useState(payload);
   const [error, setError] = useState();
   const translation = useTranslation();
-  const [isIOS, setIOS] = useState(false);
+  const [isMobile, setMobile] = useState(false);
+  const [isAndroidMetamask, setAndroidMetamask] = useState(false);
   const [notInstalled, setNotInstalled] = useState(transferPage);
 
   useEffect(() => {
-    setIOS(
+    setMobile(
       !window.MSStream && (
         /iPad|iPhone|iPod|Android/.test(navigator.userAgent)
         || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
       )
+    );
+    setAndroidMetamask(
+      /Android.*MetaMaskMobile/.test(navigator.userAgent)
     );
     if (!qrCodeData) {
       (async function () {
@@ -46,7 +50,9 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
   }
 
   function universalLink(qrCodeData) {
-    return `${location.protocol}//xfer.${location.host.replace('xfer', '')}/transfer/${encodeURIComponent(qrCodeData)}`;
+    return isAndroidMetamask
+      ? `${Domains.getConstant("APP_SCHEME")}://${encodeURIComponent(qrCodeData)}`
+      : `${location.protocol}//xfer.${location.host.replace('xfer', '')}/transfer/${encodeURIComponent(qrCodeData)}`;
   }
 
   function handleTransferButton() {
@@ -60,7 +66,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
     }, 500);
     return (window.location = link);
   }
-  const title = isIOS && qrCodeData
+  const title = isMobile && qrCodeData
     ? translation.modalTransferBurn.transferToThisDevice
     : translation.modalTransferBurn.transferToAnyDevice;
 
@@ -86,7 +92,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
       </Modal>)
       : (<Modal onClose={handleOnClose} title={title}>
         <div className={style.container}>
-          { isIOS && qrCodeData && (
+          { isMobile && qrCodeData && (
             <div className={style.transferToThisDevice}>
               <Text>{translation.modalTransferBurn.ifAppInstalled}</Text>
               <div>
@@ -99,7 +105,7 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
             </div>
           )}
           <div className={style.containerLeft}>
-            { isIOS && qrCodeData && (
+            { isMobile && qrCodeData && (
               <div className={style.centerContainer}>
                 <Text>{translation.modalTransferBurn.ifAppNotInstalled}</Text>
                 <Text type="h4">{translation.modalTransferBurn.transferToAnotherDevice}</Text>

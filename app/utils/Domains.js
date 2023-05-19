@@ -59,6 +59,14 @@ const data = {
       return `https://${host}/api/v2`;
     }
   },
+  APP_SCHEME: (host) => {
+    const result = [
+      { re: /99cameras\.club/, proto: 'ninetyninecameras' },
+      { re: /moonspace\.io/, proto: 'moonspace' },
+      { re: /wallburners\.art/, proto: 'wallburners' },
+    ].find(({re}) => host.match(re));
+    return result?.proto ?? 'personalnft';
+  },
 };
 
 function getConstant(
