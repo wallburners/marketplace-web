@@ -13,7 +13,7 @@ const MODES = {
   SUMMARY: "SUMMARY",
 };
 
-export default function ModalPrintBurn({ myburn, work, onClose }) {
+export default function ModalPrintBurn({ myburn, onClose }) {
   const { user } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
   const [confirmationNumber, setConfirmationNumber] = useState(0);
@@ -43,7 +43,7 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
       Web3.eth
         .sendTransaction({
           from: user.ethAddr,
-          to: Constants.WB_WALLET_ADDRESS_PRINT_ORDERS,
+          to: data.addresstopay,
           value: data.format.price,
         })
         .on("transactionHash", function (hash) {
@@ -94,12 +94,12 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
   }
 
   async function load() {
-    let formats = await burnService.getPrintFormats(
+    let { formats, addresstopay } = await burnService.getPrintFormats(
       myburn.editionid,
       myburn.rank,
     );
     if (formats?.length) {
-      setData({ ...data, format: formats[0] });
+      setData({ ...data, addresstopay, format: formats[0] });
     }
     setFormats(
       formats.map((format, index) => {
@@ -249,7 +249,7 @@ export default function ModalPrintBurn({ myburn, work, onClose }) {
               <Image src={myburn.img} layout="responsive" width={200} height={200} objectFit={"contain"} />
             </div>
             <div className={style.containerText}>
-              <Text type="h3">{work.name}</Text>
+              <Text type="h3">{myburn.name}</Text>
               <Text>N°{myburn.rank}</Text>
             </div>
             {mode === MODES.SUMMARY && (
