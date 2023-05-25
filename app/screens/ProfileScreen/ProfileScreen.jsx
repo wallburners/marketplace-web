@@ -119,14 +119,24 @@ export default function ProfileScreen() {
                   </div>
                   <div className={style.nameContainer}>
                     <Text type="h4">{Utils.truncate(user.name, 30)}</Text>
-                    <Text>
-                      {Utils.truncate(user.email, 30)}
+                    <div style={{
+                      display: "grid",
+                      gridTemplateColumns:" auto auto",
+                    }}>
+                      <div style={{
+                        textOverflow: "ellipsis",
+                        overflow: "hidden",
+                      }}>
+                        <Text>
+                          {Utils.truncate(user.email, 30)}
+                        </Text>
+                      </div>
                       { user.emailvalid
                         ? <Icon name="check" />
                         : <Icon name="unsafe" pointer="true"
                                 onClick={triggerEmailVerif}/>
                       }
-                    </Text>
+                    </div>
                     <Text type="mute">{Utils.truncate(user.ethAddr, 12)}</Text>
                   </div>
                 </div>
