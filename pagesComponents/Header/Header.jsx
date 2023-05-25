@@ -15,6 +15,10 @@ const SKIN_FAVICON = {
     web: "/icon/moonspace-io-32.png",
     apple: "/icon/moonspace-io-180.png",
   },
+  default: {
+    web: "/icon/moonspace-io-32.png",
+    apple: "/icon/moonspace-io-180.png",
+  },
 };
 
 const ANALYTICS_ID = {
