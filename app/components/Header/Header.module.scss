@@ -31,7 +31,7 @@
 }
 
 .greyOnComputer {
-  background-color: rgba(var(--pnft-background), 0);
+  background-color: rgba(var(--pnft-background));
   @include breakpoint(md) {
     background-color: #2A2A2A;
   }
