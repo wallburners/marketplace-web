@@ -12,7 +12,7 @@
 
 .wbrder {
   padding: 7%;
-  background-color: #ffffff;
+  background-color: rgb(var(--pnft-text));
   box-shadow: inset 0px 0px 20px 2px rgb(0 0 0 / 30%);
 }
 
@@ -40,7 +40,7 @@
       margin-left: 10px;
     }
     &:hover {
-      background-color: rgba(0,0,0,0.3);
+      background-color: rgba(var(--pnft-background), 0.3);
       cursor: pointer;
     }
   }
