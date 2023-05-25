@@ -86,8 +86,9 @@ export default function CreateCollectorForm({ onCreated, buttonText }) {
 
   async function handleOnCreateCollector(event) {
     event.preventDefault();
+    let user;
     try {
-      let user = await userService.createCollector(data);
+      user = await userService.createCollector(data);
       if (!hasWallet) {
         // Make sure the user is logged.
         user = await userService.loginWithPassword(data.email, data.password);
@@ -97,7 +98,17 @@ export default function CreateCollectorForm({ onCreated, buttonText }) {
       return onCreated();
     } catch (error) {
       if (error.message === userService.DUPLICATE_EMAIL) {
-        setEmailInUse(true);
+        if (!hasWallet) {
+          // Let(s try to login
+          try {
+            user = await userService.loginWithPassword(data.email, data.password);
+            localStorage.setItem(Constants.WB_USER, JSON.stringify(user));
+            setUser(user);
+            return onCreated();
+          } catch (err) {
+            setEmailInUse(true);
+          }
+        }
       } else {
         console.error(error);
         setMessage(error.message);
@@ -174,8 +185,10 @@ export default function CreateCollectorForm({ onCreated, buttonText }) {
         </div>
       </div>
       {message && <Text color="red">{message}</Text>}
-      {hasWallet && emailInUse && (<>
+      {emailInUse &&
         <Text color="red">{translation.message.emailAlreadyInUse}</Text>
+      }
+      {hasWallet && emailInUse && (<>
         <Text color="red">{translation.createCollector.myEmail}</Text>
         <Text color="orange" onClick={() => setConfirmPassword(true)}>
           {translation.message.clickHere}
