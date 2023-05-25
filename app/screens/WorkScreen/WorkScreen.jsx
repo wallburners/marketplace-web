@@ -79,7 +79,7 @@ export default function WorkScreen({ work = {} }) {
     if (work.timestamp > 0) {
       return (
         <div>
-          <h2><Text>{Utils.toFancyDate(work.timestamp)}</Text></h2>
+          <h2><Text>{Utils.toFullYear(work.timestamp)}</Text></h2>
         </div>
       );
     }
