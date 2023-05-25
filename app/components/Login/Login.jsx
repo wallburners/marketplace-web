@@ -30,7 +30,11 @@ export default function Login({ onDone }) {
   const { isMetaMaskInstalled } = useMetaMask();
   const router = useRouter();
 
-  async function handleLogin() {
+  async function handleLogin(e) {
+    // No event when invoked from useEffect to login with MM
+    if (e) {
+      e.preventDefault();
+    }
     setLoading(true);
     if (loginForm) {
       if (loginData.valid === true) {

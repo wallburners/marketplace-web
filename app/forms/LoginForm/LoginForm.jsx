@@ -51,6 +51,7 @@ export default function LoginForm({ onChange, withEmail = true }) {
       <Text onClick={ () => setShowLostPassword(true) } color="orange">
         {translation.loginForm.lostPassword}
       </Text>
+      <button type="submit" style={{display: "none"}}/>
     </div>
   </>);
 }

@@ -79,7 +79,8 @@ export function ProvideAuth({ children }) {
     promise.reject(translation.message.invalidLogin);
   }
 
-  async function handleLogin() {
+  async function handleLogin(e) {
+    e.preventDefault();
     try {
       setDisabled(true);
       setLoading(true);
@@ -111,13 +112,15 @@ export function ProvideAuth({ children }) {
     {showModal &&
       <Modal title={translation.modalPassword.title} onClose={handleClose}>
         <Text>{translation.modalPassword.text}</Text>
-        <LoginForm onChange={handleLoginDataChange} withEmail={false} />
-        {error && <div><Text color="red">{error}</Text></div>}
-        {loading ? <Loader /> : (
-          <Button onClick={handleLogin} disabled={disabled} >
-            {translation.button.confirm}
-          </Button>
-        )}
+        <form onSubmit={handleLogin}>
+          <LoginForm onChange={handleLoginDataChange} withEmail={false} />
+          {error && <div><Text color="red">{error}</Text></div>}
+          {loading ? <Loader /> : (
+            <Button onClick={handleLogin} disabled={disabled} >
+              {translation.button.confirm}
+            </Button>
+          )}
+        </form>
       </Modal>
     }
   </authContext.Provider>);
