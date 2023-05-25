@@ -1,11 +1,6 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
-.pnft-io {
-  &.greyOnComputer, &.grey {
-    background-color: rgb(var(--pnft-background));
-  }
-}
 // Generic styles
 .container {
   display: flex;
@@ -33,11 +28,11 @@
 .greyOnComputer {
   background-color: rgba(var(--pnft-background));
   @include breakpoint(md) {
-    background-color: #2A2A2A;
+    background-color: rgba(var(--pnft-lighter-background));
   }
 }
 .grey {
-  background-color: #2A2A2A;
+  background-color: rgba(var(--pnft-lighter-background));
 }
 
 .logoMobile {

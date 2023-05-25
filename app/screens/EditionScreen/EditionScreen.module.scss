@@ -21,7 +21,7 @@
     justify-content: center;
   }
 
-  background-color: $black-background;
+  background-color: rgb(var(--pnft-background));
   box-sizing: border-box;
 
   padding : 0 $layoutHorizontalPadding;
@@ -92,7 +92,7 @@
 }
 
 .containerRight {
-  background-color: $carbon-80;
+  background-color: rgb(var(--pnft-lighter-background));
   display: flex;
 
   @include breakpoint(lg) {
@@ -143,7 +143,7 @@
         flex-grow: 1;
         &::-webkit-scrollbar {
           width: 8px;
-          background-color: $carbon-70; /* or add it to the track */
+          background-color: rgb(var(--pnft-lighter-background));
         }
         &::-webkit-scrollbar-thumb {
           background: $burn-40;

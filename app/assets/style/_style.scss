@@ -7,6 +7,8 @@ html {
   --pnft-text: 100%, 100%, 100%;
   --pnft-background: 0%, 0%, 0%;
   --pnft-dropdown-background: 20%, 20%, 20%;
+  // Page edition burn columns and headeers
+  --pnft-lighter-background: 20%, 20%, 20%;
 }
 
 html.app, body.app {
@@ -42,6 +44,7 @@ html.app, body.app {
   --pnft-highlight-text: 0, 255, 255;
   --pnft-text: 0, 255, 0;
   --pnft-background: 255, 255, 255;
+  --pnft-lighter-background: 255, 255, 255;
 }
 
 .app ::marker {
