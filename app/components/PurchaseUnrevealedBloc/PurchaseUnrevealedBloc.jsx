@@ -51,7 +51,7 @@ export default function PurchaseUnrevealedBloc({ work }) {
               <div className={style.buy} >
                 <Button stretch type="small"
                         onClick={() => handleOnClickBuy()}>
-                  {translation.unrevealed.buy} - {work.pricetag}/{work.pricetageuro}
+                  {translation.unrevealed.buy} - {work.pricetag} / {work.pricetageuro}
                 </Button>
               </div>
             </>)}

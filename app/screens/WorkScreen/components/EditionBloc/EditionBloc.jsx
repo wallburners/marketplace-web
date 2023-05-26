@@ -42,7 +42,7 @@ export default function EditionBloc({ right = false, work, edition }) {
   
   function renderPrice() {
     const priceString = edition.pricetag
-      ? [edition.pricetag, edition.pricetageuro].join("/")
+      ? [edition.pricetag, edition.pricetageuro].join(" / ")
       : "";
     if (work.revealtimestamp) {
       return <></>;
