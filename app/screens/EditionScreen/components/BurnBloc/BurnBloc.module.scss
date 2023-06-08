@@ -5,7 +5,7 @@
   padding: 23px $rightContainerPadding;
   align-items: center;
   justify-content: space-between;
-  border-bottom: solid 1px $carbon-70;
+  border-bottom: solid 1px rgba(var(--pnft-text), .2);
   &.mine {
     background: #{$burn-50}24;
   }
@@ -18,7 +18,6 @@
   .burnAction {
     overflow: hidden;
     text-overflow: ellipsis;
-    color : #FFFFFF;
     width: 100px;
   }
 }

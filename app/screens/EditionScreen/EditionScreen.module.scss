@@ -115,7 +115,7 @@
       overflow-y: auto;
       .containerTitleBurnList {
         padding: 10px $rightContainerPadding;
-        box-shadow: 0px 7px 14px rgba(0, 0, 0, 0.2);
+        box-shadow: 0px 7px 14px rgba(var(--pnft-text), 0.2);
       }
       .profileContainer {
         display: none;
