@@ -30,7 +30,7 @@
     text-align: right;
   }
   a, a:hover {
-    color: $burn-50;
+    color: rgb(var(--pnft-highlight-text));
   }
   .moreButton,
   .lessButton {
