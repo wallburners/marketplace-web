@@ -349,6 +349,12 @@ export default function BurnsTable() {
         onClick: () => setModalMintData(myburn),
       });
     }
+    if (false) {
+      items.push({
+        label: "Test print modal",
+        onClick: () => setModalPrintBurnData({myburn}),
+      });
+    }
     return <ButtonWithDropdown icon="more-vertical" items={items} />;
   }
 
