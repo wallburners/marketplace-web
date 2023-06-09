@@ -30,7 +30,7 @@
   max-width: 800px;
   z-index: 2;
   padding: 30px;
-  background-color: $modal-background;
+  background-color: rgba(var(--pnft-lighter-background));
 
   .header {
     > span {
