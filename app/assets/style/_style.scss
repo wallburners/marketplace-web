@@ -41,10 +41,11 @@ html.app, body.app {
 }
 
 .pnft-io {
-  --pnft-highlight-text: 0, 255, 255;
-  --pnft-text: 0, 255, 0;
+  --pnft-highlight-text: 0, 150, 255;
+  --pnft-text: 0, 0, 0;
   --pnft-background: 255, 255, 255;
-  --pnft-lighter-background: 250, 250, 250;
+  --pnft-dropdown-background: 200, 200, 200;
+  --pnft-lighter-background: 245, 245, 245;
 }
 
 .app ::marker {
