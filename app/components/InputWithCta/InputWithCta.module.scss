@@ -2,28 +2,26 @@
 @import "app/assets/style/breakpoints";
 
 .inputContainer {
-  position: relative;
+  display: flex;
   input {
-    background : #2A2A2A;
-    border: 1px solid #3F3F3F;
+    background : rgb(var(--pnft-lighter-background));
+    border: 1px solid rgb(var(--pnft-background));
     box-sizing: border-box;
     border-radius: 4px;
-    outline: $white;
-    padding: 8px 12px;
-    width: 100%;
-    color : $white;
+    border-right: none;
+    outline: rgb(var(--pnft-text));
+    color : rgb(var(--pnft-text));
     &:focus {
-      border: solid 1px $carbon-60;
+      border: solid 1px rgba(var(--pnft-text), 0.5);
     }
+    flex-grow: 10;
   }
   button {
-    position: absolute;
     right: 0;
-    background: $burn-50;
-    border : solid 1px $burn-50;
+    background: rgb(var(--pnft-highlight-text));
+    border : solid 1px rgb(var(--pnft-highlight-text));
     font-family: 'Bebas Neue', cursive;
     font-size: 18px;
-    padding: 6px 16px;
     border-radius: 4px;
   }
 }
