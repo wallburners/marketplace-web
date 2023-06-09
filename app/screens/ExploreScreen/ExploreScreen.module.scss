@@ -1,10 +1,6 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
-.pnft-io.headerContainer {
-  background-color: white;
-}
-
 // Generic styles
 .headless {
 }
@@ -30,14 +26,14 @@
 }
 
 .headerContainer {
-  background-color: $carbon-90;
-  border-top: solid 1px $carbon-70;
+  background-color: rgb(var(--pnft-lighter-background));
+  border-top: solid 1px rgb(var(--pnft-text), 0.1);
   z-index: 1;
   &:not(.headless) {
     padding : 50px 0;
   }
   &.tag {
-    background: linear-gradient(to bottom, rgba(255,255,255, 0) 0%, $black-background 100%);
+    background: linear-gradient(to bottom, rgba(var(--pnft-text), 0) 0%, rgba(var(--pnft-background), 1));
     border: none;
   }
 }
@@ -55,7 +51,7 @@
   .listContainer {
     display: none;
     flex : 1;
-    background-color: $black-background;
+    background-color: rgb(var(--pnft-background));
     height: 100%;
     &.selected {
       display: block;
@@ -71,7 +67,7 @@
       }
     }
     .titleAndFilterContainer {
-      background-color: $black-background;
+      background-color: rgb(var(--pnft-background));
       padding : 10px 0;
      // position: sticky;
       display: flex;

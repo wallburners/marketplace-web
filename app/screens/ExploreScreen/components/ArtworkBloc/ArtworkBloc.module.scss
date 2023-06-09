@@ -2,11 +2,11 @@
 @import "app/assets/style/breakpoints";
 
 .container {
-  background-color: $carbon-90;
+  background-color: rgba(var(--pnft-text), .1);
   display: flex;
   border-radius: 4px;
   box-sizing: border-box;
-  border-right : solid 5px $carbon-90;
+  border-right : solid 5px rgba(var(--pnft-text), .1);
   margin-bottom: 5px;
 
   &.selected {
@@ -27,7 +27,7 @@
       flex-direction: column-reverse;
       text-align: center;
       span {
-        background-color: rgba(0, 0, 0, 0.5);
+        background-color: rgba(var(--pnft-background), 0.5);
       }
     }
   }
@@ -41,7 +41,7 @@
     padding : 5px 10px;
     &:hover {
       text-decoration: underline;
-      color: $white;
+      color: rgb(var(--pnft-text));
     }
     h3 {
       cursor: pointer;
