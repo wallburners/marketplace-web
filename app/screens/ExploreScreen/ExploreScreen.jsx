@@ -41,7 +41,8 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
           return -1;
         }
         // Cannot use Integer because wei can overflow it
-        return vA.padStart(30, "0") < vB.padStart(30, "0") ? -order : order;
+        return a[fieldName].padStart(30, "0") < b[fieldName].padStart(30, "0")
+          ? -order : order;
       };
     }
   }
