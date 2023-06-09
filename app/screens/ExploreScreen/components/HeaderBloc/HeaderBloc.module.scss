@@ -1,11 +1,6 @@
 @import "app/assets/style/variables";
 @import "app/assets/style/breakpoints";
 
-.avatarAndNameContainer .pnft-io.typeTag > span {
-  color: white;
-  background-color: green;
-}
-
 // Generic styles
 .container {
   display: flex;
@@ -44,8 +39,8 @@
   .typeTag > span{
     padding : 4px 8px;
     border-radius: 4px;
-    color : $carbon-90;
-    background-color: $burn-50;
+    color : rgb(var(--pnft-background));
+    background-color: rgb(var(--pnft-highlight-text));
   }
 }
 
