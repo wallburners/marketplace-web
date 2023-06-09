@@ -73,26 +73,8 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
     return <HeaderBloc curator={curator} artist={artist} collector={collector} />;
   }
 
-  useEffect(() => {
-    onFilter({ value: "timestamp", order: -1 });
-    if (display.type === DISPLAY.LIST) {
-      window.scrollTo(0, display.scroll);
-    }
-  }, [display]);
-
-  const headerContainerClass = [
-    style.headerContainer,
-    headless && style.headless,
-    tag && style.tag,
-    skin && style[skin],
-  ].join(" ");
-  return (
-    <div className={`${style.container} ${display.type === DISPLAY.LIST && style.responsiveList} ${tag && style.tag}`}>
-      {tag?.img && (
-        <div>
-          <BackgroundWithOverlay image={tag.img} />
-        </div>
-      )}
+  function renderPage(headerContainerClass) {
+    return (<>
       {!headless && <Header mode={tag ? "fade" : "grey"} />}
 
       <div className={headerContainerClass}>
@@ -132,6 +114,31 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
           </div>
         </>)}
       </div>
+    </>);
+  }
+
+  useEffect(() => {
+    onFilter({ value: "timestamp", order: -1 });
+    if (display.type === DISPLAY.LIST) {
+      window.scrollTo(0, display.scroll);
+    }
+  }, [display]);
+
+  const headerContainerClass = [
+    style.headerContainer,
+    headless && style.headless,
+    tag && style.tag,
+    skin && style[skin],
+  ].join(" ");
+  return (
+    <div className={`${style.container} ${display.type === DISPLAY.LIST && style.responsiveList} ${tag && style.tag}`}>
+      {tag?.img ? (
+        <BackgroundWithOverlay image={tag.img}>
+          {renderPage(headerContainerClass)}
+        </BackgroundWithOverlay>
+      ) : (
+        renderPage(headerContainerClass)
+      )}
     </div>
   );
 }
