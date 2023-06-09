@@ -247,6 +247,7 @@ Cheers,`,
   description: "Description",
   socials: "Social networks",
   cgu: {
+    text1: "I accept the ",
     text2: "platform terms and conditions",
   },
   loginForm: {
