@@ -17,7 +17,7 @@
   margin-top: 40px;
 
   .sellFormContainer {
-    background-color: $carbon-80;
+    background-color: rgba(black, 0.2);
     padding : 25px;
     border-radius: 4px;
     margin-top: 40px;
@@ -29,7 +29,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: solid 1px $carbon-70;
+      border-top: solid 1px rgb(var(--pnft-text));
       margin-top: 20px;
     }
   }
