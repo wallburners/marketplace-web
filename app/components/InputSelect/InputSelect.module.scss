@@ -12,9 +12,9 @@
     font-family: 'Poppins', sans-serif;
     border-radius: 4px;
     font-weight: 400;
-    color : #FFF;
     border : solid 1px rgb(var(--pnft-background));
     padding : 6px 20px;
+    color : rgb(var(--pnft-text));
   }
   label {
     display: block;
