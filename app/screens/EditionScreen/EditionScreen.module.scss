@@ -139,16 +139,6 @@
           border-bottom: solid 1px #3F3F3F;
         }
       }
-      .containerBurnsList {
-        flex-grow: 1;
-        &::-webkit-scrollbar {
-          width: 8px;
-          background-color: rgb(var(--pnft-lighter-background));
-        }
-        &::-webkit-scrollbar-thumb {
-          background: $burn-40;
-        }
-      }
     }
   }
 }
