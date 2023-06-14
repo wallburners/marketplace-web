@@ -18,7 +18,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
             <ButtonLike workId={work.id} likecount={work.likecount || 0}
                         userliked={work.userliked} border={false} />
           </div>
-          <Text type="h4" color="fire" >
+          <Text type="h4" color="whitelist" >
             {translation.whitelisted}
             &nbsp;<span className={style.angleRight}>&gt;&gt;</span>
           </Text>

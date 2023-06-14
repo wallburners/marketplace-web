@@ -10,7 +10,7 @@
   margin-bottom: 5px;
 
   &.selected {
-    border-right : solid 5px $fire;
+    border-right : solid 5px rgb(var(--pnft-whitelist));
   }
   .artworkImageContainer {
     position: relative;
@@ -87,7 +87,7 @@
         }
       }
       .angleRight {
-        color: $fire;
+        color: rgb(var(--pnft-whitelist));
         font-weight: bold;
       }
     }
