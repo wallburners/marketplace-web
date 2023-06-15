@@ -2,7 +2,6 @@
 @import "app/assets/style/breakpoints";
 
 //  Generic style
-
 .link {
   &:hover {
     text-decoration: underline;
@@ -15,7 +14,7 @@
 }
 
 .h1, .h1 * {
-  font-family: 'Bebas Neue', cursive;
+  font-family: var(--pnft-title-font);
   font-size: 58px;
   line-height: 58px;
   margin: 0;
@@ -27,7 +26,7 @@
 }
 
 .h2, .h2 * {
-  font-family: 'Bebas Neue', cursive;
+  font-family: var(--pnft-title-font);
   font-size: 42px;
   line-height: 42px;
   margin: 0;
@@ -40,14 +39,14 @@
 }
 
 .h3, .h3 * {
-  font-family: 'Bebas Neue', cursive;
+  font-family: var(--pnft-title-font);
   font-size: 36px;
   margin: 0;
   font-weight: normal;
 }
 
 .h4, .h4 * {
-  font-family: 'Bebas Neue', cursive;
+  font-family: var(--pnft-title-font);
   font-size: 20px;
   margin: 0;
   font-weight: normal;
@@ -56,30 +55,30 @@
   }
 }
 .h5, .h5 * {
-  font-family: 'Bebas Neue', cursive;
+  font-family: var(--pnft-title-font);
   font-size: 18px;
 }
 
 .small, .small * {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--pnft-main-font);
   font-size: 14px;
 }
 
 .normal {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--pnft-main-font);
   font-size: 16px;
   font-weight: normal;
 }
 
 .bold, .bold * {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--pnft-main-font);
   font-weight: 600;
   font-size: 16px;
   margin: 0;
 }
 
 .mute, .mute * {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--pnft-main-font);
   font-size: 14px;
   color: rgb(var(--pnft-text), 0.7);
 }

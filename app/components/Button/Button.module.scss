@@ -2,7 +2,7 @@
 
 // Generic
 .button {
-  font-family: 'Bebas Neue', cursive;
+  font-family: var(--pnft-button-font);
   text-decoration: none;
   background: transparent;
   border: none;

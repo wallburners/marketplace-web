@@ -12,7 +12,7 @@
     height: 20px;
   }
   span, span * {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--pnft-main-font);
     font-weight: 600;
     font-size: 16px;
   }

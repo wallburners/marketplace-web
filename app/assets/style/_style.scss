@@ -10,6 +10,10 @@ html {
   // Page edition burn columns and headeers
   --pnft-lighter-background: 20%, 20%, 20%;
   --pnft-whitelist: 255, 0, 82;
+  // Make sure they are loaded in the imported URL above.
+  --pnft-main-font: 'Poppins', sans-serif;
+  --pnft-title-font: 'Bebas Neue', cursive;
+  --pnft-button-font: 'Bebas Neue', cursive;
   color: rgb(var(--pnft-text));
 }
 

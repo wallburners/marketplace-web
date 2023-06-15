@@ -2,7 +2,7 @@
 
 // Generic styles
 .tag, .tag a {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--pnft-main-font);
   font-size: 16px;
   color: rgb(var(--pnft-highlight-text));
   white-space: nowrap;

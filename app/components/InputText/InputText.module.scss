@@ -19,7 +19,7 @@
 
   label {
     display: block;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--pnft-main-font);
     font-size: 16px;
     margin-bottom: 5px;
     color: rgb(var(--pnft-text));
@@ -35,7 +35,7 @@
     border: solid 1px rgb(var(--pnft-background));
     box-sizing: border-box;
     outline: rgb(var(--pnft-text));
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--pnft-main-font);
     font-size: 16px;
     color : rgb(var(--pnft-text));
     padding : 6px 12px;
