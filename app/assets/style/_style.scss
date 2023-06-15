@@ -44,6 +44,10 @@ html.app, body.app {
   color: rgb(var(--pnft-text));
 }
 
+.moonspace-io {
+  --pnft-highlight-text: 144,56,232;
+}
+
 .app ::marker {
   color: rgb(var(--pnft-text));
 }

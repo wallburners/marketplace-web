@@ -3,6 +3,7 @@ import { Text } from "app/components";
 import PropTypes from "prop-types";
 import Burn from "app/assets/img/rareness/burn.svg?url";
 import PNFT from "app/assets/img/rareness/pnft.svg?url";
+import Moonspace from "app/assets/img/rareness/moonspace.svg?url";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 import { useSkin } from "app/context";
@@ -12,6 +13,7 @@ export default function EditionFlag({ type, text, multiline }) {
   const skin = useSkin();
   const icon = {
     'pnft-io': PNFT,
+    'moonspace-io': Moonspace,
   }[skin] ?? Burn;
 
   function renderText(rareness) {
