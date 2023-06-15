@@ -10,6 +10,7 @@ html {
   // Page edition burn columns and headeers
   --pnft-lighter-background: 20%, 20%, 20%;
   --pnft-whitelist: 255, 0, 82;
+  color: rgb(var(--pnft-text));
 }
 
 html.app, body.app {
@@ -25,10 +26,6 @@ html.app, body.app {
   }
 }
 
-.app {
-  color: rgb(var(--pnft-text));
-}
-
 .app a {
   text-decoration: none !important;
   color: rgb(var(--pnft-text));
@@ -40,6 +37,7 @@ html.app, body.app {
   --pnft-background: 255, 255, 255;
   --pnft-dropdown-background: 200, 200, 200;
   --pnft-lighter-background: 245, 245, 245;
+  color: rgb(var(--pnft-text));
 }
 
 .app ::marker {
