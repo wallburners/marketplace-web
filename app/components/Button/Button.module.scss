@@ -56,26 +56,8 @@
     }
   }
 
-  &.small-outlined-highlight {
-    font-size: 16px;
-    padding: 8px 12px;
-    color : rgb(var(--pnft-highlight));
-    border: solid 1px rgb(var(--pnft-highlight));
-    &:hover {
-      background-color: rgba(var(--pnft-highlight), 0.7);
-    }
-  }
-  &.large-outlined-highlight {
-    font-size: 18px;
-    padding: 12px 26px;
-    color : rgb(var(--pnft-highlight));
-    border: solid 1px rgb(var(--pnft-highlight));
-    &:hover {
-      background-color: rgba(var(--pnft-highlight), 0.7);
-    }
-  }
   &.small {
-    color : rgb(var(--pnft-background));
+    color : rgb(var(--pnft-highlight-button-text, var(--pnft-background)));
     background-color: rgb(var(--pnft-highlight));
     font-size: 16px;
     padding: 8px 12px;
@@ -85,7 +67,7 @@
     }
   }
   &.large {
-    color : rgb(var(--pnft-background));
+    color : rgb(var(--pnft-highlight-button-text, var(--pnft-background)));
     background-color: rgb(var(--pnft-highlight));
     font-size: 18px;
     padding: 12px 26px;
