@@ -177,7 +177,7 @@ export default function CreateCollectorForm({ onCreated, buttonText }) {
             <label htmlFor="cgu-checkbox">
               {translation.cgu.text1}{" "}
               <Text linkTo={Domains.getConstant("CGV_URL")}
-                    targetBlank color="orange">
+                    targetBlank color="highlight">
                 {translation.cgu.text2}
               </Text>
             </label>
@@ -190,7 +190,7 @@ export default function CreateCollectorForm({ onCreated, buttonText }) {
       }
       {hasWallet && emailInUse && (<>
         <Text color="red">{translation.createCollector.myEmail}</Text>
-        <Text color="orange" onClick={() => setConfirmPassword(true)}>
+        <Text color="highlight" onClick={() => setConfirmPassword(true)}>
           {translation.message.clickHere}
         </Text>
         <Text color="red">{translation.createCollector.toAttach}</Text>

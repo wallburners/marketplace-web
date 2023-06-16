@@ -28,7 +28,7 @@ export default function SellBurnForm({ onChange, onError, initialState = {} }) {
         <Text>
           <label htmlFor="cgu-checkbox">
             {translation.cgu.text1}{" "}
-            <Text linkTo={Domains.getConstant("CGV_URL")} targetBlank color="orange">
+            <Text linkTo={Domains.getConstant("CGV_URL")} targetBlank color="highlight">
               {translation.cgu.text2}
             </Text>
           </label>

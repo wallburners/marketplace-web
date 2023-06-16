@@ -17,7 +17,7 @@ export default function EditionFlag({ type, text, multiline }) {
   }[skin] ?? Burn;
 
   function renderText(rareness) {
-    return <h3><Text color="orange">{text} {rareness}</Text></h3>;
+    return <h3><Text color="highlight">{text} {rareness}</Text></h3>;
   }
 
   function renderFlames(n) {

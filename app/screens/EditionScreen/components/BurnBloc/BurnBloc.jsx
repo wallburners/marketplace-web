@@ -69,7 +69,7 @@ export default function BurnBloc({ burn, onClickBuy }) {
 
   function renderBurnNumber() {
     if (isBurnOwner()) {
-      return <Text color="orange">N°{burn.rank}</Text>;
+      return <Text color="highlight">N°{burn.rank}</Text>;
     }
     return <Text>N°{burn.rank}</Text>;
   }

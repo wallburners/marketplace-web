@@ -48,7 +48,7 @@ export default function LoginForm({ onChange, withEmail = true }) {
           {...getInputProps("password")}
         />
       </div>
-      <Text onClick={ () => setShowLostPassword(true) } color="orange">
+      <Text onClick={ () => setShowLostPassword(true) } color="highlight">
         {translation.loginForm.lostPassword}
       </Text>
       <button type="submit" style={{display: "none"}}/>

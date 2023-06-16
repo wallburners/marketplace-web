@@ -27,7 +27,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
     } else if (work.droptimestamp) {
       return (
         <div className={style.burningInContainer}>
-          <Text type="h4" color="orange">
+          <Text type="h4" color="highlight">
             {translation.burningIn.text}
           </Text>
           <Text type="h4">{Utils.countdownFromNowToDate(work.droptimestamp).fancyText}</Text>

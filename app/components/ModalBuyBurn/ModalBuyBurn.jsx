@@ -238,7 +238,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         <li>
           <Text>{translation.modalBuyBurn.connect1}</Text>
           <Text linkTo={Domains.getConstant("MMASK_DAPP_URL") + router.asPath}
-                color='orange'>
+                color='highlight'>
             {translation.modalBuyBurn.installmmask}
           </Text>
           <Text>{translation.modalBuyBurn.connect2}</Text>
@@ -258,7 +258,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       </ul>
       <hr className="hr" />
       <Text>{translation.modalBuyBurn.noWallet}</Text>
-      <Text onClick={handleSignup} color="orange">
+      <Text onClick={handleSignup} color="highlight">
         {translation.modalBuyBurn.signup}
       </Text>
       <hr />

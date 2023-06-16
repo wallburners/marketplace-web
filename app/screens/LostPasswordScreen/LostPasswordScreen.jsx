@@ -45,7 +45,7 @@ export default function LostPasswordScreen({ token }) {
         ? (<>
           <Text>{translation.lostPassword.newPasswordOK} </Text>
           <Link href="/me">
-            <Text color="orange">{translation.lostPassword.go2Profile}</Text>
+            <Text color="highlight">{translation.lostPassword.go2Profile}</Text>
           </Link>
         </>)
         : (<>

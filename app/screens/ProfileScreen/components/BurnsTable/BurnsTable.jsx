@@ -133,7 +133,7 @@ export default function BurnsTable() {
       return (<>
         <div className={style.titleContainer}>
           <div className={`${style.title} ${mode === MODE.ALL && style.active}`} onClick={() => setMode(MODE.ALL)}>
-            <Text type="h4" color={mode === MODE.ALL ? "orange" : ""}>
+            <Text type="h4" color={mode === MODE.ALL ? "highlight" : ""}>
               {translation.profileBurnTable.myBurns} ({myBurnsList.length})
             </Text>
           </div>
@@ -142,7 +142,7 @@ export default function BurnsTable() {
               className={`${style.title} ${mode === MODE.ON_SALE && style.active}`}
               onClick={() => setMode(MODE.ON_SALE)}
             >
-              <Text type="h4" color={mode === MODE.ON_SALE ? "orange" : ""}>
+              <Text type="h4" color={mode === MODE.ON_SALE ? "highlight" : ""}>
                 {translation.profileBurnTable.myBurnsOnSale} ({numberOfWorksOnSale})
               </Text>
             </div>
@@ -155,13 +155,13 @@ export default function BurnsTable() {
         <Text type="small">
           {translation.profileBurnTable.preamble.afterIcon}
         </Text>
-        <Text type="small" color="orange" linkTo={translation.iOSAppURL}>
+        <Text type="small" color="highlight" linkTo={translation.iOSAppURL}>
           {translation.profileBurnTable.preamble.iOSAppText}
         </Text>
         <Text type="small">
           {translation.profileBurnTable.preamble.betweenPlatforms}
         </Text>
-        <Text type="small" color="orange" linkTo={translation.androidAppURL}>
+        <Text type="small" color="highlight" linkTo={translation.androidAppURL}>
           {translation.profileBurnTable.preamble.androidAppText}
         </Text>
         <Text type="small">.</Text>

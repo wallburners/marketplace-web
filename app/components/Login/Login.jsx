@@ -130,7 +130,7 @@ export default function Login({ onDone }) {
             { loginForm && (<div className={style.createAccount}>
               <Text>{translation.loginComponent.signupText}</Text>
               <Text onClick={() => setShowModalCreateCollector(true)}
-                    color="orange">
+                    color="highlight">
                 {translation.loginComponent.signupLink}
               </Text>
             </div>)}

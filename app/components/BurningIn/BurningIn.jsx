@@ -29,7 +29,7 @@ export default function BurningIn({ timestamp, type, id }) {
   return (
     <div className={style.container}>
       <div>
-        <Text color="orange" type="h4">
+        <Text color="highlight" type="h4">
           {translation.burningIn.text}
         </Text>
       </div>

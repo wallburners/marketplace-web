@@ -75,11 +75,11 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
       ? (<Modal closable={false}>
         <div>
           <Text>{translation.modalTransferBurn.appNotInstalled}</Text>
-          <Text color="orange" linkTo={translation.iOSAppURL}>
+          <Text color="highlight" linkTo={translation.iOSAppURL}>
             {translation.modalTransferBurn.appleStore}
           </Text>
           <Text>{translation.modalTransferBurn.or}</Text>
-          <Text color="orange" linkTo={translation.androidAppURL}>
+          <Text color="highlight" linkTo={translation.androidAppURL}>
             {translation.modalTransferBurn.playStore}
           </Text>
           <Text>.</Text>
@@ -115,11 +115,11 @@ export default function ModalTransferBurn({ myburn, transferPage = false, payloa
               <Text type="h5">{translation.modalTransferBurn.step} 1</Text>
               <div>
                 <Text>{translation.modalTransferBurn.step1}</Text>
-                <Text color="orange" linkTo={translation.iOSAppURL}>
+                <Text color="highlight" linkTo={translation.iOSAppURL}>
                   {translation.modalTransferBurn.appleStore}
                 </Text>
                 <Text>{translation.modalTransferBurn.or}</Text>
-                <Text color="orange" linkTo={translation.androidAppURL}>
+                <Text color="highlight" linkTo={translation.androidAppURL}>
                   {translation.modalTransferBurn.playStore}
                 </Text>
                 <Text>.</Text>
