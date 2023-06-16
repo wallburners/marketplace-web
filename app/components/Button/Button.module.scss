@@ -59,39 +59,39 @@
   &.small-outlined-orange {
     font-size: 16px;
     padding: 8px 12px;
-    color : rgb(var(--pnft-highlight-text));
-    border: solid 1px rgb(var(--pnft-highlight-text));
+    color : rgb(var(--pnft-highlight));
+    border: solid 1px rgb(var(--pnft-highlight));
     &:hover {
-      background-color: rgba(var(--pnft-highlight-text), 0.7);
+      background-color: rgba(var(--pnft-highlight), 0.7);
     }
   }
   &.large-outlined-orange {
     font-size: 18px;
     padding: 12px 26px;
-    color : rgb(var(--pnft-highlight-text));
-    border: solid 1px rgb(var(--pnft-highlight-text));
+    color : rgb(var(--pnft-highlight));
+    border: solid 1px rgb(var(--pnft-highlight));
     &:hover {
-      background-color: rgba(var(--pnft-highlight-text), 0.7);
+      background-color: rgba(var(--pnft-highlight), 0.7);
     }
   }
   &.small {
     color : rgb(var(--pnft-background));
-    background-color: rgb(var(--pnft-highlight-text));
+    background-color: rgb(var(--pnft-highlight));
     font-size: 16px;
     padding: 8px 12px;
-    border : solid 1px rgb(var(--pnft-highlight-text));
+    border : solid 1px rgb(var(--pnft-highlight));
     &:hover {
-      background-color: rgba(var(--pnft-highlight-text), 0.7);
+      background-color: rgba(var(--pnft-highlight), 0.7);
     }
   }
   &.large {
     color : rgb(var(--pnft-background));
-    background-color: rgb(var(--pnft-highlight-text));
+    background-color: rgb(var(--pnft-highlight));
     font-size: 18px;
     padding: 12px 26px;
-    border : solid 1px rgb(var(--pnft-highlight-text));
+    border : solid 1px rgb(var(--pnft-highlight));
     &:hover {
-      background-color: rgba(var(--pnft-highlight-text), 0.7);
+      background-color: rgba(var(--pnft-highlight), 0.7);
     }
   }
   img, span {

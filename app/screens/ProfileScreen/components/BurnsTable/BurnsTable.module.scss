@@ -14,7 +14,7 @@ $paddingHorizontal : 50px;
   .title {
     cursor: pointer;
     &.active {
-      border-bottom: solid 2px rgb(var(--pnft-highlight-text));
+      border-bottom: solid 2px rgb(var(--pnft-highlight));
     }
   }
 }
@@ -113,7 +113,7 @@ $paddingHorizontal : 50px;
     height: 100px;
     .onSaleBadge {
       position: absolute;
-      background-color: rgb(var(--pnft-highlight-text));
+      background-color: rgb(var(--pnft-highlight));
       z-index: 1;
       top : 0;
       right : 0;

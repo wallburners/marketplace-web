@@ -3,7 +3,7 @@
 @import "_breakpoints.scss";
 
 html {
-  --pnft-highlight-text: 100%, 50%, 0%;
+  --pnft-highlight: 100%, 50%, 0%;
   --pnft-text: 100%, 100%, 100%;
   --pnft-background: 0%, 0%, 0%;
   --pnft-dropdown-background: 20%, 20%, 20%;
@@ -26,7 +26,7 @@ html.app, body.app {
     background-color: rgba(var(--pnft-background), 0.3); /* or add it to the track */
   }
   *::-webkit-scrollbar-thumb {
-    background: rgba(var(--pnft-highlight-text), 0.8);
+    background: rgba(var(--pnft-highlight), 0.8);
   }
 }
 
@@ -36,7 +36,7 @@ html.app, body.app {
 }
 
 .pnft-io {
-  --pnft-highlight-text: 0, 150, 255;
+  --pnft-highlight: 0, 150, 255;
   --pnft-text: 0, 0, 0;
   --pnft-background: 255, 255, 255;
   --pnft-dropdown-background: 200, 200, 200;
@@ -45,7 +45,7 @@ html.app, body.app {
 }
 
 .moonspace-io {
-  --pnft-highlight-text: 144,56,232;
+  --pnft-highlight: 144,56,232;
 }
 
 .app ::marker {
