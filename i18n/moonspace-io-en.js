@@ -1,12 +1,12 @@
 const app = {
-  cgv: "https://moonspace.io/cgu_en",
-  iOSAppURL: "https://apps.apple.com/fr/app/wall-burners-reader/id1606913976?l=en",
-  androidAppURL: "https://play.google.com/store/apps/details?id=art.wallburners.view",
+  cgv: "https://www.moonspace.io/terms-of-sales",
+  iOSAppURL: "https://apps.apple.com/app/id6450519395?l=en",
+  androidAppURL: "https://play.google.com/store/apps/details?id=io.moonspace.view",
   menu: [
-    { url: "https://moonspace.io/about_en/", label: "About" },
-    { url: "https://moonspace.io/contact_en/", label: "contact" },
+    { url: "https://www.moonspace.io/solution/", label: "Solution" },
+    { url: "https://www.moonspace.io/contact-us/", label: "Contact us" },
   ],
-  homeUrl: "https://moonspace.io/home_en",
+  homeUrl: "https://www.moonspace.io",
   message: {
     noMetaMask: "You must install Metamask to use Moonspace",
   },
