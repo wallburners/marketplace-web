@@ -13,8 +13,8 @@ export default function Availability({ left, total }) {
 
   return (
     <div>
-      <Text type="bold">{available}</Text>
-      <Text>/{_total} </Text>
+      <Text type="bold">{left}</Text>
+      <Text>/{total} </Text>
       <Text>{translation.burnAvailable(available)}</Text>
     </div>
   );
