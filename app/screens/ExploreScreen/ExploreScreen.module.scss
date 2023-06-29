@@ -76,8 +76,13 @@
     }
   }
   .artworkListContainer {
-    > div {
-      margin-bottom: 20px;
+    --multiplier: calc(800px - 100%);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    a {
+      flex-grow: 1;
+      flex-basis: calc(var(--multiplier) * 999);
     }
   }
   .mapContainer {
