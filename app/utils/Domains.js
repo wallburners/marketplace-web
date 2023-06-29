@@ -67,6 +67,24 @@ const data = {
     ].find(({re}) => host.match(re));
     return result?.proto ?? 'personalnft';
   },
+  SOCIAL: (host) => {
+    const result = [
+      { re: /99cameras\.club/, social: [
+        { network: 'discord', url: 'https://discord.gg/rxmTFw4VWx' },
+        { network: 'instagram', url: 'https://www.instagram.com/99_cameras_club' },
+        { network: 'pinterest', url: 'https://www.pinterest.fr/99camerasclub/99-cameras-club/' },
+        { network: 'twitter', url: 'https://twitter.com/99camerasclub' },
+        { network: 'facebook', url: 'https://www.facebook.com/99CamerasClub' },
+      ]},
+      { re: /moonspace\.io/, social: [] },
+      { re: /wallburners\.art/, social: [
+        { network: 'instagram', url: 'https://www.instagram.com/wallburners' },
+        { network: 'discord', url: 'https://discord.gg/wallburners' },
+        { network: 'twitter', url: 'https://twitter.com/wallburnersart' },
+      ]},
+    ].find(({re}) => host.match(re));
+    return result?.social ?? [];
+  },
 };
 
 function getConstant(

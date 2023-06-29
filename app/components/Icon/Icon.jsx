@@ -11,6 +11,7 @@ import FacebookSvg from 'app/assets/img/icon/facebook.svg';
 import DiscordSvg from 'app/assets/img/icon/discord.svg';
 import TwitterSvg from 'app/assets/img/icon/twitter.svg';
 import LinkedinSvg from 'app/assets/img/icon/linkedin.svg';
+import PinterestSvg from 'app/assets/img/icon/pinterest.svg';
 import CloseSvg from 'app/assets/img/icon/close.svg';
 import RedcloseSvg from 'app/assets/img/icon/redclose.svg';
 import EyeSvg from 'app/assets/img/icon/eye.svg';
@@ -50,6 +51,7 @@ const iconMapping = {
   'discord': DiscordSvg,
   'facebook': FacebookSvg,
   'instagram': InstagramSvg,
+  'pinterest': PinterestSvg,
   'check': CheckSvg,
   'unsafe': UnsafeSvg,
   'etherscan': EtherscanSvg,

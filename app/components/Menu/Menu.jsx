@@ -12,7 +12,7 @@ import {
 import Link from "next/link";
 import { userService } from "app/services";
 import useTranslation from "i18n";
-import { Utils } from "app/utils";
+import { Domains, Utils } from "app/utils";
 import { LanguageSwitch } from "./components";
 
 export default function Menu({ onClose, getPageForLn }) {
@@ -99,6 +99,7 @@ export default function Menu({ onClose, getPageForLn }) {
       }
     </>);
   }
+  const social = Domains.getConstant("SOCIAL");
 
   return (
     <>
@@ -121,23 +122,17 @@ export default function Menu({ onClose, getPageForLn }) {
           </div>
           <div className={style.bottomContainer}>
             <LanguageSwitch getPageForLn={getPageForLn} />
-            <div className={style.socialContainer}>
-              <Link href="https://www.instagram.com/wallburners/">
-                <a target="_blank" rel="noreferrer">
-                  <Icon name="instagram" size={18} pointer />
-                </a>
-              </Link>
-              <Link href="https://discord.gg/wallburners">
-                <a target="_blank" rel="noreferrer">
-                  <Icon name="discord" size={18} pointer />
-                </a>
-              </Link>
-              <Link href="https://twitter.com/wallburnersart">
-                <a target="_blank" rel="noreferrer">
-                  <Icon name="twitter" size={18} pointer />
-                </a>
-              </Link>
-            </div>
+            { social.length > 0 &&
+              <div className={style.socialContainer}>
+                { social.map( (social) => (
+                  <Link href={social.url}>
+                    <a target="_blank" rel="noreferrer">
+                      <Icon name={social.network} size={18} pointer />
+                    </a>
+                  </Link>
+                )) }
+              </div>
+            }
           </div>
         </div>
       </div>
