@@ -25,7 +25,7 @@ const app = {
   sell: "Sell",
   burnAvailable: c => "available",
   burnNotAvailable: "Not available",
-  burnsList: "Collectibles(s)",
+  burnsList: "Collectible(s)",
   burnCount: c => "collectible" + (c > 1 ? "s" : ""),
   backToWork: "Back to work",
   seeBurnsList: "View full content",

@@ -24,7 +24,7 @@ const app = {
   sell: "Vendre",
   burnAvailable: c => "disponible" + (c > 1 ? "s" : ""),
   burnNotAvailable: "Indisponible",
-  burnsList: "Collectibles(s)",
+  burnsList: "Collectible(s)",
   burnCount: c => "collectible" + (c > 1 ? "s" : ""),
   backToWork: "Retourner à l'oeuvre",
   seeBurnsList: "Voir tout le contenu",
