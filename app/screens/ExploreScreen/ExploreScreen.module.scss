@@ -76,6 +76,8 @@
     }
   }
   .artworkListContainer {
+    // Advanced CSS. See here for more details:
+    // https://heydonworks.com/article/the-flexbox-holy-albatross-reincarnated/
     --multiplier: calc(800px - 100%);
     display: flex;
     flex-wrap: wrap;
