@@ -39,11 +39,11 @@ export default function Signup({ finalPath }) {
 
   return (<>
     <Header title="signup" />
-    { loading
-      ? <Loader size="100px"/>
-      : <Modal>
-        <Login onDone={() => router.push(finalPath)} />
-      </Modal>
-    }
+    <Modal closable={false}>
+      { loading
+        ? <Loader size="100px"/>
+        : <Login onDone={() => router.push(finalPath)} />
+      }
+    </Modal>
   </>);
 }
