@@ -198,7 +198,10 @@ export default function EditionScreen({ work, edition }) {
             { renderProfile() }
           </div>
           <div className={style.containerTextDescription}>
-            <Description truncHeight={200}>{edition.techdetails}</Description>
+            <Description truncHeight={200}
+                         overlayColor="var(--pnft-background)">
+              {edition.techdetails}
+            </Description>
           </div>
           <div className={style.wrapperCenter} style={{ width: wrapperCenterWidth }}>
             <ImageWithVisualizer src={mainImg} border="true">
