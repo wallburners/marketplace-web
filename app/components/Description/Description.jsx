@@ -5,7 +5,7 @@ import useTranslation from "../../../i18n";
 
 export default function Description({
   truncHeight,
-  overlayColor = "#242525",
+  overlayColor = "var(--pnft-lighter-background)",
   children,
   overlay = true,
 }) {
@@ -20,9 +20,9 @@ export default function Description({
       const divStyle = {height: truncHeight};
       const seeMoreStyle = {};
       if (overlay) {
-        divStyle.background = `linear-gradient(to bottom, ${overlayColor}00 0%, ${overlayColor}ff 87%)`;
+        divStyle.background = `linear-gradient(to bottom, rgba(${overlayColor}, 0) 0%, rgba(${overlayColor}, 100%) 87%)`;
       } else {
-        seeMoreStyle['background-color'] = overlayColor;
+        seeMoreStyle['background-color'] = `rgb(${overlayColor})`;
       }
       return (
         <div

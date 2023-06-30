@@ -238,7 +238,7 @@ export default function EditionScreen({ work, edition }) {
                 { renderProfile() }
               </div>
               <div className={style.containerTextDescription}>
-                <Description truncHeight={200} overlayColor="#2A2A2A">
+                <Description truncHeight={200} >
                   {edition.techdetails}
                 </Description>
               </div>

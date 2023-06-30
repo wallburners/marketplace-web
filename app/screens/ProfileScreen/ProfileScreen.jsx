@@ -67,7 +67,7 @@ export default function ProfileScreen() {
       { user && Object.keys(user).length !== 0
         ? (
           <>
-            <Description key={Utils.random(4)} truncHeight={150}>
+            <Description key={Utils.random(4)}>
               {user.description || ""}
             </Description>
             <div className={style.socialContainer}>

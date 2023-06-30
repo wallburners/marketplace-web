@@ -205,7 +205,7 @@ export default function WorkScreen({ work = {} }) {
         <Container>
           { renderTop() }
           <div className={style.descriptionContainer}>
-            <Description truncHeight={200} overlayColor="#121212">
+            <Description truncHeight={200} overlayColor="var(--pnft-background)">
               {work.description}
             </Description>
           </div>

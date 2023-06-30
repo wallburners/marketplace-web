@@ -55,7 +55,6 @@ export default function HeaderBloc({ artist, collector, curator }) {
       <div className={style.informationsContainer}>
         <Description
           truncHeight={150}
-          overlayColor={skin === "pnft-io" ? "#FFFFFF" : undefined}
         >
           {data.description}
         </Description>
