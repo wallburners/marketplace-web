@@ -108,6 +108,9 @@ export default function CreateCollectorForm({ onCreated, buttonText }) {
           } catch (err) {
             setEmailInUse(true);
           }
+        } else {
+          console.log('Email in use with wallet');
+          setEmailInUse(true);
         }
       } else {
         console.error(error);
