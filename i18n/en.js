@@ -151,6 +151,7 @@ const app = {
       continuePurchase: "Continue with my purchase",
       error: "For security reasons you have been taken off the whitelist for 10 minutes.",
     },
+    maxMintError: (max) => `You have already minted the maximum allowed number of collectibles (${max}).`,
   },
   modalMint: {
     title: "Mint your collectible",

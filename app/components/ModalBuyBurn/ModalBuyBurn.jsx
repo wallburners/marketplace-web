@@ -137,8 +137,14 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     setClosable(true);
     setTransactionStatus("ERROR");
     const err = translation.modalBuyBurn.errors[error.code];
-    const msg = (err ? err : error.message)
-      + (_whitelist ? `. ${translation.modalBuyBurn.banFromWL.error}` : "");
+    let msg;
+    if (error?.response?.status === 409 && error?.response?.data[0]?.max) {
+      const { max } = error.response.data[0];
+      msg = translation.modalBuyBurn.maxMintError(max);
+    } else {
+      msg = (err ? err : error.message)
+        + (_whitelist ? `. ${translation.modalBuyBurn.banFromWL.error}` : "");
+    }
     if (_whitelist) {
       // No need to ask user for confirmation, he does not have any other option
       setWhitelisted(false);

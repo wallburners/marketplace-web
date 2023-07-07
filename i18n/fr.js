@@ -149,6 +149,7 @@ const app = {
       continuePurchase: "Finaliser mon achat",
       error: "Pour des raisons de sécurité vous avez été retiré de la whitelist pour 10 minutes.",
     },
+    maxMintError: (max) => `Le nombre maximum de mints autorisés est de ${max} et vous l'avez déjà atteint.`,
   },
   modalMint: {
     title: "Mint de votre collectible",
