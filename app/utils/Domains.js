@@ -76,7 +76,10 @@ const data = {
         { network: 'twitter', url: 'https://twitter.com/99camerasclub' },
         { network: 'facebook', url: 'https://www.facebook.com/99CamerasClub' },
       ]},
-      { re: /moonspace\.io/, social: [] },
+      { re: /moonspace\.io/, social: [
+        { network: 'discord', url: 'https://discord.gg/lcdlab' },
+        { network: 'twitter', url: 'https://twitter.com/MoonSpaceLab' },
+      ] },
       { re: /wallburners\.art/, social: [
         { network: 'instagram', url: 'https://www.instagram.com/wallburners' },
         { network: 'discord', url: 'https://discord.gg/wallburners' },
