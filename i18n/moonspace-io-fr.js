@@ -3,6 +3,7 @@ const app = {
   iOSAppURL: "https://apps.apple.com/app/id6450519395?l=fr",
   androidAppURL: "https://play.google.com/store/apps/details?id=io.moonspace.view&hl=fr",
   menu: [
+    { url: "https://www.moonspace.io/", label: "Home" },
     { url: "https://www.moonspace.io/solution/", label: "Solution" },
     { url: "https://www.moonspace.io/contact-us/", label: "Contactez-nous" },
   ],
