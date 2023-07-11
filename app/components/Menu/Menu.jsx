@@ -124,8 +124,8 @@ export default function Menu({ onClose, getPageForLn }) {
             <LanguageSwitch getPageForLn={getPageForLn} />
             { social.length > 0 &&
               <div className={style.socialContainer}>
-                { social.map( (social) => (
-                  <Link href={social.url}>
+                { social.map( (social, idx) => (
+                  <Link href={social.url} key={idx} >
                     <a target="_blank" rel="noreferrer">
                       <Icon name={social.network} size={18} pointer />
                     </a>
