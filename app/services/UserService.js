@@ -29,6 +29,10 @@ class UserService {
   }
 
   async getCurrentWalletAddress() {
+    console.log(window?.ethereum);
+    console.log(window?.ethereum?.providers);
+    console.log(window?.phantom);
+    console.log(window?.phantom?.ethereum);
     try {
       // Always request it. If it's alreeady the right one, nothing happens.
       let wishedChainId = getChainFromURL();
