@@ -32,7 +32,8 @@ Cheers,`,
     preamble: {
       afterIcon: "menu and scan the QRcode with the Moonspace application available ",
     },
-    noBurnsURL: "https://moonspace.io",
+    noBurnsURL: "https://mp.moonspace.io/edition/50",
+    noBurnsButton: "Free mint",
   },
   cgu: {
     text2: "Moonspace terms and conditions",

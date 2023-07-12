@@ -32,6 +32,8 @@ A bientôt,`,
     preamble: {
       afterIcon: " et scannez le QRcode avec l'application Moonspace disponible ",
     },
+    noBurnsURL: "https://mp.moonspace.io/edition/50",
+    noBurnsButton: "Free mint",
   },
   cgu: {
     text2: "conditions de vente de Moonspace",
