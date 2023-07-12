@@ -62,7 +62,6 @@ const app = {
   ],
   homeUrl: "/",
   message: {
-    noMetaMask: "You must install Metamask to buy collectibles with cryptos",
     formEthInput: "Digits only, decimal separator is dot",
     formEmailInput: "The email entered is not valid",
     formPasswordSize: "8 characters minimum",
@@ -143,8 +142,8 @@ const app = {
     noWallet: "You don't have a crypto wallet ? ",
     signup: "Create an account to pay in Euros.",
     importantNote: "Important note:",
-    note1: "If you connect/sign-up via Metamask, your purchase will be in ETH. Your burn will be minted on the Ethereum chain.",
-    note2: "If you do not have a Metamask wallet, your purcahse will be in Euros. Your collectible will be safely stored in your account and you will be able to mint it anytime.",
+    note1: "If you connect/sign-up with your wallet, your purchase will be in ETH. Your burn will be minted on the Ethereum chain.",
+    note2: "If you do not have a wallet, your purcahse will be in Euros. Your collectible will be safely stored in your account and you will be able to mint it anytime.",
     banFromWL: {
       text: "If you cancel your purchase now, you will be temporarily removed from the whitelist for 10 minutes for security reasons.",
       banMe: "I understand, take me off the whitelist",
@@ -162,7 +161,7 @@ const app = {
     success: "You successfully minted the collectible. Congratulations !",
   },
   transactionStatus: {
-    pending: "Waiting for MetaMask",
+    pending: "Waiting for your wallet validation",
     running: "Waiting for the blockchain validation, please do not close this window...",
     runningCC: "Waiting for your bank's approval, please do not close this window...",
     confirm: value => `Transaction confirmation : ${value} nodes`,
@@ -201,6 +200,9 @@ Cheers,`,
     confirmSell: "Confirm sale",
     attachWallet: "Attach your wallet",
     verifEmail: "Validate email",
+  },
+  profile: {
+    noWalletOnAttach: url => `<p>No Wallet detected. Please <a href=${url}>install Metamask</a></p>`,
   },
   profileBurnTable: {
     preamble: {

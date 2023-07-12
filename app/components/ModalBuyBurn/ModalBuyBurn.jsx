@@ -7,7 +7,6 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { Constants, Domains } from "app/utils";
 import { LoginForm, CreateCollectorForm } from "app/forms";
-import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import useTranslation from "i18n";
 
@@ -32,7 +31,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
   const translation = useTranslation();
-  const { isMetaMaskInstalled } = useMetaMask();
   const [buyPrep, setBuyPrep] = useState();
   //  Depending whether we are buying a specific burn (burn and edition exist)
   // or an unrevealed one (only work defined)

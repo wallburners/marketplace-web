@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Header } from "pagesComponents";
 import { Loader, ModalCreateCollector } from "app/components";
-import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import { userService } from "app/services";
 
@@ -14,7 +13,6 @@ export async function getServerSideProps({ params: { path } }) {
 export default function Signup({ finalPath }) {
   const router = useRouter();
   const { user, setUser } = useAuth();
-  const { isMetaMaskInstalled } = useMetaMask();
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {

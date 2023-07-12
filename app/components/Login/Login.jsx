@@ -12,7 +12,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import useTranslation from "i18n";
 import { userService } from "app/services";
-import { useMetaMask } from "app/hooks";
 import { Domains, Utils } from "app/utils";
 import { LoginForm } from "app/forms";
 
@@ -27,7 +26,6 @@ export default function Login({ onDone }) {
 
   const { user, setUser } = useAuth();
   const translation = useTranslation();
-  const { isMetaMaskInstalled } = useMetaMask();
   const router = useRouter();
 
   async function handleLogin(e) {

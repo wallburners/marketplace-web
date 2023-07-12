@@ -21,9 +21,6 @@ const app = {
     { url: "/contact_en/", label: "contact" },
   ],
   homeUrl: "/home_en",
-  message: {
-    noMetaMask: "You must install Metamask to use Wall Burners",
-  },
   modalSellBurn: {
     title: "Sell a burn",
     description:
@@ -43,7 +40,7 @@ const app = {
     success: "You successfully bought the burn. Congratulations !",
     secondarySaleNotFiat: "This burn can only be bought in ETH. Please connect a wallet.",
     titleLogin: "Connect to Wallburners",
-    note2: "If you do not have a Metamask wallet, your purcahse will be in Euros. Your burn will be safely stored in your account and you will be able to mint it anytime.",
+    note2: "If you do not have a wallet, your purcahse will be in Euros. Your burn will be safely stored in your account and you will be able to mint it anytime.",
   },
   modalMint: {
     title: "Mint your burn",

@@ -33,9 +33,6 @@ const app = {
     { url: "https://99cameras.club/discover-the-99-cameras", label: "The collection" },
   ],
   homeUrl: "https://99cameras.club/",
-  message: {
-    noMetaMask: "You must install Metamask to access 99 Cameras",
-  },
   modalSellBurn: {
     title: "Sell a collectible",
     amountLabel: "Set a sell price",
@@ -56,8 +53,8 @@ const app = {
     success: "You successfully purchased a collectible. Congratulations !",
     secondarySaleNotFiat: "This collectible can only be purchased in ETH. Please connect a wallet.",
     titleLogin: "Connect to 99 Cameras",
-    note1: "If you connect/sign-up via Metamask, your purchase will be in ETH. Your collectible will be minted on the Ethereum chain.",
-    note2: "If you do not have a Metamask wallet, your purcahse will be in Euros. Your collectible will be safely stored in your account and you will be able to mint it anytime.",
+    note1: "If you connect/sign-up  with your wallet, your purchase will be in ETH. Your collectible will be minted on the Ethereum chain.",
+    note2: "If you do not have a wallet, your purcahse will be in Euros. Your collectible will be safely stored in your account and you will be able to mint it anytime.",
   },
   modalMint: {
     title: "Mint your collectible",

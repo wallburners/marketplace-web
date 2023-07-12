@@ -29,18 +29,18 @@ class UserService {
   }
 
   async getCurrentWalletAddress() {
-    console.log(window?.ethereum);
-    console.log(window?.ethereum?.providers);
-    console.log(window?.phantom);
-    console.log(window?.phantom?.ethereum);
     try {
       // Always request it. If it's alreeady the right one, nothing happens.
-      let wishedChainId = getChainFromURL();
+      const wishedChainId = getChainFromURL();
       console.debug(`Forcing switch to ${wishedChainId}`);
       await window.ethereum.request({
         method: 'wallet_switchEthereumChain',
         params: [{ chainId: wishedChainId }],
       });
+    } catch (error) {
+      console.warn('Not able to force switch. Proceeding.', error);
+    }
+    try {
       const Web3 = (await import('app/utils/Web3')).default;
       await Web3.eth.requestAccounts();
       let accounts = await Web3.eth.getAccounts();

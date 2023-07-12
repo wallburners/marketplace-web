@@ -13,12 +13,12 @@ import {
   Text,
 } from "app/components";
 import style from "./ProfileScreen.module.scss";
-import { Utils } from "app/utils";
+import { Utils, Domains } from "app/utils";
 import { BurnsTable, ModalEditProfile } from "./components";
 import useTranslation from "i18n";
-import { useMetaMask } from "app/hooks";
 import { useAuth } from "app/context";
 import Image from "next/image";
+import { useRouter } from "next/router";
 
 export default function ProfileScreen() {
   const { user, setUser } = useAuth();
@@ -26,8 +26,8 @@ export default function ProfileScreen() {
   const translation = useTranslation();
   const [showModalEditProfile, setShowModalEditProfile] = useState(false);
   const [showModalVerifyEmail, setShowModalVerifyEmail] = useState(false);
-  const { isMetaMaskInstalled } = useMetaMask();
   const [error, setError] = useState();
+  const router = useRouter();
 
   function goHome() {
     window.location.href = translation.homeUrl;
@@ -82,19 +82,18 @@ export default function ProfileScreen() {
   }
 
   async function attachWallet() {
-    // This will trigger metamask install if not present
-    const installed = await isMetaMaskInstalled();
-    if (installed) {
-      try {
-        const newUser = await userService.attachWallet();
-        setUser(newUser);
-      } catch (err) {
-        console.error(err);
-        if (err.message === userService.DUPLICATE_WALLET) {
-          setError(translation.message.walletAlreadyInUse);
-        } else {
-          setError(err.message);
-        }
+    try {
+      const newUser = await userService.attachWallet();
+      setUser(newUser);
+    } catch (err) {
+      console.error(err);
+      if (err.message === userService.DUPLICATE_WALLET) {
+        setError(translation.message.walletAlreadyInUse);
+      } else if (err.message === userService.NO_METAMASK) {
+        const url = Domains.getConstant("MMASK_DAPP_URL") + router.asPath;
+        setError(translation.profile.noWalletOnAttach(url));
+      } else {
+        setError(err.message);
       }
     }
   }
@@ -194,7 +193,7 @@ export default function ProfileScreen() {
       />}
       {error &&
         <Modal onClose={ () => setError() }>
-          <Text>{error}</Text>
+          <Description>{error}</Description>
         </Modal>
       }
       {renderProfile()}

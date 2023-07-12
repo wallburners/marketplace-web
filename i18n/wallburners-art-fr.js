@@ -15,9 +15,6 @@ const app = {
     { url: "/backtothestreet_fr/", label: "back to the street" },
     { url: "/contact_fr/", label: "contactez-nous" },
   ],
-  message: {
-    noMetaMask: "Vous devez installer Metamask pour utiliser Wallburners",
-  },
   modalSellBurn: {
     title: "Vendre un burn",
     description:
@@ -37,8 +34,8 @@ const app = {
     success: "Le burn a bien été acheté !",
     secondarySaleNotFiat: "Ce burn ne peut être acheté qu'en ETH. Merci de connecter votre wallet.",
     titleLogin: "Se connecter à Wallburners",
-    note1: "Si vous vous connectez avec Metamask, votre achat se fera en ETH. Votre burn sera minté sur la chaine Ethereum.",
-    note2: "Si vous n'avez pas de wallet Metamask, votre achat se fera en Euros. Votre burn sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
+    note1: "Si vous vous connectez avec un wallet, votre achat se fera en ETH. Votre burn sera minté sur la chaine Ethereum.",
+    note2: "Si vous n'avez pas de wallet, votre achat se fera en Euros. Votre burn sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
   },
   modalMint: {
     title: "Mint de votre burn",

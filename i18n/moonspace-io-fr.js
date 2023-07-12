@@ -8,9 +8,6 @@ const app = {
     { url: "https://www.moonspace.io/contact-us/", label: "Contactez-nous" },
   ],
   homeUrl: "https://www.moonspace.io",
-  message: {
-    noMetaMask: "Vous devez installer Metamask pour utiliser Moonspace",
-  },
   modalSellBurn: {
     description:
       "<p>Le prix saisi n'inclut pas les gas fees qui seront à la charge de l'acheteur.</p><p>Toute offre correspondant au prix de vente sera immédiatment acceptée.</p><p>Moonspace prend une transaction de 5% dont une partie revient à l'artiste original. Ainsi vous ne recevrez que 95% du montant indiqué ici.</p>",

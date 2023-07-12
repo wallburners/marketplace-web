@@ -60,7 +60,6 @@ const app = {
   ],
   homeUrl: "/",
   message: {
-    noMetaMask: "Merci d'installer Metamask pour utiliser ce service",
     formEthInput: "La saisie doit être numérique, séparée par des points",
     formEmailInput: "L'adresse saisie n'est pas valide",
     formPasswordSize: "8 caractères minimum",
@@ -141,8 +140,8 @@ const app = {
     noWallet: "Pas de wallet crypto ? ",
     signup: "Créer un compte pour payer en Euros.",
     importantNote: "Note importante:",
-    note1: "Si vous vous connectez avec Metamask, votre achat se fera en ETH. Votre collectible sera minté sur la chaine Ethereum.",
-    note2: "Si vous n'avez pas de wallet Metamask, votre achat se fera en Euros. Votre collectible sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
+    note1: "Si vous vous connectez avec votre wallet, votre achat se fera en ETH. Votre collectible sera minté sur la chaine Ethereum.",
+    note2: "Si vous n'avez pas de wallet, votre achat se fera en Euros. Votre collectible sera conservé en toute sécurité dans votre compte et vous pourrez le minter plus tard quand vous le souhaitez.",
     banFromWL: {
       text: "Si vous interrompez votre achat maintenant vous n'aurez plus accès aux bénéfices de la whitelist pour 10 minutes environ.",
       banMe: "OK, retirez-moi temporairement de la whitelist",
@@ -160,7 +159,7 @@ const app = {
     success: "Le mint s'est bien déroulé !",
   },
   transactionStatus: {
-    pending: "En attente de MetaMask",
+    pending: "En attente de validation dans votre wallet",
     running: "En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...",
     runningCC: "Validation par votre banque en cours, merci de ne pas fermer la fenêtre ...",
     confirm: value => `Confirmation de la transaction : ${value} noeuds`,
@@ -199,6 +198,9 @@ A bientôt,`,
     confirmSell: "Confirmer la mise en vente",
     attachWallet: "Associer son wallet",
     verifEmail: "Valider mon email",
+  },
+  profile: {
+    noWalletOnAttach: url => `<p>Aucun wallet detecté. Merci <a href=${url}>d'installer Metamask</a></p>`,
   },
   profileBurnTable: {
     preamble: {
