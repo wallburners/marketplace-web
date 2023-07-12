@@ -20,7 +20,7 @@ export default function Signup({ finalPath }) {
       userService.login().then((_user) => {
         if (_user?.id) {
           setUser(_user);
-          router.push(finalPath);
+          router.replace(finalPath);
         } else {
           setLoading(false);
         }
@@ -36,11 +36,11 @@ export default function Signup({ finalPath }) {
   }, [user, setUser, router, finalPath]);
 
   return (<>
-    <Header title="signup" />
+    <Header title="login" />
     <Modal closable={false}>
       { loading
         ? <Loader size="100px"/>
-        : <Login onDone={() => router.push(finalPath)} />
+        : <Login onDone={() => router.replace(finalPath)} />
       }
     </Modal>
   </>);
