@@ -76,7 +76,7 @@ export default function WorkScreen({ work = {} }) {
   }
 
   function renderBirth() {
-    if (work.timestamp > 0) {
+    if (work.timestamp !== undefined) {
       return (
         <div>
           <h2><Text>{Utils.toFullYear(work.timestamp)}</Text></h2>
