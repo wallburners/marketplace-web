@@ -15,6 +15,7 @@ import {
   Text,
 } from "app/components";
 import { EditionBloc, ModalShare } from "./components";
+import { useSkin } from "app/context";
 import { Utils } from "app/utils";
 import useTranslation from "i18n";
 
@@ -26,6 +27,7 @@ export default function WorkScreen({ work = {} }) {
   const [showModalShare, setShowModalShare] = useState(false);
   const stickyColumnRef = useRef();
   const translation = useTranslation();
+  const skin = useSkin();
 
   useEffect(() => {
     function onWindowResize() {
@@ -197,11 +199,12 @@ export default function WorkScreen({ work = {} }) {
   }
 
   const bgImg = work.revealtimestamp > 0 ? undefined : work.img;
+  const hMode = skin === 'cameras-club' ? 'grey' : 'fade';
   return (
     <>
       {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
       <BackgroundWithOverlay image={bgImg}>
-        <Header mode="fade" />
+        <Header mode={hMode} />
         <Container>
           { renderTop() }
           <div className={style.descriptionContainer}>
