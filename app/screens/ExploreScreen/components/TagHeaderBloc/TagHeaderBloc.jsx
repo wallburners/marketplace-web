@@ -1,4 +1,4 @@
-import { BurningIn, Container, Description, Text } from "app/components";
+import { Container, Description, Text } from "app/components";
 import style from "./TagHeaderBloc.module.scss";
 
 export default function TagHeaderBloc({ tag }) {
