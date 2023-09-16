@@ -35,6 +35,14 @@ html.app, body.app {
   color: rgb(var(--pnft-text));
 }
 
+.cameras-club {
+  --pnft-text: 0, 0, 0;
+  --pnft-background: 255, 255, 255;
+  --pnft-dropdown-background: 200, 200, 200;
+  --pnft-lighter-background: 245, 245, 245;
+  color: rgb(var(--pnft-text));
+}
+
 .pnft-io {
   --pnft-highlight: 0, 150, 255;
   --pnft-text: 0, 0, 0;
