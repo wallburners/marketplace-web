@@ -85,7 +85,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
               <div>
                 <Text>
                   {work.artists[0]?.name}
-                  {work.artists[0]?.name ? ' - ' : ''}
+                  {work.artists[0]?.name && work.timestamp ? ' - ' : ''}
                   {Utils.toFullYear(work.timestamp)}
                 </Text>
               </div>

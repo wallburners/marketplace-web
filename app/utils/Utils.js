@@ -6,7 +6,7 @@ function isNumber(str) {
 
 function toFullYear(timestamp) {
   if (!timestamp) {
-    return "-";
+    return "";
   }
   return (new Date(timestamp * 1000)).getFullYear();
 }
