@@ -199,7 +199,7 @@ export default function WorkScreen({ work = {} }) {
   }
 
   const bgImg = work.revealtimestamp > 0 ? undefined : work.img;
-  const hMode = skin === 'cameras-club' ? 'grey' : 'fade';
+  const hMode = skin === 'cameras-club' ? 'greyOnComputer' : 'fade';
   return (
     <>
       {showModalShare && <ModalShare work={work} onClose={() => setShowModalShare(false)} />}
