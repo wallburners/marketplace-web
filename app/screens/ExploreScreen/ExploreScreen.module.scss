@@ -57,8 +57,10 @@
       display: block;
     }
     @include breakpoint(lg) {
+      &.withMap {
+        overflow-y: scroll;
+      }
       display: block;
-      overflow-y: scroll;
     }
     .listWrapper {
       padding : 20px;
