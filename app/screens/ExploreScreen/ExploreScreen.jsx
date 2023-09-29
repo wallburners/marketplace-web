@@ -92,7 +92,7 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
                 <Filter onChange={onFilter} />
               </div>
             </div>
-            <div className={style.artworkListContainer}>
+            <div className={`${style.artworkListContainer} ${mapNeeded ? style.withMap : ""}`}>
               {works.works?.map(work => (
                 <ArtworkBloc
                   activeWork={activeWork}

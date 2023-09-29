@@ -78,15 +78,16 @@
     }
   }
   .artworkListContainer {
-    // Advanced CSS. See here for more details:
-    // https://heydonworks.com/article/the-flexbox-holy-albatross-reincarnated/
-    --multiplier: calc(800px - 100%);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    a {
-      flex-grow: 1;
-      flex-basis: calc(var(--multiplier) * 999);
+    display: grid;
+    grid-gap: 5px;
+    &.withMap {
+      grid-template-columns: 1fr;
+    }
+    @include breakpoint(lg) {
+      grid-template-columns: 1fr 1fr;
+    }
+    @include breakpoint(xl) {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
   .mapContainer {

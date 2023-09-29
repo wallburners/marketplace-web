@@ -2,7 +2,7 @@ $breakpoints: (
     "sm"  : "(min-width: 480px)",
     "md" : "(min-width: 680px)",
     "lg"  : "(min-width: 900px)",
-    "xl"  : "(max-height: 1200px)"
+    "xl"  : "(min-width: 1500px)"
 );
 
 @mixin breakpoint($key) {
