@@ -75,8 +75,9 @@ export default function ExploreScreen({ artist, collector, curator, tag, tagName
   }
 
   function renderPage(headerContainerClass) {
+    const mode = (tag && skin !== 'cameras-club') ? "fade" : "grey";
     return (<>
-      {!headless && <Header mode={tag ? "fade" : "grey"} />}
+      {!headless && <Header mode={mode} />}
 
       <div className={headerContainerClass}>
         {renderHeader()}
