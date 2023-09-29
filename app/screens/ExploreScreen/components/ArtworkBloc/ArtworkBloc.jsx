@@ -48,6 +48,10 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
     );
   }
 
+  // Will not show if it returns undefined. If not will show what is returned
+  const editionLabel = work.editioncount
+    ? translation.editionCount(work.editioncount)
+    : undefined;
   return (
     <Link href={`/work/${work.id}`}>
       <a>
@@ -57,13 +61,13 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
               <img className={style.image} height={imageSize} width={imageSize}
                    alt={work.name} src={work.img} />
             </div>
-            <div className={style.editionsLabel}>
-              { work.editioncount && (
+            { editionLabel && (
+              <div className={style.editionsLabel}>
                 <Text type="small">
-                  {translation.editionCount(work.editioncount)}
+                  {editionLabel}
                 </Text>
-              )}
-            </div>
+              </div>
+            )}
           </div>
           <div className={style.informationContainer}>
             <div className={style.descriptionContainer}>

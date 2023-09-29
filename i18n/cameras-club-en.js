@@ -7,7 +7,7 @@ const app = {
   // Work page
   editions: c => c + " Edition" + (c > 1 ? "s" : ""),
   // List page
-  editionCount: c => c + " edition" + (c > 1 ? "s" : ""),
+  editionCount: c => c === 1 ? undefined : c + " editions",
   buy: "Buy",
   mint: "Mint",
   outOf: "out of",
