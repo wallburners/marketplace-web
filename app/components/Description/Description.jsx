@@ -22,7 +22,7 @@ export default function Description({
       if (overlay) {
         divStyle.background = `linear-gradient(to bottom, rgba(${overlayColor}, 0) 0%, rgba(${overlayColor}, 100%) 87%)`;
       } else {
-        seeMoreStyle['background-color'] = `rgb(${overlayColor})`;
+        seeMoreStyle['backgroundColor'] = `rgb(${overlayColor})`;
       }
       return (
         <div
