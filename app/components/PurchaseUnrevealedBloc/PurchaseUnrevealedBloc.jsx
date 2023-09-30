@@ -45,7 +45,7 @@ export default function PurchaseUnrevealedBloc({ work }) {
               </div>
               <div className={style.rareness} >
                 { work.editions?.map((e) => (
-                  <EditionFlag type={e.rarenesscode} text={e.total} key={e.id}/>
+                  <EditionFlag total={e.total} text={e.total} key={e.id}/>
                 )) }
               </div>
               <div className={style.buy} >

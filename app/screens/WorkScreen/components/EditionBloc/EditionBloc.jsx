@@ -14,7 +14,7 @@ export default function EditionBloc({ right = false, work, edition }) {
   const translation = useTranslation();
 
   function renderFlag() {
-    return <EditionFlag type={edition.rarenesscode?.toLowerCase()} />;
+    return <EditionFlag total={edition.total} />;
   }
 
   function renderAvailability() {

@@ -148,7 +148,7 @@ export default function EditionScreen({ work, edition }) {
 
   function renderRareness() {
     return (<div className={style.rarenessContainer}>
-      <EditionFlag type={edition.rarenesscode} />
+      <EditionFlag total={edition.total} />
     </div>);
   }
 

@@ -9,6 +9,11 @@ const app = {
   // List page
   editionCount: c => c === 1 ? undefined : c + " editions",
   buy: "Buy",
+  rareness: [
+    { min: 1, max: 5, iconCount: 3, label: "Very rare" },
+    { min: 6, max: 20, iconCount: 2, label: "Rare" },
+    { min: 21, iconCount: 1, label: "Uncommon" },
+  ],
   mint: "Mint",
   outOf: "out of",
   unrevealed: {
