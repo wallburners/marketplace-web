@@ -6,6 +6,7 @@ import Moonspace from "app/assets/img/rareness/moonspace.svg?url";
 import style from "./EditionFlag.module.scss";
 import useTranslation from "i18n";
 import { useSkin } from "app/context";
+import { Utils } from "app/utils";
 
 export default function EditionFlag({ total, text, multiline }) {
   const translation = useTranslation();
@@ -27,10 +28,7 @@ export default function EditionFlag({ total, text, multiline }) {
     );
   }
 
-  const definition = translation.rareness.find(
-    (d) => total >= ( d.min ?? 0 )
-           && total <= ( d.max ?? Number.MAX_SAFE_INTEGER ),
-  );
+  const definition = Utils.rareness(total, translation);
   const direction = multiline ? 'column' : 'row';
 
   return total > 0 ? (

@@ -2,7 +2,7 @@ import { Header } from "pagesComponents";
 import { EditionScreen } from "app/screens";
 import { editionService, workService } from "app/services";
 import useTranslation from "i18n";
-import { Constants, Domains, redirectToLanguage } from "app/utils";
+import { Constants, Domains, Utils, redirectToLanguage } from "app/utils";
 
 export async function getServerSideProps(context) {
   let work = {};
@@ -58,11 +58,11 @@ export default function Edition({ work, edition }) {
       <Header
         title={translation.seo.edition.title(
           work.name,
-          translation[edition.rarenesscode],
+          Utils.rareness(edition.total, translation).label,
         )}
         description={translation.seo.edition.description(
           work.name,
-          translation[edition.rarenesscode],
+          Utils.rareness(edition.total, translation).label,
           work.artists?.[0]?.name ?? '',
         )}
         imageUrl={edition.img}

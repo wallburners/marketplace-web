@@ -74,6 +74,13 @@ function countdownFromNowToDate(timestamp) {
   };
 }
 
+function rareness(total, translation) {
+  return translation.rareness.find(
+    (d) => total >= ( d.min ?? 0 )
+           && total <= ( d.max ?? Number.MAX_SAFE_INTEGER ),
+  );
+}
+
 export default {
   getContainedSize,
   isNumber,
@@ -85,4 +92,5 @@ export default {
   truncate,
   pad2,
   setObjectValue,
+  rareness,
 };
