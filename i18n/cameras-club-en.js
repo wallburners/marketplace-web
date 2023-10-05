@@ -37,7 +37,7 @@ const app = {
     { url: "/en/edition/47", label: "Membership card" },
     { url: "https://99cameras.club/discover-the-99-cameras", label: "The collection" },
   ],
-  homeUrl: "https://99cameras.club/",
+  homeUrl: "https://99cameras.club/patronage",
   modalSellBurn: {
     title: "Sell a collectible",
     amountLabel: "Set a sell price",
