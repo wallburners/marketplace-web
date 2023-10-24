@@ -1,19 +1,19 @@
 export default {
   '.input-container': {
-    borderColor: '#2D2D2D',
+    borderColor: 'rgb(var(--pnft-dropdown-background))',
     borderRadius: '6px',
   },
   '.input-container.is-focus': {
-    borderColor: '#006AFF',
+    borderColor: 'rgb(var(--pnft-highlight))',
   },
   '.input-container.is-error': {
     borderColor: '#ff1600',
   },
   '.message-text': {
-    color: '#999999',
+    color: 'rgba(var(--pnft-text), 0.5)',
   },
   '.message-icon': {
-    color: '#999999',
+    color: 'rgba(var(--pnft-text), 0.5)',
   },
   '.message-text.is-error': {
     color: '#ff1600',
@@ -22,12 +22,12 @@ export default {
     color: '#ff1600',
   },
   input: {
-    backgroundColor: '#2D2D2D',
-    color: '#FFFFFF',
+    backgroundColor: 'rgb(var(--pnft-dropdown-background))',
+    color: 'rgb(var(--pnft-background))',
     fontFamily: 'helvetica neue, sans-serif',
   },
   'input::placeholder': {
-    color: '#999999',
+    color: 'rgba(var(--pnft-text), 0.5)',
   },
   'input.is-error': {
     color: '#ff1600',
