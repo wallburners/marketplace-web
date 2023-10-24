@@ -124,7 +124,7 @@ class BurnService {
     try {
       let response = await Api().put(
         Routes.URL_BURN_PUT_ON_SALE(editionId, burnRank),
-        { price: price / 1e18 },
+        { price: (price * 1e18).toString() },
       );
       return response.data?.price;
     } catch (error) {
