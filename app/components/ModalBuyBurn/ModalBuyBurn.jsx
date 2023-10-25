@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { Constants, Domains } from "app/utils";
 import { LoginForm, CreateCollectorForm } from "app/forms";
-import { useAuth } from "app/context";
+import { useAuth, useSkin } from "app/context";
 import useTranslation from "i18n";
 
 const CollectorFormMode = Object.freeze({
@@ -38,6 +38,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const [pricetag, setPricetag] = useState(burn ? burn.pricetag : work.pricetag);
   const [whitelisted, setWhitelisted] = useState(false);
   const [confirmWLCancel, setConfirmWLCancel] = useState(false);
+  const skin = useSkin();
 
   useEffect(() => {
     (async () => {
@@ -361,7 +362,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
               ccBuy.locationid,
             );
             const card = await paymentsApi.card({
-              style: creditCardStyle,
+              style: creditCardStyle[skin] ?? creditCardStyle.default,
             });
             card.addEventListener("errorClassAdded", () => {
               setConfirmButtonDisabled(true);
