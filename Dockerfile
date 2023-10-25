@@ -1,5 +1,5 @@
-# Node image
-FROM node:current-alpine
+# Node image. 21 causes compilation issues with webpack and postcss
+FROM node:20-alpine
 # Install the packages
 RUN mkdir /marketplace-web
 WORKDIR /marketplace-web
