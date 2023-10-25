@@ -60,7 +60,7 @@ const style = {
     input: {
       backgroundColor: '#FFFFFF',
       color: '#000000',
-      fontFamily: 'Poppins, sans-serif',
+      fontFamily: 'Helvetica neue, sans-serif',
     },
     'input::placeholder': {
       color: '#999999',
