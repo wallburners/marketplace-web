@@ -11,6 +11,8 @@ COPY pagesComponents/ /marketplace-web/pagesComponents/
 COPY public/ /marketplace-web/public/
 RUN find /marketplace-web/ -type f -exec chmod a-x {} \; 
 RUN apk add yarn
+RUN apk add --no-cache --virtual .gyp python3 make g++ 
 RUN yarn install && yarn run build
+RUN apk del .gyp
 
 ENTRYPOINT ["yarn", "start"]
