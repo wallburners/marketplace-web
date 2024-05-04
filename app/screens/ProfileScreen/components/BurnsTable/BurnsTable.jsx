@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
-import { Utils } from "app/utils";
+import { Utils, Domains } from "app/utils";
 import { useAuth } from "app/context";
 import {
   BurnShowowner,
@@ -116,16 +116,6 @@ export default function BurnsTable() {
         </div>
       );
     }
-  }
-
-  function renderActions({ myburn }) {
-    if (myburn.editionid === undefined) {
-      return <Text> - </Text>;
-    }
-    if (myburn.status === burnService.BURN_STATUS.forSale) {
-      return renderOnSaleActionsDropdown({ myburn });
-    }
-    return renderAllActionsDropdown({ myburn });
   }
 
   function renderHeader() {
@@ -330,50 +320,46 @@ export default function BurnsTable() {
     );
   };
 
-  function renderAllActionsDropdown({ myburn }) {
-    const items = [
-      {
-        label: translation.transfer,
-        onClick: () => setModalTransferBurnData(myburn),
-      },
-    ];
-    if (myburn.nftid) {
-      items.push({
-        label: translation.sell,
-        onClick: () => setModalSellBurnData({ myburn }),
-      });
-    }
-    if (!myburn.nftid && userService.isWalletAuthentified()) {
-      items.push({
-        label: translation.mint,
-        onClick: () => setModalMintData(myburn),
-      });
+  function renderActions({ myburn }) {
+    const items = [];
+    if (myburn.editionid !== undefined) {
+      // No transfers on 99cams
+      if (Domains.getSkin() !== 'cameras-club') {
+        items.push({
+          label: translation.transfer,
+          onClick: () => setModalTransferBurnData(myburn),
+        });
+      }
+      if (myburn.status === burnService.BURN_STATUS.forSale) {
+        // On sale: change price and stop selling
+        items.push({
+          label: translation.profileBurnTable.modifyPrice,
+          onClick: () => setModalSellBurnData({ myburn }),
+        });
+        items.push({
+          label: translation.profileBurnTable.stopSale,
+          onClick: () => setModalStopSellBurnData({ myburn }),
+        });
+      }
+      if (!myburn.nftid && userService.isWalletAuthentified()) {
+        // Offer to mint if wallet authentified and not minted yet
+        items.push({
+          label: translation.mint,
+          onClick: () => setModalMintData(myburn),
+        });
+      }
     }
     if (false) {
+      // Printing is disabled...
       items.push({
         label: "Test print modal",
         onClick: () => setModalPrintBurnData({myburn}),
       });
     }
-    return <ButtonWithDropdown icon="more-vertical" items={items} />;
-  }
-
-  function renderOnSaleActionsDropdown({ myburn }) {
-    const items = [
-      {
-        label: translation.transfer,
-        onClick: () => setModalTransferBurnData(myburn),
-      },
-      {
-        label: translation.profileBurnTable.modifyPrice,
-        onClick: () => setModalSellBurnData({ myburn }),
-      },
-      {
-        label: translation.profileBurnTable.stopSale,
-        onClick: () => setModalStopSellBurnData({ myburn }),
-      },
-    ];
-    return <ButtonWithDropdown icon="more-vertical" items={items} />;
+    return (items.length === 0
+      ? <Text> - </Text>
+      : <ButtonWithDropdown icon="more-vertical" items={items} />
+    );
   }
 
   function renderAllTable() {
