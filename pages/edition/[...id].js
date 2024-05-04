@@ -58,11 +58,11 @@ export default function Edition({ work, edition }) {
       <Header
         title={translation.seo.edition.title(
           work.name,
-          Utils.rareness(edition.total, translation).label,
+          Utils.rareness(edition.total, translation)?.label ?? '',
         )}
         description={translation.seo.edition.description(
           work.name,
-          Utils.rareness(edition.total, translation).label,
+          Utils.rareness(edition.total, translation)?.label ?? '',
           work.artists?.[0]?.name ?? '',
         )}
         imageUrl={edition.img}
