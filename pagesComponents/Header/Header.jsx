@@ -15,6 +15,9 @@ const SKIN_FAVICON = {
     web: "/icon/moonspace-io-32.png",
     apple: "/icon/moonspace-io-180.png",
   },
+  'papier3-be': {
+    web: "https://papier3.be/wp-content/uploads/2025/05/cropped-Papier3.0_LogoPNG-1-32x32.png',
+    apple: "https://papier3.be/wp-content/uploads/2025/05/cropped-Papier3.0_LogoPNG-1-180x180.png",
   default: {
     web: "/icon/moonspace-io-32.png",
     apple: "/icon/moonspace-io-180.png",
@@ -30,6 +33,7 @@ const SITE_NAME = {
   default: "Wallburners",
   'cameras-club': "99 cameras club",
   'moonspace-io': "Moonspace",
+  'papier3-be': "Papier3.0",
 };
 
 export default function Header(context) {

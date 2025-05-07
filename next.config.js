@@ -4,6 +4,7 @@ module.exports = {
       "int.wallburners.art", "pp.wallburners.art", "wallburners.art",
       "int.99cameras.club", "pp.99cameras.club", "mp.99cameras.club",
       "int.moonspace.io", "pp.moonspace.io", "mp.moonspace.io",
+      "int.papier3.be", "pp.papier3.be", "mp.papier3.be",
     ],
   },
   publicRuntimeConfig: {

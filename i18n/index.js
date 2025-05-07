@@ -9,6 +9,7 @@ import pnftEnLocale from "./pnft-io-en";
 import camsEnLocale from "./cameras-club-en";
 import mnspcEnLocale from "./moonspace-io-en";
 import mnspcFrLocale from "./moonspace-io-fr";
+import papier3FrLocale from "./papier3-be-fr";
 
 function mergeLocale(fullLocale, localeOverride) {
   const res = {};
@@ -62,6 +63,7 @@ const resources = addLanguageAvailability({
   },
   "pnft-io": { en: mergeLocale(enLocale, pnftEnLocale) },
   "cameras-club": { en: mergeLocale(enLocale, camsEnLocale) },
+  "papier3-be": { fr: mergeLocale(frLocale, papier3FrLocale) },
 });
 
 export default function useTranslation() {
@@ -79,5 +81,5 @@ export function getAvailableLanguages(host) {
 
 export function translation(skin, locale) {
   const resrc = resources[skin] ?? resources;
-  return resrc[locale ?? 'en'] ?? resrc["en"];
+  return resrc[locale ?? 'en'] ?? resrc["en"] ?? resrc["fr"];
 }

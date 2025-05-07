@@ -7,10 +7,13 @@ function getSkin(
     { re: /99cameras\.club/, skin: 'cameras-club' },
     { re: /personalnft\.io/, skin: 'pnft-io' },
     { re: /moonspace\.io/, skin: 'moonspace-io' },
+    { re: /papier3\.be/, skin: 'papier3-be' },
   ].find(({re}) => host.match(re));
   return result?.skin ?? 'wallburners-art';
 }
 
+// Domains with mp subdomain for marketplace in production.
+const MP_DOMAINS = ['99cameras.club', 'moonspace.io', 'papier3.be'];
 /**
  *  Returns domain target for the redirect if data is not for the req domain.
  *  Simply returns false if no redirect is needed;
@@ -31,7 +34,7 @@ function redirectToDomain(dataDNS, host) {
     targetDNS = [[prefix, cleanDomain].join('.'), port].join(':');
   } else if (['int', 'pp'].includes(prefix)) {
     targetDNS = [prefix, cleanDomain].join('.');
-  } else if (['99cameras.club', 'moonspace.io'].includes(cleanDomain)) {
+  } else if (MP_DOMAINS.includes(cleanDomain)) {
     targetDNS = ['mp', cleanDomain].join('.');
   } else {
     targetDNS = cleanDomain;
@@ -64,6 +67,7 @@ const data = {
       { re: /99cameras\.club/, proto: 'ninetyninecameras' },
       { re: /moonspace\.io/, proto: 'moonspace' },
       { re: /wallburners\.art/, proto: 'wallburners' },
+      { re: /papier3\.be/, proto: 'papiertrois' },
     ].find(({re}) => host.match(re));
     return result?.proto ?? 'personalnft';
   },

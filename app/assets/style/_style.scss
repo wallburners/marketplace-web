@@ -57,6 +57,16 @@ html.app, body.app {
   --pnft-highlight-button-text: 100%, 100%, 100%;
 }
 
+.papier3-be {
+  --pnft-text: 0, 0, 0;
+  --pnft-highlight: 142, 142, 142;
+  --pnft-background: 255, 255, 255;
+  --pnft-dropdown-background: 200, 200, 200;
+  --pnft-lighter-background: 245, 245, 245;
+  --pnft-whitelist: 208, 1, 39;
+  color: rgb(var(--pnft-text));
+}
+
 .app ::marker {
   color: rgb(var(--pnft-text));
 }
