@@ -71,6 +71,12 @@ const data = {
     ].find(({re}) => host.match(re));
     return result?.proto ?? 'personalnft';
   },
+  CHAIN_SCAN: (host) => {
+    if (host.match(/papier3\.be/)) {
+      return 'polygonscan.com';
+    }
+    return 'etherscan.io';
+  },
   SOCIAL: (host) => {
     const result = [
       { re: /99cameras\.club/, social: [
