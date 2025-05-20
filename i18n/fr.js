@@ -164,7 +164,6 @@ const app = {
     pending: "En attente de validation dans votre wallet",
     running: "En attente de validation par la blockchain, veuillez ne pas fermer la fenêtre ...",
     runningCC: "Validation par votre banque en cours, merci de ne pas fermer la fenêtre ...",
-    confirm: value => `Confirmation de la transaction : ${value} noeuds`,
     receipt: "La transaction a bien été acceptée.",
   },
   modalShare: {

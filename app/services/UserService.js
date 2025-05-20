@@ -2,17 +2,10 @@ import { Api, Constants, Routes } from "app/utils";
 import Cookies from "universal-cookie";
 import { userService } from "./index";
 
-function getChainFromURL() {
-  if (
-    window?.location?.host?.indexOf('dev.') === 0
-    || window?.location?.host?.indexOf('int.') === 0
-  ) {
-    return '0x5'; // Goerli
-  }
-  if (window?.location?.host?.indexOf('pp.') === 0) {
-    return '0xaa36a7'; // Sepolia
-  }
-  return '0x1'; // Mainnet
+async function getChainFromURL() {
+  let request = await Api().get(Routes.URL_GET_CHAIN());
+  console.debug(`Chain is: ${request.data.chainid}`);
+  return '0x' + BigInt(request.data.chainid).toString(16);
 }
 
 class UserService {
@@ -28,10 +21,10 @@ class UserService {
     this.INVALID_PASSWORD = "INVALID_PASSWORD";
   }
 
-  async getCurrentWalletAddress() {
+  async getCurrentSigner() {
     try {
       // Always request it. If it's alreeady the right one, nothing happens.
-      const wishedChainId = getChainFromURL();
+      const wishedChainId = await getChainFromURL();
       console.debug(`Forcing switch to ${wishedChainId}`);
       await window.ethereum.request({
         method: 'wallet_switchEthereumChain',
@@ -41,11 +34,12 @@ class UserService {
       console.warn('Not able to force switch. Proceeding.', error);
     }
     try {
-      const Web3 = (await import('app/utils/Web3')).default;
-      await Web3.eth.requestAccounts();
-      let accounts = await Web3.eth.getAccounts();
-      console.log(`Available accounts: ${accounts}`);
-      return accounts[0];
+      const { ethers } = (await import('ethers'));
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const signer = await provider.getSigner();
+      const _walletAddress = await signer.getAddress();
+      console.log(`Connected signer: ${_walletAddress}`);
+      return signer;
     } catch (error) {
       console.warn("Can't get current connected wallet address", error);
       return undefined;
@@ -120,8 +114,8 @@ class UserService {
   async login() {
     let userId;
     console.debug("Attempt login with wallet");
-    const account = await this.getCurrentWalletAddress();
-    if (!account) {
+    const signer = await this.getCurrentSigner();
+    if (!signer) {
       // Don't bother
       throw Error("Unable to get MM account to authenticate.");
     }
@@ -140,8 +134,7 @@ class UserService {
           error.response.headers[Constants.HEADER_AUTHENTICATE];
         const bearerStart = 'Bearer realm="wbr", challenge="';
         const challenge = authenticateHdr.slice(bearerStart.length, -1);
-        const Web3 = (await import('app/utils/Web3')).default;
-        const signed = await Web3.eth.personal.sign(challenge, account, "");
+        const signed = await signer.signMessage(challenge);
         const token = `Bearer wbr.${challenge}.${signed}`;
         localStorage.setItem(Constants.WB_AUTH_TOKEN, token);
         const cookies = new Cookies();
@@ -191,12 +184,11 @@ class UserService {
 
   async attachWallet() {
     const { data: { challenge } } = await Api().get(Routes.URL_ATTACH_WALLET());
-    const account = await this.getCurrentWalletAddress();
-    if (!account) {
+    const signer = await this.getCurrentSigner();
+    if (!signer) {
       throw new Error(this.NO_METAMASK);
     }
-    const Web3 = (await import('app/utils/Web3')).default;
-    const signature = await Web3.eth.personal.sign(challenge, account, "");
+    const signature = await signer.signMessage(challenge);
     try {
       const { data: user } = await Api().patch(Routes.URL_ATTACH_WALLET(), {
         challenge,

@@ -14,9 +14,9 @@ instance.interceptors.response.use(
     if (401 === error.response?.status && !isLogin) {
       const currentToken = error.config.headers["Authorization"];
       console.debug(`401 with ${currentToken}, trying to log again.`);
-      const account = await userService.getCurrentWalletAddress();
+      const signer = await userService.getCurrentSigner();
       // Priority to currently used method, then wallet, then alternate
-      if (currentToken?.startsWith('Bearer wbs') || !account) {
+      if (currentToken?.startsWith('Bearer wbs') || !signer) {
         console.log('Using non-wallet connect method.');
         if (instance.authCallback) {
           await instance.authCallback();
@@ -25,13 +25,12 @@ instance.interceptors.response.use(
         error.config.headers["Authorization"] = token;
         instance.defaults.headers.common["Authorization"] = token;
         return instance.request(error.config);
-      } else if (account) {
+      } else if (signer) {
         let authenticateHdr =
           error.response.headers[Constants.HEADER_AUTHENTICATE];
         let bearerStart = 'Bearer realm="wbr", challenge="';
         let challenge = authenticateHdr.slice(bearerStart.length, -1);
-        const Web3 = (await import('app/utils/Web3')).default;
-        let signed = await Web3.eth.personal.sign(challenge, account, "");
+        let signed = await signer.signMessage(challenge);
         let token = `Bearer wbr.${challenge}.${signed}`;
         localStorage.setItem(Constants.WB_AUTH_TOKEN, token);
         const cookies = new Cookies();

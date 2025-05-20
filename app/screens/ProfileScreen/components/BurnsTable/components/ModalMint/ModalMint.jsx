@@ -8,35 +8,23 @@ import useTranslation from "i18n";
 
 export default function ModalMint({ myburn, onClose, onSuccess }) {
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
-  const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [closable, setClosable] = useState(false);
   const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
   const translation = useTranslation();
 
   async function load() {
-    const prep = await burnService.prepareMint(myburn.editionid, myburn.rank);
-    setTransactionStatus("PENDING");
-    prep.call.send(prep.payload)
-      .on("transactionHash", function (hash) {
-        setTransactionStatus("RUNNING");
-      })
-      .on("confirmation", function (confirmationNumber) {
-        if (transactionStatus !== "SUCCESS") {
-          setConfirmationNumber(confirmationNumber);
-          if (confirmationNumber >= Constants.MIN_CONFIRMATION_NODES) {
-            setTransactionStatus("SUCCESS");
-          } else {
-            setTransactionStatus("CONFIRMATION");
-          }
-        }
-      })
-      .on("receipt", function (receipt) {
-        setReceipt(receipt);
-      })
-      .on("error", function (error, receipt) {
-        handleError(error);
-      });
+    try {
+      const prep = await burnService.prepareMint(myburn.editionid, myburn.rank);
+      setTransactionStatus("PENDING");
+      const tx = await prep.call;
+      setTransactionStatus("RUNNING");
+      const receipt = await tx.wait(Constants.MIN_CONFIRMATION_NODES);
+      setTransactionStatus("SUCCESS");
+      setReceipt(receipt);
+    } catch (error) {
+      handleError(error);
+    }
   }
 
   useEffect(() => { load(); }, []);
@@ -78,8 +66,6 @@ export default function ModalMint({ myburn, onClose, onSuccess }) {
         return renderPending();
       case "RUNNING":
         return renderRunning();
-      case "CONFIRMATION":
-        return renderConfirmation();
       case "ERROR":
         return renderError();
       case "SUCCESS":
@@ -105,36 +91,20 @@ export default function ModalMint({ myburn, onClose, onSuccess }) {
     );
   }
 
-  function renderConfirmation() {
-    return (
-      <div>
-        <div className={style.containerTextAndLoader}>
-          <Loader size={24} />
-          <Text>
-            {translation.transactionStatus.confirm(`${confirmationNumber}/${Constants.MIN_CONFIRMATION_NODES}`)}
-          </Text>
-        </div>
-        {receipt && (
-          <div className={style.containerTextAndLoader}>
-            <Text>{translation.transactionStatus.receipt}</Text>
-          </div>
-        )}
-      </div>
-    );
-  }
-
   function renderSuccess() {
+    const xferEvent = receipt?.logs?.find((l) => l.eventName == 'Transfer');
+    const tokenId = xferEvent?.args?.[2];
     return (
       <div>
         <div className={style.containerTextAndLoader}>
           <Text>{translation.modalMint.success}</Text>
         </div>
-        { receipt?.events?.Transfer?.returnValues?.tokenId &&
+        { tokenId &&
           <div className={style.containerTextAndLoader}>
             <Text>{translation.seeItOnEtherscan}</Text>
             <Etherscan burn={{
-              contractaddr: receipt.events.Transfer.address,
-              id: receipt.events.Transfer.returnValues.tokenId,
+              contractaddr: xferEvent.address,
+              id: tokenId,
             }} />
           </div>
         }

@@ -24,6 +24,7 @@ export default {
   URL_BURN_STOP_SALE: (editionId, burnRank) =>
     `${API_URL}/burn/${editionId}/${burnRank}/stopsale`,
   URL_LOGIN: () => `${API_URL}/login`,
+  URL_GET_CHAIN: () => `${API_URL}/chain`,
   URL_CREATE_COLLECTOR: () => `${API_URL}/collector`,
   URL_EMAIL: () => `${API_URL}/email`,
   URL_ATTACH_WALLET: () => `${API_URL}/collector/attachwallet`,

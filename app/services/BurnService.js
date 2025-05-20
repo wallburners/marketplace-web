@@ -10,19 +10,16 @@ class BurnService {
 
   async prepareMint(editionId, rank) {
     try {
-      const buyer = await userService.getCurrentWalletAddress();
+      const signer = await userService.getCurrentSigner();
+      const buyer = await signer.getAddress();
       const response = await Api().get(Routes.URL_BURN_MINT(editionId, rank));
       const { params, contractaddr } = response.data;
-      const Web3 = (await import('app/utils/Web3')).default;
-      const contract = new Web3.eth.Contract(WB.abi, contractaddr);
-      const call = contract.methods.buyAtPrice(...params);
-      const gasEstimate = await call.estimateGas({
-        from: buyer,
-        value: 0,
-      });
+      const { ethers } = (await import('ethers'));
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const contract = new ethers.Contract(contractaddr, WB.abi, signer);
+      const call = contract.buyAtPrice(...params, { value: 0 });
       return {
         call,
-        payload: { from: buyer, value: 0, gas: gasEstimate },
       };
     } catch (error) {
       console.error("Can't mint regular burn", error);
@@ -65,7 +62,8 @@ class BurnService {
 
   async prepareBuy(editionId, burnRank) {
     try {
-      let buyer = await userService.getCurrentWalletAddress();
+      const signer = await userService.getCurrentSigner();
+      let buyer = await signer.getAddress();
       let response = await Api().get(Routes.URL_BURN_PURCHASE_TOKEN(editionId, burnRank));
       const {
         price,
@@ -74,18 +72,14 @@ class BurnService {
         params,
         contractaddr,
       } = response.data;
-      const Web3 = (await import('app/utils/Web3')).default;
-      let contract = new Web3.eth.Contract(WB.abi, contractaddr);
-      const buyCall = contract.methods.buyAtPrice(...params);
-      const gasEstimate = await buyCall.estimateGas({
-        from: buyer,
-        value: price,
-      });
+      const { ethers } = await import('ethers');
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const contract = new ethers.Contract(contractaddr, WB.abi, signer);
+      const buyCall = contract.buyAtPrice(...params, { value: price });
       return {
         buyCall,
         pricetag,
         whitelisted,
-        payload: { from: buyer, value: price, gas: gasEstimate },
       };
     } catch (error) {
       console.error("Can't buy regular burn", error);
@@ -95,24 +89,21 @@ class BurnService {
 
   async prepareUnrevealedBuy(workId, burnRank) {
     try {
-      const buyer = await userService.getCurrentWalletAddress();
+      const signer = await userService.getCurrentSigner();
+      const buyer = await signer.getAddress();
       const { data:
         { contractaddr, price, pricetag, whitelisted, params },
       } = await Api().get(
         Routes.URL_UNREVEALED_BURN_PURCHASE_TOKEN(workId),
       );
-      const Web3 = (await import('app/utils/Web3')).default;
-      const contract = new Web3.eth.Contract(WB.abi, contractaddr);
-      const buyCall = contract.methods.buyAtPrice(...params);
-      const gasEstimate = await buyCall.estimateGas({
-        from: buyer,
-        value: price,
-      });
+      const { ethers } = await import('ethers');
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const contract = new ethers.Contract(contractaddr, WB.abi, signer);
+      const buyCall = contract.buyAtPrice(...params, { value: price });
       return {
         buyCall,
         pricetag,
         whitelisted,
-        payload: { from: buyer, value: price, gas: gasEstimate },
       };
     } catch (error) {
       console.error("Can't buy unrevealed burn", error);

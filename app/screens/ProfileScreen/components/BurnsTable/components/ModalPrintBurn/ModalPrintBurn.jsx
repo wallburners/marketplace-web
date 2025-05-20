@@ -16,9 +16,7 @@ const MODES = {
 export default function ModalPrintBurn({ myburn, onClose }) {
   const { user } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
-  const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [closable, setClosable] = useState(true);
-  const [receipt, setReceipt] = useState();
   const [message, setMessage] = useState();
   const [data, setData] = useState({});
   const [formats, setFormats] = useState([]);
@@ -39,29 +37,16 @@ export default function ModalPrintBurn({ myburn, onClose }) {
     setClosable(false);
     try {
       setTransactionStatus("PENDING");
-      const Web3 = (await import('app/utils/Web3')).default;
-      Web3.eth
-        .sendTransaction({
-          from: user.ethAddr,
+      const { ethers } = await import('ethers');
+      const signer = await ethers.getSigner();
+      const tx = await ethers.sendTransaction({
           to: data.addresstopay,
           value: data.format.price,
-        })
-        .on("transactionHash", function (hash) {
-          setTransactionStatus("RUNNING");
-          onTransactionHashReady(hash);
-        })
-        .on("confirmation", function (confirmationNumber) {
-          if (transactionStatus !== "SUCCESS") {
-            setTransactionStatus("CONFIRMATION");
-            setConfirmationNumber(confirmationNumber);
-          }
-        })
-        .on("receipt", function (receipt) {
-          setReceipt(receipt);
-        })
-        .on("error", function (error, receipt) {
-          handleError(error);
         });
+        setTransactionStatus("RUNNING");
+        onTransactionHashReady(tx.hash);
+        const myReceipt = await tx.wait();
+        setTransactionStatus("SUCCESS");
     } catch (error) {
       handleError(error);
     }
@@ -289,32 +274,11 @@ export default function ModalPrintBurn({ myburn, onClose }) {
         return renderPending();
       case "RUNNING":
         return renderRunning();
-      case "CONFIRMATION":
-        return renderConfirmation();
+      case "SUCCESS":
+        return renderSuccess();
       case "ERROR":
         return renderError();
     }
-  }
-
-  function renderConfirmation() {
-    if (confirmationNumber >= Constants.MIN_CONFIRMATION_NODES) {
-      return renderSuccess();
-    }
-    return (
-      <div>
-        <div className={style.containerTextAndLoader}>
-          <Loader size={24} />
-          <Text>
-            {translation.transactionStatus.confirm(`${confirmationNumber}/${Constants.MIN_CONFIRMATION_NODES}`)}
-          </Text>
-        </div>
-        {receipt && (
-          <div>
-            <Text>{translation.transactionStatus.receipt}</Text>
-          </div>
-        )}
-      </div>
-    );
   }
 
   function renderSuccess() {

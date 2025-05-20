@@ -23,7 +23,8 @@ function useProvideAuth() {
       try {
         let _user = userService.getStoredUser();
         if (_user?.ethAddr && userService.isWalletAuthentified()) {
-          let ethAddr = await userService.getCurrentWalletAddress();
+          const signer = await userService.getCurrentSigner();
+          let ethAddr = await signer.getAddress();
 
           if (ethAddr && _user.ethAddr.toLowerCase() === ethAddr.toLowerCase()) {
             setUser(_user);
@@ -45,7 +46,7 @@ function useProvideAuth() {
         }
       }
       window.ethereum.on("accountsChanged", disconnectWallet);
-      window.ethereum.on("networkChanged", disconnectWallet);
+      window.ethereum.on("chainChanged", disconnectWallet);
     }
   }, []);
 

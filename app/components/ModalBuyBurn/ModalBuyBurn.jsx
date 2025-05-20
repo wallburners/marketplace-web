@@ -20,7 +20,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
   const router = useRouter();
   const { user, setUser } = useAuth();
   const [transactionStatus, setTransactionStatus] = useState("IDLE");
-  const [confirmationNumber, setConfirmationNumber] = useState(0);
   const [loginData, setLoginData] = useState();
   const [collectorFormMode, setCollectorFormMode] =
     useState(CollectorFormMode.OFF);
@@ -72,27 +71,17 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
 
   function runBlockchainBuy(prepare) {
     console.debug(prepare);
-    prepare.buyCall
-      .send(prepare.payload)
-      .on("transactionHash", function (hash) {
-        setTransactionStatus("RUNNING");
-      })
-      .on("confirmation", function (confirmationNumber) {
-        if (transactionStatus !== "SUCCESS") {
-          setConfirmationNumber(confirmationNumber);
-          if (confirmationNumber >= Constants.MIN_CONFIRMATION_NODES) {
-            setTransactionStatus("SUCCESS");
-          } else {
-            setTransactionStatus("CONFIRMATION");
-          }
-        }
-      })
-      .on("receipt", function (receipt) {
-        setReceipt(receipt);
-      })
-      .on("error", function (error, receipt) {
+    prepare.buyCall.then((tx) => {
+      setTransactionStatus("RUNNING");
+      tx.wait(Constants.MIN_CONFIRMATION_NODES).then((myReceipt) => {
+        setTransactionStatus("SUCCESS");
+        setReceipt(myReceipt);
+      }).catch((error) => {
         handleError(error, prepare.whitelisted);
       });
+    }).catch((error) => {
+      handleError(error, prepare.whitelisted);
+    });
   }
 
   async function handleBuyBurn() {
@@ -413,8 +402,6 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
         return renderPending();
       case "RUNNING":
         return renderRunning();
-      case "CONFIRMATION":
-        return renderConfirmation();
       case "ERROR":
         return renderError();
       case "SUCCESS":
@@ -443,34 +430,18 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     );
   }
 
-  function renderConfirmation() {
-    return (
-      <div>
-        <div className={style.containerTextAndLoader}>
-          <Loader size={24} />
-          <Text>
-            {translation.transactionStatus.confirm(`${confirmationNumber}/${Constants.MIN_CONFIRMATION_NODES}`)}
-          </Text>
-        </div>
-        {receipt && (
-          <div>
-            <Text>{translation.transactionStatus.receipt}</Text>
-          </div>
-        )}
-      </div>
-    );
-  }
-
   function renderSuccess() {
+    const xferEvent = receipt?.logs?.find((l) => l.eventName == 'Transfer');
+    const tokenId = xferEvent?.args?.[2];
     return (
       <div>
         <Text>{translation.modalBuyBurn.success}</Text>
-        { receipt?.events?.Transfer?.returnValues?.tokenId && (
+        { tokenId && (
           <div>
             <Text>{translation.seeItOnEtherscan} </Text>
             <Etherscan burn={{
-              contractaddr: receipt.events.Transfer.address,
-              id: receipt.events.Transfer.returnValues.tokenId,
+              contractaddr: xferEvent.address,
+              id: tokenId,
             }} />
           </div>
         )}

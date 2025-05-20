@@ -166,7 +166,6 @@ const app = {
     pending: "Waiting for your wallet validation",
     running: "Waiting for the blockchain validation, please do not close this window...",
     runningCC: "Waiting for your bank's approval, please do not close this window...",
-    confirm: value => `Transaction confirmation : ${value} nodes`,
     receipt: "The transaction has been accepted",
   },
   modalShare: {
