@@ -2,10 +2,14 @@ import { Api, Constants, Routes } from "app/utils";
 import Cookies from "universal-cookie";
 import { userService } from "./index";
 
+let chainId;
 async function getChainFromURL() {
-  let request = await Api().get(Routes.URL_GET_CHAIN());
-  console.debug(`Chain is: ${request.data.chainid}`);
-  return '0x' + BigInt(request.data.chainid).toString(16);
+  if (chainId === undefined) {
+    const request = await Api().get(Routes.URL_GET_CHAIN());
+    console.debug(`Chain is: ${request.data.chainid}`);
+    chainId = '0x' + BigInt(request.data.chainid).toString(16);
+  }
+  return chainId;
 }
 
 class UserService {
