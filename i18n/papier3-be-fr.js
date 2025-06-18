@@ -1,4 +1,5 @@
 const app = {
+  homeUrl: "https://papier3.be/",
   cgv: "https://papier3.be/cgu_fr",
   iOSAppURL: "https://apps.apple.com/fr/app/XXXX",
   androidAppURL: "https://play.google.com/store/apps/details?id=be.papier3.view&hl=fr",
@@ -9,8 +10,8 @@ const app = {
       <p>Obtenez un accès prioritaire en whitelist en nous contactant.</p>`,
   },
   menu: [
-    { url: "/about_fr/", label: "A propos" },
-    { url: "/contact_fr/", label: "contactez-nous" },
+    { url: "https://papier3.be/a-propos/", label: "A propos" },
+    { url: "https://papier3.be/contact/", label: "Contact" },
   ],
   modalSellBurn: {
     title: "Vendre un livre",
