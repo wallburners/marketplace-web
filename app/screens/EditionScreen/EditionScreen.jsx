@@ -208,7 +208,7 @@ export default function EditionScreen({ work, edition }) {
               <img className={style.image} ref={imageRef} alt={work.name} src={mainImg} onLoad={onWindowResize} />
             </ImageWithVisualizer>
             <div ref={bottomRef}>
-              {previews.length && (
+              {previews.length > 0 && (
                 <>
                   <div className={style.containerExclusiveContentTitle}>
                     <Icon size={20} name="lock" />
