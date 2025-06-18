@@ -24,7 +24,7 @@ export default function Header({ mode = "" }) {
         if (opacity > 0.3) {
           opacity = 0.3;
         }
-        setBackgroundColor(`rgba(var(--pnft-background), ${opacity})`);
+        setBackgroundColor(`rgba(var(--pnft-header-background, var(--pnft-background)), ${opacity})`);
       }
       window.addEventListener("scroll", onScroll);
       return () => window.removeEventListener("scroll", onScroll);
