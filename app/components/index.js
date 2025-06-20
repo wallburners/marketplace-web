@@ -37,3 +37,4 @@ export {
 } from "./ModalCreateCollector/ModalCreateCollector";
 export { default as Login } from "./Login/Login";
 export { default as Etherscan } from "./Etherscan/Etherscan";
+export { default as BuyButton } from "./BuyButton/BuyButton";

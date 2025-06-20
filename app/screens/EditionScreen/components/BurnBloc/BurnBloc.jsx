@@ -1,6 +1,6 @@
 import style from "./BurnBloc.module.scss";
 import {
-  Button,
+  BuyButton,
   Icon,
   Etherscan,
   MineLabel,
@@ -12,7 +12,7 @@ import useTranslation from "i18n";
 import { burnService } from "app/services";
 import Link from "next/link";
 
-export default function BurnBloc({ burn, onClickBuy }) {
+export default function BurnBloc({ work, edition, burn, onBought }) {
   const { user } = useAuth();
   const translation = useTranslation();
 
@@ -34,11 +34,9 @@ export default function BurnBloc({ burn, onClickBuy }) {
       );
     }
     if (burn.status === burnService.BURN_STATUS.forSale) {
-      const buyText = burn.id ? translation.buy : translation.mint;
       return (
-        <Button stretch type="small" onClick={() => onClickBuy(burn)}>
-          {buyText}
-        </Button>
+        <BuyButton work={work} edition={edition} burn={burn}
+                   onBought={onBought} withPrice={false} />
       );
     }
 

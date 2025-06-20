@@ -2,6 +2,7 @@ import { useRouter } from "next/router";
 import style from "./EditionScreen.module.scss";
 import {
   Button,
+  BuyButton,
   BurningIn,
   Description,
   EditionFlag,
@@ -9,7 +10,6 @@ import {
   Icon,
   ImageWithVisualizer,
   Login,
-  ModalBuyBurn,
   Text
 } from "app/components";
 import { BurnBloc, Slider } from "./components";
@@ -28,7 +28,6 @@ export default function EditionScreen({ work, edition }) {
   const bottomRef = useRef();
   const router = useRouter();
 
-  const [modalBuyBurnData, setModalBuyBurnData] = useState();
   const [wrapperCenterWidth, setWrapperCenterWidth] = useState("50vh");
 
   const { user, setUser } = useAuth();
@@ -38,12 +37,7 @@ export default function EditionScreen({ work, edition }) {
   const [loginInProgress, setLoginInProgress] = useState(0);
   const burnsList = edition.burns;
 
-  async function handleOnClickBuy(burn) {
-    setModalBuyBurnData({ burn });
-  }
-
   function onBurnBought(burn) {
-    setModalBuyBurnData();
     // Forces data refresh
     router.replace(router.asPath);
   }
@@ -82,10 +76,8 @@ export default function EditionScreen({ work, edition }) {
           </Text>
         </div>
         <div>
-          <Button stretch type="small"
-                  onClick={() => handleOnClickBuy(sellBurn)}>
-            {buyText} - {sellBurn.pricetag} / {sellBurn.pricetageuro}
-          </Button>
+          <BuyButton work={work} edition={edition} burn={sellBurn}
+            onBought={onBurnBought} />
         </div>
       </div>);
     } else if (user?.id === undefined && hasWhitelist(edition)) {
@@ -172,15 +164,6 @@ export default function EditionScreen({ work, edition }) {
 
   return (
     <>
-      {modalBuyBurnData && (
-        <ModalBuyBurn
-          work={work}
-          edition={edition}
-          burn={modalBuyBurnData.burn}
-          onClose={() => setModalBuyBurnData()}
-          onSuccess={onBurnBought}
-        />
-      )}
       <Header mode="greyOnComputer" />
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
@@ -254,8 +237,10 @@ export default function EditionScreen({ work, edition }) {
                 <div className={style.containerBurnsList}>
                   {burnsList.map((burn, index) => {
                     return <BurnBloc key={"burnbloc-" + burn.id + "-" + index}
+                                     work={work}
+                                     edition={edition}
                                      burn={burn}
-                                     onClickBuy={handleOnClickBuy} />;
+                                     onBought={onBurnBought} />;
                   })}
                 </div>
               </>)}
