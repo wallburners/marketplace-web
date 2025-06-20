@@ -12,7 +12,7 @@ export default function BuyButton({
   work,
   edition,
   burn,
-  onBought,
+  onBought = () => {},
   withPrice = true,
 }) {
   const { user } = useAuth();
@@ -51,7 +51,7 @@ export default function BuyButton({
           work={work}
           edition={edition}
           burn={burn}
-          onClose={() => setModalBuyBurnData(true)}
+          onClose={() => setModalBuyBurn(false)}
           onSuccess={onModalSuccess}
         />
       )}
