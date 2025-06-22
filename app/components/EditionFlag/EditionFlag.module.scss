@@ -14,7 +14,7 @@
   span, span * {
     font-family: var(--pnft-main-font);
     font-weight: 600;
-    font-size: 16px;
+    font-size: var(--pnft-main-font-size);
   }
 }
 .flameContainer {

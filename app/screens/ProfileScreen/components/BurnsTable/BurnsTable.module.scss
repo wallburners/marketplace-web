@@ -41,9 +41,9 @@ $paddingHorizontal : 50px;
     @include breakpoint(lg) {
       display: table-cell;
     }
-    font-family: 'Bebas Neue', cursive;
+    font-family: var(--pnft-button-font);
     color: rgba(var(--pnft-text), 0.8);
-    font-size: 14px;
+    font-size: calc(var(--pnft-button-font-size) * 0.8);
     font-weight: 400;
     text-align: left;
     border-bottom: solid 1px rgba(var(--pnft-text), 0.8);

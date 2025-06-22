@@ -4,7 +4,7 @@
 .cguContainer {
   margin-top: 10px;
   * {
-    font-size: 14px;
+    font-size: calc(var(--pnft-button-font-size) * 0.8);
   }
   label {
     display: inline;

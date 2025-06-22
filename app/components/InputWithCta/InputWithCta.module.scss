@@ -21,7 +21,7 @@
     background: rgb(var(--pnft-highlight));
     border : solid 1px rgb(var(--pnft-highlight));
     font-family: var(--pnft-button-font);
-    font-size: 18px;
+    font-size: var(--pnft-button-font-size);
     border-radius: 4px;
   }
 }

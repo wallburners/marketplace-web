@@ -29,7 +29,7 @@
   }
 
   &.small-outlined {
-    font-size: 16px;
+    font-size: calc(var(--pnft-button-font-size) * 0.9);
     padding: 8px 12px;
     color : rgb(var(--pnft-text));
     border: solid 1px rgb(var(--pnft-text));
@@ -38,7 +38,7 @@
     }
   }
   &.small-outlined-muted {
-    font-size: 16px;
+    font-size: calc(var(--pnft-button-font-size) * 0.9);
     padding: 8px 12px;
     color : rgb(var(--pnft-text));
     border: solid 1px rgba(var(--pnft-text), 0.4);
@@ -47,7 +47,7 @@
     }
   }
   &.large-outlined {
-    font-size: 18px;
+    font-size: var(--pnft-button-font-size);
     padding: 12px 26px;
     color : rgb(var(--pnft-text));
     border: solid 1px rgb(var(--pnft-text));
@@ -59,7 +59,7 @@
   &.small {
     color : rgb(var(--pnft-highlight-button-text, var(--pnft-background)));
     background-color: rgb(var(--pnft-highlight));
-    font-size: 16px;
+    font-size: calc(var(--pnft-button-font-size) * 0.9);
     padding: 8px 12px;
     border : solid 1px rgb(var(--pnft-highlight));
     &:hover {
@@ -69,7 +69,7 @@
   &.large {
     color : rgb(var(--pnft-highlight-button-text, var(--pnft-background)));
     background-color: rgb(var(--pnft-highlight));
-    font-size: 18px;
+    font-size: var(--pnft-button-font-size);
     padding: 12px 26px;
     border : solid 1px rgb(var(--pnft-highlight));
     &:hover {

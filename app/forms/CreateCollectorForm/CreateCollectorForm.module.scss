@@ -14,7 +14,7 @@
 .cguContainer {
   margin-top: 10px;
   * {
-    font-size: 14px;
+    font-size: calc(var(--pnft-main-font-size) * 0.9);
   }
   label {
     display: inline;

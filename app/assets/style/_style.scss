@@ -13,8 +13,11 @@ html {
   --pnft-whitelist: 255, 0, 82;
   // Make sure they are loaded in the imported URL above.
   --pnft-main-font: 'Poppins', sans-serif;
+  --pnft-main-font-size: 16px;
   --pnft-title-font: 'Bebas Neue', cursive;
+  --pnft-title-font-size: 58px;
   --pnft-button-font: 'Bebas Neue', cursive;
+  --pnft-button-font-size: 18px;
   color: rgb(var(--pnft-text));
 }
 
@@ -68,8 +71,11 @@ html.app, body.app {
   --pnft-lighter-background: 245, 245, 245;
   --pnft-whitelist: 208, 1, 39;
   --pnft-main-font: 'futura-pt', sans-serif;
+  --pnft-main-font-size: 20px;
   --pnft-title-font: 'Playfair Display', cursive;
-  --pnft-button-font: 'futura-pt', Arial, cursive;
+  --pnft-title-font-size: 46px;
+  --pnft-button-font: 'futura-pt', sans-serif;
+  --pnft-button-font-size: 20px;
   color: rgb(var(--pnft-text));
 }
 

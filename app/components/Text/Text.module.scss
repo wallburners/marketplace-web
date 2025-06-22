@@ -15,71 +15,71 @@
 
 .h1, .h1 * {
   font-family: var(--pnft-title-font);
-  font-size: 58px;
-  line-height: 58px;
+  font-size: var(--pnft-title-font-size);
+  line-height: var(--pnft-title-font-size);
   margin: 0;
   font-weight: normal;
   @include breakpoint(md) {
-    font-size: 100px;
-    line-height: 100px;
+    font-size: calc(var(--pnft-title-font-size) * 1.7);
+    line-height: calc(var(--pnft-title-font-size) * 1.7);
   }
 }
 
 .h2, .h2 * {
   font-family: var(--pnft-title-font);
-  font-size: 42px;
-  line-height: 42px;
+  font-size: calc(var(--pnft-title-font-size) * 0.7);
+  line-height: calc(var(--pnft-title-font-size) * 0.7);
   margin: 0;
   font-weight: normal;
 
   @include breakpoint(md) {
-    font-size: 52px;
-    line-height: 52px;
+    font-size: calc(var(--pnft-title-font-size) * 0.9);
+    line-height: calc(var(--pnft-title-font-size) * 0.9);
   }
 }
 
 .h3, .h3 * {
   font-family: var(--pnft-title-font);
-  font-size: 36px;
+  font-size: calc(var(--pnft-title-font-size) * 0.6);
   margin: 0;
   font-weight: normal;
 }
 
 .h4, .h4 * {
   font-family: var(--pnft-title-font);
-  font-size: 20px;
+  font-size: calc(var(--pnft-title-font-size) * 0.35);
   margin: 0;
   font-weight: normal;
   @include breakpoint(md) {
-    font-size: 24px;
+    font-size: calc(var(--pnft-title-font-size) * 0.4);
   }
 }
 .h5, .h5 * {
   font-family: var(--pnft-title-font);
-  font-size: 18px;
+  font-size: calc(var(--pnft-title-font-size) * 0.3);
 }
 
 .small, .small * {
   font-family: var(--pnft-main-font);
-  font-size: 14px;
+  font-size: calc(var(--pnft-main-font-size) * 0.9);
 }
 
 .normal {
   font-family: var(--pnft-main-font);
-  font-size: 16px;
+  font-size: var(--pnft-main-font-size);
   font-weight: normal;
 }
 
 .bold, .bold * {
   font-family: var(--pnft-main-font);
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--pnft-main-font-size);
   margin: 0;
 }
 
 .mute, .mute * {
   font-family: var(--pnft-main-font);
-  font-size: 14px;
+  font-size: calc(var(--pnft-main-font-size) * 0.9);
   color: rgb(var(--pnft-text), 0.7);
 }
 

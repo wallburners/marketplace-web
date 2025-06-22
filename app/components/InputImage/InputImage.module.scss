@@ -5,7 +5,7 @@
   label {
     display: block;
     font-family: var(--pnft-main-font);
-    font-size: 16px;
+    font-size: var(--pnft-main-font-size);
     margin-bottom: 5px;
     color : rgb(var(--pnft-text));
     &.required::after {

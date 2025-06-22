@@ -32,7 +32,7 @@
   }
   button.label {
     font-family: var(--pnft-button-font);
-    font-size: 16px;
+    font-size: calc(var(--pnft-button-font-size) * 0.9);
     padding: 8px 16px;
     color: rgb(var(--pnft-text));
     border: solid 1px rgb(var(--pnft-text));
