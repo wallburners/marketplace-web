@@ -19,7 +19,7 @@ const app = {
     buy: "Acheter au sort",
     allSold: d => ` Tout est vendu. Reveal : ${d}`,
   },
-  editionBuy: "Voir tout le contenu - Acheter",
+  editionBuy: "Voir tout le contenu",
   transfer: "Transférer vers un mobile",
   sell: "Vendre",
   burnAvailable: c => "disponible" + (c > 1 ? "s" : ""),
