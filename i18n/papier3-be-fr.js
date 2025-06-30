@@ -10,8 +10,10 @@ const app = {
       <p>Obtenez un accès prioritaire en whitelist en nous contactant.</p>`,
   },
   menu: [
-    { url: "https://papier3.be/a-propos/", label: "A propos" },
-    { url: "https://papier3.be/contact/", label: "Contact" },
+    { url: "https://papier3.be/", label: "ACCUEIL" },
+    { url: "https://papier3.be/a-propos/", label: "A PROPOS" },
+    { url: "https://papier3.be/contact/", label: "CONTACT" },
+    { url: "/tag/papier3", label: "LIBRAIRIE" },
   ],
   modalSellBurn: {
     title: "Vendre un livre",
