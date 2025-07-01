@@ -14,7 +14,7 @@ const app = {
     { url: "https://papier3.be/", label: "ACCUEIL" },
     { url: "https://papier3.be/a-propos/", label: "A PROPOS" },
     { url: "https://papier3.be/contact/", label: "CONTACT" },
-    { url: "/tag/papier3", label: "LIBRAIRIE" },
+    { url: "https://papier3.be/librairie", label: "LIBRAIRIE" },
   ],
   modalSellBurn: {
     title: "Vendre un livre",
