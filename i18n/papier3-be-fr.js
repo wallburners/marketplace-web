@@ -1,5 +1,5 @@
 const app = {
-  mint: "Acheter",
+  firstBuy: "Acheter",
   homeUrl: "https://papier3.be/",
   cgv: "https://papier3.be/cgu_fr",
   iOSAppURL: "https://apps.apple.com/fr/app/XXXX",

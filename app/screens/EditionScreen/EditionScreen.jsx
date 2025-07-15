@@ -65,7 +65,7 @@ export default function EditionScreen({ work, edition }) {
       return diff === 0n ? 0 : ( diff > 0n ? 1 : -1 );
     });
     if (edition.left > 0 && sellBurn) {
-      const buyText = sellBurn.id ? translation.buy : translation.mint;
+      const buyText = sellBurn.id ? translation.buy : translation.firstBuy;
       return (<div className={style.purchaseSummary}>
         <div className={style.available}>
           <Text>

@@ -30,7 +30,7 @@ export default function BuyButton({
 
   function renderBuyButton() {
     if (burn.status === burnService.BURN_STATUS.forSale) {
-      let buyText = burn.id ? translation.buy : translation.mint;
+      let buyText = burn.id ? translation.buy : translation.firstBuy;
       if (withPrice) {
         buyText += ` - ${burn.pricetag} / ${burn.pricetageuro}`
       }
