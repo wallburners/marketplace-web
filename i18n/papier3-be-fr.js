@@ -11,7 +11,7 @@ const app = {
       <p>Obtenez un accès prioritaire en whitelist en nous contactant.</p>`,
   },
   menu: [
-    { url: "/me", label: "MON COMPTE" },
+    { url: "/me", label: "MON COMPTE", ifConnected: true },
     { url: "https://papier3.be/", label: "ACCUEIL" },
     { url: "https://papier3.be/librairie", label: "LIBRAIRIE" },
     { url: "https://papier3.be/a-propos/", label: "A PROPOS" },

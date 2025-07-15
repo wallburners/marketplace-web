@@ -112,13 +112,15 @@ export default function Menu({ onClose, getPageForLn }) {
             <div className={style.userContainer}>{renderUserOrConnexion()}</div>
           </div>
           <div className={style.midContainer}>
-            {translation.menu.map((menuItem, i) => (
-              <div key={i}>
-                <a href={menuItem.url}>
-                  <Text type="h4">{menuItem.label}</Text>
-                </a>
-              </div>
-            ))}
+            {translation.menu.map((menuItem, i) => {
+              if ((menuItem.ifConnected ?? false) === false || user?.id) {
+                return (<div key={i}>
+                  <a href={menuItem.url}>
+                    <Text type="h4">{menuItem.label}</Text>
+                  </a>
+                </div>);
+              }
+            })}
           </div>
           <div className={style.bottomContainer}>
             <LanguageSwitch getPageForLn={getPageForLn} />
