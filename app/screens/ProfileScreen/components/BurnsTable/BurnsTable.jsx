@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { burnService, userService } from "app/services";
 import style from "./BurnsTable.module.scss";
 import Image from "next/image";
-import { Utils, Domains } from "app/utils";
+import { Utils, Domains, Redirect } from "app/utils";
 import { useAuth } from "app/context";
 import {
   BurnShowowner,
@@ -63,6 +63,10 @@ export default function BurnsTable() {
       console.error("Can't fetch current collector burn list", error);
     }
     setLoading(false);
+  }
+
+  function artistUrl(artist) {
+    return Redirect.canonical(`/artist/${artist.id}`, artist.name);
   }
 
   async function handleOnBurnPutOnSale() {
@@ -185,7 +189,9 @@ export default function BurnsTable() {
               {translation.profileBurnTable.artist}
             </Text>
             { myburn.artists[0] && (
-              <Text linkTo={`/artist/${myburn.artists[0].id}`}>{myburn.artists[0].name}</Text>
+              <Text linkTo={artistUrl(myburn.artists[0])}>
+                {myburn.artists[0].name}
+              </Text>
             )}
           </div>
           <div>
@@ -222,7 +228,9 @@ export default function BurnsTable() {
               {translation.profileBurnTable.artist}
             </Text>
             { myburn.artists[0] && (
-              <Text linkTo={`/artist/${myburn.artists[0].id}`}>{myburn.artists[0].name}</Text>
+              <Text linkTo={artistUrl(myburn.artists[0])}>
+                {myburn.artists[0].name}
+              </Text>
             )}
           </div>
           <div>
@@ -280,7 +288,9 @@ export default function BurnsTable() {
         </td>
         <td className={style.td}>
           { myburn.artists[0] && (
-            <Text linkTo={`/artist/${myburn.artists[0].id}`}>{myburn.artists[0].name}</Text>
+            <Text linkTo={artistUrl(myburn.artists[0])}>
+              {myburn.artists[0].name}
+            </Text>
           )}
         </td>
         <td className={style.td}>
@@ -291,8 +301,9 @@ export default function BurnsTable() {
   }
 
   const BurnArtworkAndName = ({ myburn }) => {
-    const link = myburn.editionid ? `/edition/${myburn.editionid}`
-      : `/work/${myburn.id}`;
+    const link = myburn.editionid
+      ? Redirect.canonical(`/edition/${myburn.editionid}`, myburn.name)
+      : Redirect.canonical(`/work/${myburn.id}`, myburn.name);
     return (
       <div className={style.artworkContainer}>
         <div className={style.imageContainer}>

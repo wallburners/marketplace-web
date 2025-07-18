@@ -8,7 +8,7 @@ import {
   Text,
 } from "app/components";
 import useTranslation from "i18n";
-import { Utils } from "app/utils";
+import { Utils, Redirect } from "app/utils";
 import { burnService } from "app/services";
 import { useAuth } from "app/context";
 import Link from "next/link";
@@ -49,7 +49,8 @@ export default function EditionBloc({ right = false, work, edition }) {
   function renderCTA() {
     if (work.revealtimestamp || work.droptimestamp || edition.left === 0) {
       return (
-        <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
+        <Button linkTo={Redirect.canonical(`/edition/${edition.id}`, work.name)}
+                type="large-outlined" stretch>
           {translation.seeBurnsList}
         </Button>
       );
@@ -64,7 +65,8 @@ export default function EditionBloc({ right = false, work, edition }) {
     });
 
     return (<>
-      <Button linkTo={`/edition/${edition.id}`} type="large-outlined" stretch>
+      <Button linkTo={Redirect.canonical(`/edition/${edition.id}`, work.name)}
+              type="large-outlined" stretch>
         {translation.editionBuy}
       </Button>
       <BuyButton work={work} edition={edition} burn={sellBurn}
@@ -96,7 +98,7 @@ export default function EditionBloc({ right = false, work, edition }) {
     }
     return (
       <div className={style.infoContainer}>
-        <Link href={`/edition/${edition.id}`}>
+        <Link href={Redirect.canonical(`/edition/${edition.id}`, work.name)}>
           <a>
             {renderPrice()}
             <div className={style.info}>

@@ -1,6 +1,6 @@
 import style from "./ArtworkBloc.module.scss";
 import { Icon, Text } from "app/components";
-import { Utils } from "app/utils";
+import { Utils, Redirect } from "app/utils";
 import useTranslation from "i18n";
 import Link from "next/link";
 import { ButtonLike } from "app/components";
@@ -53,7 +53,7 @@ export default function ArtworkBloc({ work, imageSize = 175, activeWork, hideLoc
     ? translation.editionCount(work.editioncount)
     : undefined;
   return (
-    <Link href={`/work/${work.id}`}>
+    <Link href={Redirect.canonical(`/work/${work.id}`, work.name)}>
       <a>
         <div className={`${style.container} ${activeWork && activeWork.id === work.id ? style.selected : ""}`}>
           <div className={style.artworkImageContainer}>

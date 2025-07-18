@@ -16,6 +16,7 @@ import { BurnBloc, Slider } from "./components";
 import { useEffect, useRef, useState } from "react";
 import { burnService, userService } from "app/services";
 import { useAuth } from "app/context";
+import { Redirect } from "app/utils";
 import useTranslation from "i18n";
 
 const BREAKPOINT_LG = 900;
@@ -36,6 +37,10 @@ export default function EditionScreen({ work, edition }) {
   //  0=no login, 1=signin 1 pressed, 2=signin 2 pressed.
   const [loginInProgress, setLoginInProgress] = useState(0);
   const burnsList = edition.burns;
+
+  function workUrl(work) {
+    return Redirect.canonical(`/work/${work.id}`, work.name);
+  }
 
   function onBurnBought(burn) {
     // Forces data refresh
@@ -171,11 +176,11 @@ export default function EditionScreen({ work, edition }) {
       <div className={style.container}>
         <div ref={containerLeftRef} className={style.containerLeft}>
           <div className={style.containerTitle}>
-            <Text linkTo={`/work/${work.id}`} type="h1">
+            <Text linkTo={workUrl(work)} type="h1">
               {work.name}
             </Text>
             <div>
-              <Text linkTo={`/work/${work.id}`}>
+              <Text linkTo={workUrl(work)}>
                 {translation.backToWork}
               </Text>
             </div>
@@ -211,11 +216,11 @@ export default function EditionScreen({ work, edition }) {
         <div ref={containerRightRef} className={style.containerRight}>
           <div className={style.wrapperRight}>
             <div className={style.containerTitle}>
-              <Text linkTo={`/work/${work.id}`} type="h2">
+              <Text linkTo={workUrl(work)} type="h2">
                 {work.name}
               </Text>
               <div>
-                <Text linkTo={`/work/${work.id}`}>
+                <Text linkTo={workUrl(work)}>
                   {translation.backToWork}
                 </Text>
               </div>

@@ -15,7 +15,7 @@ import {
 } from "app/components";
 import { EditionBloc, ModalShare } from "./components";
 import { useSkin } from "app/context";
-import { Utils } from "app/utils";
+import { Utils, Redirect } from "app/utils";
 import useTranslation from "i18n";
 
 const STICKY_TOP = 110;
@@ -112,19 +112,20 @@ export default function WorkScreen({ work = {} }) {
   }
 
   function renderOneArtist() {
+    const artist = work.artists[0];
     return (
       <div>
-        <Link href={`/artist/${work.artists[0].id}`}>
+        <Link href={Redirect.canonical(`/artist/${artist.id}`, artist.name)}>
           <a className={style.artistLink}>
             <div className={style.artistContainer}>
-              <img src={work.artists[0].img} alt={work.artists[0].name} />
+              <img src={artist.img} alt={artist.name} />
               <div className={style.info}>
                 <div>
-                  <h2><Text type="bold">{work.artists[0].name}</Text></h2>
+                  <h2><Text type="bold">{artist.name}</Text></h2>
                 </div>
                 <div>
                   <Text type="small">
-                    {work.artists[0].workscount} {translation.artworks}
+                    {artist.workscount} {translation.artworks}
                   </Text>
                 </div>
               </div>
