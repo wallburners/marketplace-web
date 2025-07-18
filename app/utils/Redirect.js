@@ -13,6 +13,13 @@ function getLanguageFromContext(context) {
   return { language, prefix };
 }
 
+function canonical(baseSlug, entityName) {
+  const curatedName = entityName.normalize('NFKD')
+    .replace(/[^A-Z0-9a-z_ -]/g, '')
+    .replace(/ /g, '-');
+  return `${baseSlug}/${curatedName}`;
+}
+ 
 /**
  * @param {string} entityDns - DNS of the entity. Ex: wallburners.art for 
  *              edition 1 (Lady K demo).
@@ -33,13 +40,13 @@ function shouldRedirect(
     resolvedUrl,
     req: { headers: { host } },
   } = context;
-  const curatedName = entityName.normalize('NFKD')
-    .replace(/[^A-Z0-9a-z_ -]/g, '')
-    .replace(/ /g, '-');
   const newDns = Domains.redirectToDomain(entityDns, host);
   let canonicalUrl = newDns ? `${Constants.PROTOCOL}://${newDns}` : '';
-  canonicalUrl += `${languagePrefix}${baseSlug}/${curatedName}`;
-  return resolvedUrl === canonicalUrl ? false : canonicalUrl;
+  canonicalUrl += `${languagePrefix}${canonical(baseSlug, entityName)}`;
+  const currentUrl = languagePrefix + resolvedUrl.replace(/\?.*$/, '');
+  //console.log(`Redirect ? ${currentUrl} vs. ${canonicalUrl}`);
+  return currentUrl === canonicalUrl ? false : canonicalUrl;
 }
 
-export default { getLanguageFromContext, shouldRedirect };
+
+export default { getLanguageFromContext, shouldRedirect, canonical };
