@@ -139,9 +139,12 @@ export default function EditionScreen({ work, edition }) {
   }, [user]);
 
   function renderRareness() {
-    return (<div className={style.rarenessContainer}>
-      <EditionFlag total={edition.total} />
-    </div>);
+    return (edition.infinitesupplyprice !== undefined
+      ? <></>
+      : <div className={style.rarenessContainer}>
+          <EditionFlag total={edition.total} />
+        </div>
+    );
   }
 
   function renderProfile() {

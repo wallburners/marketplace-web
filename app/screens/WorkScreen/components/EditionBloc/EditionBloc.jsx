@@ -32,11 +32,15 @@ export default function EditionBloc({ right = false, work, edition }) {
   }
 
   function renderFlag() {
-    return <EditionFlag total={edition.total} />;
+    return (edition.infinitesupplyprice !== undefined
+      ? <></>
+      : <EditionFlag total={edition.total} />
+    );
   }
 
+
   function renderAvailability() {
-    if (work.revealtimestamp) {
+    if (work.revealtimestamp || edition.infinitesupplyprice !== undefined) {
       return <></>;
     }
     return <Availability left={edition.left} total={edition.total} />
