@@ -2,41 +2,49 @@ import { Header } from "pagesComponents";
 import { EditionScreen } from "app/screens";
 import { editionService, workService } from "app/services";
 import useTranslation from "i18n";
-import { Constants, Domains, Utils, redirectToLanguage } from "app/utils";
+import { Constants, Domains, Utils, Redirect } from "app/utils";
 
 export async function getServerSideProps(context) {
   let work = {};
   let edition = {};
   try {
     const { params: { id }, req: { headers: { host } } } = context;
-    const { language, url } = redirectToLanguage(context, `/edition/${id}`);
+    const { language, prefix } = Redirect.getLanguageFromContext(context);
 
     //  This way work has all editions, which is needed for
     // purchasing unrevealed burns.
+    const [editionId] = id;
     work = await workService.getWorkByEdition(
-      id,
+      editionId,
       language,
       context?.req?.cookies?.Authorization,
     );
+    let newUrl;
+    let permanent;
     if (work.revealtimestamp > 0) {
-      return {
-        redirect: {
-          destination: `${prefix}/work/${work.id}`,
-          permanent: false,
-        },
-      }
+      // We want to go to the work page anyway...
+      newUrl = Redirect.shouldRedirect(
+        context,
+        work.dns,
+        prefix,
+        `/work/${work.id}`,
+        work.name
+      );
+      permanent = false;
+    } else {
+      newUrl = Redirect.shouldRedirect(
+        context,
+        work.dns,
+        prefix,
+        `/edition/${editionId}`,
+        work.name
+      );
+      permanent = true;
     }
-    const newDNS = Domains.redirectToDomain(work.dns, host);
-    if (newDNS) {
-      return { redirect: {
-        permanent: true,
-        destination: `${Constants.PROTOCOL}://${newDNS}/edition/${id}`,
-      } };
+    if (newUrl) {
+      return { redirect: { permanent, destination: newUrl } };
     }
-    if (url) {
-      return { redirect: { permanent: true, destination: url } };
-    }
-    [edition] = work.editions.filter((e) => e.id === id.toString());
+    [edition] = work.editions.filter((e) => e.id === editionId.toString());
   } catch (error) {
     if (error.response?.status === 404) {
       return { notFound: true };

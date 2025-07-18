@@ -2,35 +2,35 @@ import { workService } from "app/services";
 import { WorkScreen } from "app/screens";
 import { Header } from "pagesComponents";
 import useTranslation from "i18n";
-import { Constants, Domains, Utils, redirectToLanguage } from "app/utils";
+import { Constants, Domains, Utils, Redirect } from "app/utils";
 
 export async function getServerSideProps(context) {
   let work = {};
   const { params: { id }, req: { headers: { host } } } = context;
-  const { language, url } = redirectToLanguage(context, `/work/${id}`);
+  const [workId] = id;
   try {
-    let language = context.locale;
+    const { language, prefix } = Redirect.getLanguageFromContext(context);
     work = await workService.getWork(
-      id,
+      workId,
       language,
       context?.req?.cookies?.Authorization,
     );
+    const newUrl = Redirect.shouldRedirect(
+      context,
+      work.dns,
+      prefix,
+      `/work/${workId}`,
+      work.name
+    );
+    if (newUrl) {
+      return { redirect: { permanent: true, destination: newUrl } };
+    }
   } catch (error) {
     if (error.response?.status === 404) {
       return {notFound: true};
     }
     console.error(error);
     throw error;
-  }
-  const newDNS = Domains.redirectToDomain(work.dns, host);
-  if (newDNS) {
-    return { redirect: {
-      permanent: true,
-      destination: `${Constants.PROTOCOL}://${newDNS}/work/${id}`,
-    } };
-  }
-  if (url) {
-    return { redirect: { permanent: true, destination: url } };
   }
   return { props: { work } };
 }

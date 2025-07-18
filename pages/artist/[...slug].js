@@ -2,43 +2,26 @@ import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { artistService } from "app/services";
 import useTranslation from "../../i18n";
-import { Constants, Domains, redirectToLanguage } from "app/utils";
+import { Constants, Domains, Redirect } from "app/utils";
 
 export async function getServerSideProps(context) {
   let artist = {};
   let works = {};
 
-  function curateName(name) {
-    return name.toLowerCase().replace(/[^a-z0-9]/gi, "");
-  }
-
   try {
     const { params: { slug }, req: { headers: { host } } } = context;
-    let artistId = slug[0];
-    const {
-      language,
-      prefix,
-      url,
-    } = redirectToLanguage(context, `/artist/${artistId}`);
+    const [artistId] = slug;
+    const { language, prefix } = Redirect.getLanguageFromContext(context);
     artist = await artistService.getArtist(artistId, language);
-    const newDNS = Domains.redirectToDomain(artist.dns, host);
-    if (newDNS) {
-      return { redirect: {
-        permanent: true,
-        destination: `${Constants.PROTOCOL}://${newDNS}/artist/${artistId}`,
-      } };
-    }
-    if (url) {
-      return { redirect: { permanent: true, destination: url } };
-    }
-    let artistCuratedName = curateName(artist.name);
-    if (slug.length === 1 || artistCuratedName !== curateName(slug[1])) {
-      return {
-        redirect: {
-          destination: `${prefix}/artist/${artistId}/${artistCuratedName}`,
-          permanent: false,
-        },
-      };
+    const newUrl = Redirect.shouldRedirect(
+      context,
+      artist.dns,
+      prefix,
+      `/artist/${artistId}`,
+      artist.name
+    );
+    if (newUrl) {
+      return { redirect: { permanent: true, destination: newUrl } };
     }
     works = await artistService.getWorks(
       artistId,
