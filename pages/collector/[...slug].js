@@ -2,7 +2,7 @@ import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { userService } from "app/services";
 import useTranslation from "../../i18n";
-import { Constants, Domains, redirectToLanguage } from "app/utils";
+import { Constants, Domains, Redirect } from "app/utils";
 
 export async function getServerSideProps(context) {
   let collector = {};
@@ -15,33 +15,24 @@ export async function getServerSideProps(context) {
   try {
     const { params: { slug }, req: { headers: { host } } } = context;
     let collectorId = slug[0];
-    const {
-      language,
-      prefix,
-      url,
-    } = redirectToLanguage(context, `/collector/${collectorId}`);
+    const { language, prefix } = Redirect.getLanguageFromContext(context);
     collector = await userService.getCollector(collectorId, language);
-    const newDNS = Domains.redirectToDomain(collector.dns, host);
-    if (newDNS) {
-      return { redirect: {
-        permanent: true,
-        destination: `${Constants.PROTOCOL}://${newDNS}/collector/${collectorId}`,
-      } };
-    }
-    if (url) {
-      return { redirect: { permanent: true, destination: url } };
-    }
-    let collectorCuratedName = curateName(collector.name);
-    if (slug.length === 1 || collectorCuratedName !== curateName(slug[1])) {
-      return {
-        redirect: {
-          destination: `/${language}/collector/${collectorId}/${collectorCuratedName}`,
-          permanent: false,
-        },
-      };
+    const newUrl = Redirect.shouldRedirect(
+      context,
+      collector.dns,
+      prefix,
+      `/collector/${collectorId}`,
+      collector.name,
+    );
+    if (newUrl) {
+      return { redirect: { permanent: true, destination: newUrl } };
     }
     const authorizationToken = context.req.cookies?.Authorization;
-    works = await userService.getCollectorWorks(collectorId, authorizationToken, language);
+    works = await userService.getCollectorWorks(
+      collectorId,
+      authorizationToken,
+      language,
+    );
   } catch (error) {
     if (error.response?.status === 404) {
       return { notFound: true };

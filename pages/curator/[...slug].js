@@ -2,7 +2,7 @@ import { Header } from "pagesComponents";
 import { ExploreScreen } from "app/screens";
 import { curatorService } from "app/services";
 import useTranslation from "i18n";
-import { redirectToLanguage } from "app/utils";
+import { Redirect } from "app/utils";
 
 export async function getServerSideProps(context) {
   let curator = {};
@@ -15,28 +15,23 @@ export async function getServerSideProps(context) {
   try {
     const { params: { slug }, req: { headers: { host } } } = context;
     const curatorId = slug[0];
-    const { language, url } = redirectToLanguage(context, `/curator/${curatorId}`);
+    const { language, prefix } = Redirect.getLanguageFromContext(context);
     curator = await curatorService.getCurator(curatorId, language);
-    const newDNS = Domains.redirectToDomain(curator.dns, host);
-    if (newDNS) {
-      return { redirect: {
-        permanent: true,
-        destination: `${Constants.PROTOCOL}://${newDNS}/curator/${curatorId}`,
-      } };
+    const newUrl = Redirect.shouldRedirect(
+      context,
+      curator.dns,
+      prefix,
+      `/curator/${curatorId}`,
+      curator.name,
+    );
+    if (newUrl) {
+      return { redirect: { permanent: true, destination: newUrl } };
     }
-    if (url) {
-      return { redirect: { permanent: true, destination: url } };
-    }
-    let curatorCuratedName = curateName(curator.name);
-    if (slug.length === 1 || curatorCuratedName !== curateName(slug[1])) {
-      return {
-        redirect: {
-          destination: `/${language}/curator/${curatorId}/${curatorCuratedName}`,
-          permanent: false,
-        },
-      };
-    }
-    works = await curatorService.getCuratorWorks(curatorId, language, context?.req?.cookies?.Authorization);
+    works = await curatorService.getCuratorWorks(
+      curatorId,
+      language,
+      context?.req?.cookies?.Authorization,
+    );
   } catch (error) {
     if (error.response?.status === 404) {
       return { notFound: true };
