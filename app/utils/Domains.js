@@ -71,12 +71,6 @@ const data = {
     ].find(({re}) => host.match(re));
     return result?.proto ?? 'personalnft';
   },
-  CHAIN_SCAN: (host) => {
-    if (host.match(/papier3\.be/)) {
-      return 'polygonscan.com';
-    }
-    return 'etherscan.io';
-  },
   SOCIAL: (host) => {
     const result = [
       { re: /99cameras\.club/, social: [
@@ -107,4 +101,17 @@ function getConstant(
   return data[key](host);
 }
 
-export default { getSkin, redirectToDomain, getConstant };
+function getExplorerTokenUrl(
+  contractAddr,
+  token,
+  host = globalThis?.window?.location?.host ?? 'wallburners.art',
+) {
+  console.debug(`Explorer URL for ${host}`);
+  if (host.match(/papier3\.be/)) {
+    return `https://base.nftscan.com/${contractAddr}/${token}`;
+  } else {
+    return `https://etherscan.io/nft/${contractAddr}/${token}`;
+  }
+}
+
+export default { getSkin, redirectToDomain, getConstant, getExplorerTokenUrl };
