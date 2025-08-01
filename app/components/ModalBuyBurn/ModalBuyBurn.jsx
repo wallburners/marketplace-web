@@ -130,7 +130,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       const { max } = error.response.data[0];
       msg = translation.modalBuyBurn.maxMintError(max);
     } else {
-      console.debug(error);
+      console.debug('Error to handle:', error);
       msg = (err ? err : error.message)
         + (_whitelist ? `. ${translation.modalBuyBurn.banFromWL.error}` : "");
     }
@@ -286,6 +286,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           if (tokenResult.errors) {
             msg += ` and errors: ${JSON.stringify(tokenResult.errors)}`;
           }
+          console.debug('Square token result:', tokenResult);
           console.error(msg);
           handleError(new Error(translation.modalBuyBurn.squareTokenizeError));
         } else {
