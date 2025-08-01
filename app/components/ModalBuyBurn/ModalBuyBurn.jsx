@@ -302,10 +302,10 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           );
           purchaseAndCardInfo.sourceid = tokenResult.token;
           purchaseAndCardInfo.verificationtoken = verif.token;
+          await burnService.completeCreditCardBuy(purchaseAndCardInfo);
+          setTransactionStatus("SUCCESS");
         }
       }
-      await burnService.completeCreditCardBuy(purchaseAndCardInfo);
-      setTransactionStatus("SUCCESS");
     } catch (error) {
       handleError(error);
     }
