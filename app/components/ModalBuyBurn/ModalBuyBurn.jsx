@@ -130,6 +130,7 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
       const { max } = error.response.data[0];
       msg = translation.modalBuyBurn.maxMintError(max);
     } else {
+      console.debug(error);
       msg = (err ? err : error.message)
         + (_whitelist ? `. ${translation.modalBuyBurn.banFromWL.error}` : "");
     }
