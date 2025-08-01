@@ -74,6 +74,15 @@ class BurnService {
       } = response.data;
       const { ethers } = await import('ethers');
       const provider = new ethers.BrowserProvider(window.ethereum);
+      const balance = await provider.getBalance(buyer);
+      //  On some chains(base), with 0 balance you cannot get a gas estimate
+      // and the message is not explicit, so handle it sooner in the process
+      console.info(`Balance for ${buyer}:`, balance);
+      if (balance === undefined || balance === null || balance == 0) {
+        const err = new Error('No balance on this account');
+        err.code = -32000;
+        throw err;
+      }
       const contract = new ethers.Contract(contractaddr, WB.abi, signer);
       const buyCall = contract.buyAtPrice(...params, { value: price });
       return {

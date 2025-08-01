@@ -132,6 +132,7 @@ const app = {
     errors: {
       "-32000": "You do not have enough funds (price + gas) in your wallet to complete the transaction",
       "4001": "You decided to reject the transaction",
+      "ACTION_REJECTED": "You decided to reject the transaction",
     },
     priceChange: "You are in a whitelist and benefit from a better price. It is reflected below.",
     success: "You successfully bought the collectible. Congratulations !",

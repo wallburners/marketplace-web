@@ -130,6 +130,7 @@ const app = {
     errors: {
       "-32000": "Vous n'avez pas assez de fonds sur votre portefeuille pour effectuer la transaction (prix + gas)",
       "4001": "Vous n'avez pas validé la transaction",
+      "ACTION_REJECTED": "Vous n'avez pas validé la transaction",
     },
     priceChange: "Vous bénéficiez d'une réduction pour cet achat. Elle est prise en compte dans le prix ci-dessous.",
     success: "Le collectible a bien été acheté !",
