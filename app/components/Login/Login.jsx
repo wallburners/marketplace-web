@@ -17,7 +17,7 @@ import { LoginForm } from "app/forms";
 
 //  Attempts a login with MM then login/pwd, giving
 // also the option to create an account.
-export default function Login({ onDone }) {
+export default function Login({ onDone=() => {} }) {
   const [loading, setLoading] = useState(false);
   const [loginForm, setLoginForm] = useState(false);
   const [loginData, setLoginData] = useState({});

@@ -20,7 +20,7 @@ export default function SocialButtons({ socials }) {
     };
   }
 
-  return Object.keys(socials).map((key, index) => {
+  return Object.keys(socials ?? {}).map((key, index) => {
     return (
       <ButtonWithIcon
         targetBlank

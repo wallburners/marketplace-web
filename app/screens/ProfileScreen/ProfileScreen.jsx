@@ -7,6 +7,7 @@ import {
   Description,
   Header,
   Icon,
+  Login,
   Modal,
   ModalSimpleAction,
   SocialButtons,
@@ -29,14 +30,10 @@ export default function ProfileScreen() {
   const [error, setError] = useState();
   const router = useRouter();
 
-  function goHome() {
-    window.location.href = translation.homeUrl;
-  }
-
   useEffect(() => {
     if (user && Object.keys(user).length === 0) {
       // Changed metamask user resulting in a reset of user.
-      goHome();
+      setUser(null);
     }
     if (!loaded) {
       setLoaded(true);
@@ -46,11 +43,7 @@ export default function ProfileScreen() {
 
   async function load() {
     const me = await userService.getMe();
-    if (me === undefined) {
-      goHome();
-    } else {
-      setUser(me);
-    }
+    setUser(me);
   }
  
   async function handleOnEditSuccess() {
@@ -64,7 +57,7 @@ export default function ProfileScreen() {
 
   function renderDescriptionAndSocial() {
     return (<>
-      { user && Object.keys(user).length !== 0
+      { user
         ? (
           <>
             <Description key={Utils.random(4)}>
@@ -180,6 +173,16 @@ export default function ProfileScreen() {
     }
   }
 
+  function renderLogin() {
+    return (
+      <div style={{ justifyContent: "center", display: "flex" }}>
+        <div className={style.loginContainer}>
+          <Login />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={style.container}>
       <Header mode="grey" />
@@ -196,7 +199,7 @@ export default function ProfileScreen() {
           <Description>{error}</Description>
         </Modal>
       }
-      {renderProfile()}
+      {user ? renderProfile() : renderLogin()}
     </div>
   );
 }

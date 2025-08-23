@@ -7,6 +7,17 @@
   height: 100%;
 }
 
+.loginContainer {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  background-color: rgb(var(--pnft-lighter-background));
+  margin-top: 30px;
+  padding: 10px;
+  border: 1px solid;
+  border-radius: 10px;
+}
+
 .headerContainer {
   background-color: rgb(var(--pnft-lighter-background));
   padding : 40px 0;
