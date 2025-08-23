@@ -6,6 +6,7 @@ const app = {
   androidAppURL: "https://play.google.com/store/apps/details?id=be.papier3.view&hl=fr",
   burnsList: "Livre(s)",
   burnCount: c => "livre" + (c > 1 ? "s" : ""),
+  mine: "À moi",
   burningIn: {
     description: `<p>Ces livres ne sont pas encore en vente.  Les prix, les quantités et les contenus exclusifs seront affichés lors du drop.</p>
       <p>Obtenez un accès prioritaire en whitelist en nous contactant.</p>`,
