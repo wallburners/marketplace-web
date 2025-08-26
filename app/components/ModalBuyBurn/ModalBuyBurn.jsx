@@ -379,6 +379,12 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     }
   }, [creditCardData]);
 
+  function buyWithCC() {
+    setBuyPrep(undefined);
+    setCreditCardData('init');
+    setConfirmButtonDisabled(true);
+  }
+
   function renderIdleFooter() {
     if (collectorFormMode !== CollectorFormMode.OFF) {
       return renderCollectorForm();
@@ -389,13 +395,18 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
     if (creditCardData !== undefined) {
       return renderCreditCard();
     }
-    return (
+    return (<>
       <div className={style.containerButton}>
         <Button onClick={handleBuyBurn} type="small">
           {translation.modalBuyBurn.confirm}
         </Button>
       </div>
-    );
+      <div className={style.containerButton}>
+        <Text onClick={buyWithCC} color="highlight">
+          {translation.modalBuyBurn.buyWithCreditCard}
+        </Text>
+      </div>
+    </>);
   }
 
   function renderStatus() {
