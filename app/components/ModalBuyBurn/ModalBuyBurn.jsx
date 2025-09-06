@@ -305,6 +305,10 @@ export default function ModalBuyBurn({ work, edition, burn, onClose, onSuccess }
           await burnService.completeCreditCardBuy(purchaseAndCardInfo);
           setTransactionStatus("SUCCESS");
         }
+      } else if (eurocentprice === 0) {
+        // Free purchase
+        await burnService.completeCreditCardBuy(purchaseAndCardInfo);
+        setTransactionStatus("SUCCESS");
       }
     } catch (error) {
       handleError(error);
