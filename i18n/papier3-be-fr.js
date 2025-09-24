@@ -2,7 +2,7 @@ const app = {
   firstBuy: "Acheter",
   homeUrl: "https://papier3.be/",
   cgv: "https://papier3.be/cgu_fr",
-  iOSAppURL: "https://apps.apple.com/fr/app/XXXX",
+  iOSAppURL: "https://apps.apple.com/us/app/liseuse-papier3/id6752354128",
   androidAppURL: "https://play.google.com/store/apps/details?id=be.papier3.view&hl=fr",
   burnsList: "Livre(s)",
   burnCount: c => "livre" + (c > 1 ? "s" : ""),
