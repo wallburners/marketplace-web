@@ -1,7 +1,7 @@
 const app = {
   firstBuy: "Acheter",
   homeUrl: "https://papier3.be/",
-  cgv: "https://papier3.be/cgu_fr",
+  cgv: "https://papier3.be/conditions-dutilisation/",
   iOSAppURL: "https://apps.apple.com/us/app/liseuse-papier3/id6752354128",
   androidAppURL: "https://play.google.com/store/apps/details?id=be.papier3.view&hl=fr",
   burnsList: "Livre(s)",
