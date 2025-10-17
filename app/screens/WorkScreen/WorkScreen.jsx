@@ -111,27 +111,30 @@ export default function WorkScreen({ work = {} }) {
     return <></>;
   }
 
-  function renderOneArtist() {
-    const artist = work.artists[0];
+  function renderArtists() {
     return (
-      <div>
-        <Link href={Redirect.canonical(`/artist/${artist.id}`, artist.name)}>
-          <a className={style.artistLink}>
-            <div className={style.artistContainer}>
-              <img src={artist.img} alt={artist.name} />
-              <div className={style.info}>
-                <div>
-                  <h2><Text type="bold">{artist.name}</Text></h2>
+      <div style={{ display: 'flex', gap: 10 }}>
+        { work.artists.map(artist => (
+          <div>
+            <Link href={Redirect.canonical(`/artist/${artist.id}`, artist.name)} >
+              <a className={style.artistLink}>
+                <div className={style.artistContainer}>
+                  <img src={artist.img} alt={artist.name} />
+                  <div className={style.info}>
+                    <div>
+                      <h2><Text type="bold">{artist.name}</Text></h2>
+                    </div>
+                    <div>
+                      <Text type="small">
+                        {artist.workscount} {translation.artworks}
+                      </Text>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <Text type="small">
-                    {artist.workscount} {translation.artworks}
-                  </Text>
-                </div>
-              </div>
-            </div>
-          </a>
-        </Link>
+              </a>
+            </Link>
+          </div>
+        ))}
       </div>
     );
   }
@@ -145,7 +148,7 @@ export default function WorkScreen({ work = {} }) {
       <div className={style.taoContainer} style={{flexDirection: direction}} >
         { renderTitle() }
         <div className={style.artistAndOptionsContainer}>
-          { hasArtist && renderOneArtist() }
+          { hasArtist && renderArtists() }
           <div className={style.optionsContainer}>
             <ButtonLike likecount={work.likecount} workId={work.id}
                         userliked={work.userliked} />
